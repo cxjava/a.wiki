@@ -55,7 +55,7 @@ main() {
   iptables --list
 
   echo $(date)
-  ps aux | grep '599\|caddy\|frps\|v2ray\|go-shadowsocks2'
+  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun'
   service caddy status
   wg
   echo $(date)

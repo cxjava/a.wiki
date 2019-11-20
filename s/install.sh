@@ -19,11 +19,11 @@ clear_iptables() {
 }
 
 install_crontab() {
-  if crontab -l | grep "fjxiE"; then
+  if crontab -l | grep "Je6fx"; then
     echo -e "${yellow}restart job already installed!!${plain}"
   else
     echo -e "${green}add restart job!${plain}"
-    cat <(crontab -l) <(echo "30 02 * * * curl -fsSL  -k -v 'https://git.io/fjxiE' | sh >> /tmp/restart.log") | crontab -
+    cat <(crontab -l) <(echo "30 02 * * * curl -fsSL  -k -v 'https://git.io/Je6fx' | sh >> /tmp/restart.log") | crontab -
     crontab -l
     echo -e "${green}add restart job successfully!${plain}"
   fi
