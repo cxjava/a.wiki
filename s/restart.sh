@@ -17,7 +17,7 @@ main() {
   wg-quick down wg0
 
   echo $(date)
-  ps aux | grep '599\|caddy\|frps\|v2ray\|go-shadowsocks2'
+  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun'
   service caddy status
   echo $(date)
 
@@ -35,9 +35,9 @@ main() {
   nohup ~/gost/gost -L=ssh://:59983 >/dev/null 2>&1 &
   nohup ~/gost/gost -L=h2c://:59984 >/dev/null 2>&1 &
 
-  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp
-  nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp
-  nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp
+  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
 
   nohup ~/brook/brook server -l :59960 -p passw0rd1024 >/dev/null 2>&1 &
 
