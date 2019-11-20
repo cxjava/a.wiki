@@ -1,0 +1,66 @@
+killall() {
+  kill -9 $(ps -ef|grep go-shadowsocks2|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep rust-ss-server|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep v2ray-plugin|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep gost|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep brook|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep frps|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep mr2|grep -v grep|awk '{print $2}')
+  kill -9 $(ps -ef|grep kcptun|grep -v grep|awk '{print $2}')
+  kill -9 $(lsof -i |grep :599|grep -v grep)
+}
+main() {
+  echo `date`
+
+
+  killall
+  service caddy stop
+  wg-quick down wg0
+
+  echo `date`
+  ps aux|grep '599\|caddy\|frps\|v2ray\|go-shadowsocks2'
+  service caddy status
+  echo `date`
+
+  service caddy start
+
+  nohup ~/shadowsocks/rust-ss-server -m rc4-md5 -k K5cF778F63443579 -s 0.0.0.0:59947 > /dev/null 2>&1 &
+  nohup ~/shadowsocks/rust-ss-server -m chacha20 -k K5cF778F63443579 -s 0.0.0.0:59948 > /dev/null 2>&1 &
+  nohup ~/shadowsocks/rust-ss-server -m aes-256-gcm -k K5cF778F63443579 -s 0.0.0.0:59949 > /dev/null 2>&1 &
+
+  nohup ~/shadowsocks/rust-ss-server -m aes-256-gcm -k b842CAC3757222e0 -s 127.0.0.1:1234 --plugin "v2ray-plugin" --plugin-opts "server" > /dev/null 2>&1 &
+
+  nohup ~/gost/gost -L=h2://:59980 >/dev/null 2>&1 &
+  nohup ~/gost/gost -L=quic://:59981 >/dev/null 2>&1 &
+  nohup ~/gost/gost -L=kcp://:59982 >/dev/null 2>&1 &
+  nohup ~/gost/gost -L=ssh://:59983 >/dev/null 2>&1 &
+  nohup ~/gost/gost -L=h2c://:59984 >/dev/null 2>&1 &
+
+  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp
+  nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp
+  nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp
+
+  nohup ~/brook/brook server -l :59960 -p passw0rd1024 > /dev/null 2>&1 &
+
+  nohup ~/frp/frps -c ~/frp/frps.ini >/dev/null 2>&1 &
+
+  nohup ~/mr2/mr2 server -l :59970 -p 98a633889a1e9aadda46724eb15284b44782 > /dev/null 2>&1 &
+
+  wg-quick up wg0
+
+  sudo iptables -P INPUT ACCEPT
+  sudo iptables -P FORWARD ACCEPT
+  sudo iptables -P OUTPUT ACCEPT
+  sudo iptables -F
+
+  iptables --list
+
+
+  echo `date`
+  ps aux|grep '599\|caddy\|frps\|v2ray\|go-shadowsocks2'
+  service caddy status
+  wg
+  echo `date`
+}
+
+main
