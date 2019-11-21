@@ -7,6 +7,7 @@ killall() {
   kill -9 $(ps -ef | grep frps | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep mr2 | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
+  kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
   kill -9 $(lsof -i | grep :599 | grep -v grep)
 }
 main() {
@@ -38,6 +39,8 @@ main() {
   nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
+
+  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59939 -r 127.0.0.1:59930 -k 5d835c18394670149 >/dev/null 2>&1 &
 
   nohup ~/brook/brook server -l :59960 -p passw0rd1024 >/dev/null 2>&1 &
 

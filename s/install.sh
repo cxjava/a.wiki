@@ -219,6 +219,24 @@ install_kcptun() {
   fi
 }
 
+install_udp2raw() {
+  if [ ! -f ~/udp2raw/udp2raw ]; then
+    cd ~
+    mkdir ~/udp2raw
+    cd ~/udp2raw
+    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20181113.0/udp2raw_binaries.tar.gz
+    tar -zxvf udp2raw_binaries.tar.gz
+    mv udp2raw_amd64 udp2raw
+    rm udp2raw_*
+    rm version.txt
+    chmod +x ~/udp2raw/udp2raw
+    ~/udp2raw/udp2raw --help
+    echo -e "${green}install udp2raw successfully!${plain}"
+  else
+    echo -e "${yellow}udp2raw already installed!!${plain}"
+  fi
+}
+
 clear_iptables
 install_crontab
 install_golang
@@ -231,3 +249,4 @@ install_upx
 install_mr2
 install_caddy
 install_kcptun
+install_udp2raw
