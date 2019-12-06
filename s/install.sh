@@ -29,6 +29,11 @@ install_crontab() {
   fi
 }
 
+reinstall_golang() {
+    rm -rf ~/.go/
+    install_golang
+}
+
 install_golang() {
   if go version | grep "go version"; then
     echo -e "${yellow}go already installed!!${plain}"
@@ -42,6 +47,12 @@ install_golang() {
     go version
     echo -e "${green}install go successfully!${plain}"
   fi
+}
+
+reinstall_gost() {
+  kill -9 $(ps -ef | grep gost | grep -v grep | awk '{print $2}')
+  rm -rf ~/gost/
+  install_gost
 }
 
 install_gost() {
@@ -60,6 +71,12 @@ install_gost() {
   fi
 }
 
+reinstall_brook() {
+  kill -9 $(ps -ef | grep brook | grep -v grep | awk '{print $2}')
+  rm -rf ~/brook/
+  install_brook
+}
+
 install_brook() {
   if [ ! -f ~/brook/brook ]; then
     cd ~
@@ -72,6 +89,12 @@ install_brook() {
   else
     echo -e "${yellow}brook already installed!!${plain}"
   fi
+}
+
+reinstall_frp() {
+  kill -9 $(ps -ef | grep frp | grep -v grep | awk '{print $2}')
+  rm -rf ~/frp/
+  install_frp
 }
 
 install_frp() {
@@ -105,6 +128,12 @@ EOF
   fi
 }
 
+reinstall_v2ray_plugin() {
+  kill -9 $(ps -ef | grep v2ray-plugin | grep -v grep | awk '{print $2}')
+  rm ~/shadowsocks/v2ray-plugin
+  install_v2ray_plugin
+}
+
 install_v2ray_plugin() {
   if [ ! -f ~/shadowsocks/v2ray-plugin ]; then
     cd ~
@@ -123,6 +152,12 @@ install_v2ray_plugin() {
   else
     echo -e "${yellow}v2ray-plugin already installed!!${plain}"
   fi
+}
+
+reinstall_ss() {
+  kill -9 $(ps -ef | grep rust-ss-server | grep -v grep | awk '{print $2}')
+  rm ~/shadowsocks/rust-ss-server
+  install_ss
 }
 
 install_ss() {
@@ -158,6 +193,12 @@ net.ipv4.tcp_mtu_probing = 1' >>/etc/sysctl.conf
   else
     echo -e "${yellow}rust-ss-server already installed!!${plain}"
   fi
+}
+
+reinstall_mr2() {
+  kill -9 $(ps -ef | grep mr2 | grep -v grep | awk '{print $2}')
+  rm -rf ~/mr2/
+  install_mr2
 }
 
 install_mr2() {
@@ -201,6 +242,12 @@ install_caddy() {
   fi
 }
 
+reinstall_kcptun() {
+  kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
+  rm -rf ~/kcptun/
+  install_kcptun
+}
+
 install_kcptun() {
   if [ ! -f ~/kcptun/kcptun ]; then
     cd ~
@@ -217,6 +264,12 @@ install_kcptun() {
   else
     echo -e "${yellow}kcptun already installed!!${plain}"
   fi
+}
+
+reinstall_udp2raw() {
+  kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
+  rm -rf ~/udp2raw/
+  install_udp2raw
 }
 
 install_udp2raw() {
@@ -237,16 +290,86 @@ install_udp2raw() {
   fi
 }
 
-clear_iptables
-install_crontab
-install_golang
-install_brook
-install_gost
-install_frp
-install_v2ray_plugin
-install_ss
-install_upx
-install_mr2
-install_caddy
-install_kcptun
-install_udp2raw
+#开始菜单
+start_menu(){
+    clear
+    echo "========================="
+    echo " 介绍：安装基础环境"
+    echo " 作者：cxjava"
+    echo "========================="
+    echo "1. 安装 golang/brook/gost/frp/v2ray_plugin/ss/upx/mr2/caddy/kcptun/udp2raw "
+    echo "2. 清除iptables"
+    echo "3. 添加定时重启脚本到crontab"
+    echo "4. 重装golang"
+    echo "5. 重装brook"
+    echo "6. 重装gost"
+    echo "7. 重装frp"
+    echo "8. 重装v2ray plugin"
+    echo "9. 重装ss"
+    echo "10. 重装mr2"
+    echo "11. 重装kcptun"
+    echo "12. 重装udp2raw"
+    echo "0. 退出脚本"
+    echo
+    read -p "请输入数字:" num
+    case "$num" in
+    	1)
+      install_golang
+      install_brook
+      install_gost
+      install_frp
+      install_v2ray_plugin
+      install_ss
+      install_upx
+      install_mr2
+      install_caddy
+      install_kcptun
+      install_udp2raw
+      ;;
+      2)
+      clear_iptables
+      ;;
+      3)
+      install_crontab
+      ;;
+      4)
+      reinstall_golang
+      ;;
+      5)
+      reinstall_brook
+      ;;
+      6)
+      reinstall_gost
+      ;;
+      7)
+      reinstall_frp
+      ;;
+      8)
+      reinstall_v2ray_plugin
+      ;;
+      9)
+      reinstall_ss
+      ;;
+      10)
+      reinstall_mr2
+      ;;
+      11)
+      reinstall_kcptun
+      ;;
+      12)
+      reinstall_udp2raw
+      ;;
+      0)
+      exit 1
+      ;;
+      *)
+      clear
+      echo "请输入正确数字"
+      sleep 5s
+      start_menu
+      ;;
+    esac
+}
+
+start_menu
+
