@@ -2,9 +2,11 @@ curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
 30 02 * * * curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log
 
-# . /etc/profile && (sh -c "sleep 120 && curl -v 'https://git.io/Je6fx' | sh -")&
+# dir 878
 
-# */30 * * * * . /etc/profile && (sh -c "curl -v 'https://git.io/Je6fx' | sh -")&
+# . /etc/profile && (sh -c "sleep 120 && curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
+
+# */30 * * * * . /etc/profile && (sh -c "curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
 
 
 
