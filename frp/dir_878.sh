@@ -33,9 +33,9 @@ check_exe() {
   if [ ! -f "$EXE_PATH" ]; then
     echo "download frp exe"
     curl -Lvk "$EXE_URL" --output "$EXE_PATH"
+    echo "chmod exe"
+    chmod +x "$EXE_PATH"
   fi
-  echo "chmod exe"
-  chmod +x "$EXE_PATH"
 }
 
 force_update_exe() {
@@ -74,8 +74,8 @@ force_update() {
 
 main() {
   check_dir
-  check_ini
-  #  force_update_ini
+  #  check_ini
+  force_update_ini
   check_exe
   force_kill
   start
