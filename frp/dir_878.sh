@@ -1,10 +1,13 @@
+#!/bin/sh
+
 echo "start frp!!"
 
-FRP_DIR="/root/frp"
+FRP_DIR="/tmp/frp"
 INI_PATH="${FRP_DIR}/frpc.ini"
 EXE_PATH="${FRP_DIR}/frpc"
 INI_URL="https://raw.githubusercontent.com/wiki/cxjava/a/frp/dir_878.ini"
-EXE_URL="https://github.com/cxjava/j2ee/releases/download/v0.0.2/frpc_mipsle"
+#EXE_URL="https://github.com/cxjava/j2ee/releases/download/v0.0.2/frpc_mipsle"
+EXE_URL="https://qiniu.mdnice.com/6607c444a2dafd943186464e141822e7.jpeg"
 
 force_kill() {
   echo "kill frpc"
