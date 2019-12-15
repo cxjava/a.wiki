@@ -1,3 +1,20 @@
+DIR 878
+https://git.io/JeSKR
+*/30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
+
+
+============================
+Xiao Mi R3g
+https://git.io/JeQV6
+*/30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeQV6' | sh -")&
+
+
+============================
+
+
+============================
+
+
 curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
 30 02 * * * curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log
@@ -8,6 +25,7 @@ curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
 # */30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
 
+https://cdn.jsdelivr.net/gh/cxjava/a/
 
 
 
