@@ -1,6 +1,6 @@
 DIR 878
 https://git.io/JeSKR
-*/30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
+*/50 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
 
 
 ============================
