@@ -60,7 +60,7 @@ force_update_dir() {
 start() {
   echo "start smartdns"
   ("$EXE_PATH" -c "$CONF_PATH" >/dev/null 2>&1) &
-  pgrep -f "smartdns"
+  pgrep -f "$EXE_PATH"
 }
 
 force_update() {
@@ -83,4 +83,4 @@ main() {
 
 #force_update
 
-main
+# main
