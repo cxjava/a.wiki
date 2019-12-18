@@ -17,6 +17,8 @@ https://git.io/JeQV6
 
 curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
+curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
+
 30 02 * * * curl -fsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log
 
 # dir 878
