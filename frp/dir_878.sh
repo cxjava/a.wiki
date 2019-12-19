@@ -86,7 +86,7 @@ check() {
     echo "$EXE_PATH is running"
   else
     echo "$EXE_PATH stopped"
-    nohup "$EXE_PATH" -c "$CONF_PATH" >/dev/null 2>&1
+    start
     sleep 5s
     if pgrep -x "$EXE_PATH" >/dev/null; then
       echo "$EXE_PATH is running"
