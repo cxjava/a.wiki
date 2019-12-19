@@ -8,6 +8,8 @@ Xiao Mi R3g
 https://git.io/JeQV6
 */30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeQV6' | sh -")&
 
+smartdns
+curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
 
 ============================
 
