@@ -1,0 +1,9 @@
+- name: clash
+  command: /home/pi/clash/clash
+  environ: []
+  directory: /home/pi/clash
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: pi

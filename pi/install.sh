@@ -1,0 +1,123 @@
+#!/usr/bin/env bash
+#
+# Auto install soft for pi
+#
+
+red='\033[0;31m'
+green='\033[0;32m'
+yellow='\033[0;33m'
+plain='\033[0m'
+
+cur_dir=$(pwd)
+
+
+reinstall_gosuv() {
+  kill -9 $(ps -ef | grep gosuv | grep -v grep | awk '{print $2}')
+  rm -rf ~/gosuv/
+  install_gosuv
+}
+
+install_gosuv() {
+  if [ ! -f ~/gosuv/gosuv ]; then
+    cd ~
+    mkdir ~/gosuv
+    cd ~/gosuv
+    wget -qO- $(curl -s https://api.github.com/repos/cxjava/gosuv/releases | grep browser_download_url | grep 'Linux_ARM64[.]tar[.]gz' | head -n 1 | cut -d '"' -f 4) | tar xvz
+    mv gosuv_*_Linux_ARM64/gosuv ~/gosuv/
+    chmod +x ~/gosuv/gosuv
+    ~/gosuv/gosuv -v
+    rm -f ~/.gosuv/conf/programs.yml
+    wget -O ~/.gosuv/conf/programs.yml https://raw.githubusercontent.com/wiki/cxjava/a/pi/programs.yml
+    cat ~/.gosuv/conf/programs.yml
+    echo -e "${green}install gosuv successfully!${plain}"
+  else
+    echo -e "${yellow}gosuv already installed!!${plain}"
+  fi
+}
+
+reinstall_clash() {
+  kill -9 $(ps -ef | grep clash | grep -v grep | awk '{print $2}')
+  rm -rf ~/clash/
+  install_clash
+}
+
+install_clash() {
+  if [ ! -f ~/clash/clash ]; then
+    cd ~
+    mkdir ~/clash
+    cd ~/clash
+    wget $(curl -s https://api.github.com/repos/Dreamacro/clash/releases | grep browser_download_url | grep 'clash-linux-armv8' | head -n 1 | cut -d '"' -f 4)
+    gzip -d clash-linux-armv8*
+    mv clash-linux-armv8* ~/clash/clash
+    chmod +x ~/clash/clash
+    ~/clash/clash -v
+    echo -e "${green}install clash successfully!${plain}"
+  else
+    echo -e "${yellow}clash already installed!!${plain}"
+  fi
+}
+
+reinstall_kcptun() {
+  kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
+  rm -rf ~/kcptun/
+  install_kcptun
+}
+
+install_kcptun() {
+  if [ ! -f ~/kcptun/kcptun ]; then
+    cd ~
+    mkdir ~/kcptun
+    cd ~/kcptun
+    wget -qO- $(curl -s https://api.github.com/repos/xtaci/kcptun/releases | grep browser_download_url | grep 'kcptun-linux-arm64' | head -n 1 | cut -d '"' -f 4) | tar xvz
+    mv client_linux_arm64 kcptun
+    chmod +x ~/kcptun/kcptun
+    ~/kcptun/kcptun -v
+    echo -e "${green}install kcptun successfully!${plain}"
+  else
+    echo -e "${yellow}kcptun already installed!!${plain}"
+  fi
+}
+
+#开始菜单
+start_menu(){
+    clear
+    echo "========================="
+    echo " 介绍：安装pi环境"
+    echo " 作者：cxjava"
+    echo "========================="
+    echo "1. 安装 gosuv/clash/kcptun "
+    echo "2. 重装gosuv"
+    echo "3. 重装clash"
+    echo "4. 重装kcptun"
+    echo "0. 退出脚本"
+    echo
+    read -p "请输入数字:" num
+    case "$num" in
+    	1)
+      install_gosuv
+      install_clash
+      install_kcptun
+      ;;
+      2)
+      reinstall_gosuv
+      ;;
+      3)
+      reinstall_clash
+      ;;
+      4)
+      reinstall_kcptun
+      ;;
+      0)
+      exit 1
+      ;;
+      *)
+      clear
+      echo "请输入正确数字"
+      sleep 5s
+      start_menu
+      ;;
+    esac
+}
+
+start_menu
+
