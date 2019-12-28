@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # Auto install soft for pi
+# export http_proxy=http://192.168.123.91:1087;export https_proxy=http://192.168.123.91:1087;
 #
 
 red='\033[0;31m'
@@ -70,11 +71,34 @@ install_kcptun() {
     cd ~/kcptun
     wget -qO- $(curl -s https://api.github.com/repos/xtaci/kcptun/releases | grep browser_download_url | grep 'kcptun-linux-arm64' | head -n 1 | cut -d '"' -f 4) | tar xvz
     mv client_linux_arm64 kcptun
+    rm server_linux_arm64
     chmod +x ~/kcptun/kcptun
     ~/kcptun/kcptun -v
     echo -e "${green}install kcptun successfully!${plain}"
   else
     echo -e "${yellow}kcptun already installed!!${plain}"
+  fi
+}
+
+reinstall_gost() {
+  kill -9 $(ps -ef | grep gost | grep -v grep | awk '{print $2}')
+  rm -rf ~/gost/
+  install_gost
+}
+
+install_gost() {
+  if [ ! -f ~/gost/gost ]; then
+    cd ~
+    mkdir ~/gost
+    cd ~/gost
+    wget $(curl -s https://api.github.com/repos/ginuerzh/gost/releases | grep browser_download_url | grep 'gost-linux-armv8' | head -n 1 | cut -d '"' -f 4)
+    gzip -d gost-linux-armv8*
+    mv gost-linux-armv8* ~/gost/gost
+    chmod +x ~/gost/gost
+    ~/gost/gost -v
+    echo -e "${green}install gost successfully!${plain}"
+  else
+    echo -e "${yellow}gost already installed!!${plain}"
   fi
 }
 
@@ -85,10 +109,11 @@ start_menu(){
     echo " 介绍：安装pi环境"
     echo " 作者：cxjava"
     echo "========================="
-    echo "1. 安装 gosuv/clash/kcptun "
+    echo "1. 安装 gosuv/clash/kcptun/gost "
     echo "2. 重装gosuv"
     echo "3. 重装clash"
     echo "4. 重装kcptun"
+    echo "5. 重装gost"
     echo "0. 退出脚本"
     echo
     read -p "请输入数字:" num
@@ -97,6 +122,7 @@ start_menu(){
       install_gosuv
       install_clash
       install_kcptun
+      install_gost
       ;;
       2)
       reinstall_gosuv
@@ -106,6 +132,9 @@ start_menu(){
       ;;
       4)
       reinstall_kcptun
+      ;;
+      5)
+      reinstall_gost
       ;;
       0)
       exit 1

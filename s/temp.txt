@@ -14,6 +14,11 @@ curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
 */59 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh -")&
 
 ============================
+Raspberry 4B
+
+curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeN8V' | sh
+
+curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://raw.githubusercontent.com/wiki/cxjava/a/pi/install.sh
 
 
 ============================
