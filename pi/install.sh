@@ -27,6 +27,7 @@ install_gosuv() {
     mv gosuv_*_Linux_ARM64/gosuv ~/gosuv/
     chmod +x ~/gosuv/gosuv
     ~/gosuv/gosuv -v
+    mkdir -p ~/.gosuv/conf/
     rm -f ~/.gosuv/conf/programs.yml
     wget -O ~/.gosuv/conf/programs.yml https://raw.githubusercontent.com/wiki/cxjava/a/pi/programs.yml
     cat ~/.gosuv/conf/programs.yml
@@ -54,6 +55,7 @@ install_clash() {
     chmod +x ~/clash/clash
     ~/clash/clash -v
     rm -f ~/.config/clash/config.yaml
+    mkdir -p ~/.config/clash/
     wget -O ~/.config/clash/config.yaml https://raw.githubusercontent.com/wiki/cxjava/a/pi/config.yaml
     wget -O ~/.config/clash/ui.zip https://user-gold-cdn.xitu.io/2019/12/30/16f573d8303b68d5
     unzip -n ~/.config/clash/ui.zip -d ~/.config/clash/ui
