@@ -25,7 +25,7 @@ main() {
   service caddy start
 
   nohup ~/shadowsocks/rust-ss-server -m rc4-md5 -k K5cF778F63443579 -s 0.0.0.0:59947 >/dev/null 2>&1 &
-  nohup ~/shadowsocks/rust-ss-server -m chacha20 -k K5cF778F63443579 -s 0.0.0.0:59948 >/dev/null 2>&1 &
+  nohup ~/shadowsocks/rust-ss-server -m chacha20-ietf -k K5cF778F63443579 -s 0.0.0.0:59948 >/dev/null 2>&1 &
   nohup ~/shadowsocks/rust-ss-server -m aes-256-gcm -k K5cF778F63443579 -s 0.0.0.0:59949 >/dev/null 2>&1 &
 
   nohup ~/shadowsocks/rust-ss-server -m aes-256-gcm -k b842CAC3757222e0 -s 127.0.0.1:1234 --plugin "v2ray-plugin" --plugin-opts "server" >/dev/null 2>&1 &
@@ -36,7 +36,7 @@ main() {
   nohup ~/gost/gost -L=ssh://:59983 >/dev/null 2>&1 &
   nohup ~/gost/gost -L=h2c://:59984 >/dev/null 2>&1 &
 
-  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
 

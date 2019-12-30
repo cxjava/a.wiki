@@ -39,6 +39,7 @@ install_gosuv() {
 reinstall_clash() {
   kill -9 $(ps -ef | grep clash | grep -v grep | awk '{print $2}')
   rm -rf ~/clash/
+  rm -rf ~/.config/clash/
   install_clash
 }
 
@@ -52,6 +53,11 @@ install_clash() {
     mv clash-linux-armv8* ~/clash/clash
     chmod +x ~/clash/clash
     ~/clash/clash -v
+    rm -f ~/.config/clash/config.yaml
+    wget -O ~/.config/clash/config.yaml https://raw.githubusercontent.com/wiki/cxjava/a/pi/config.yaml
+    wget -O ~/.config/clash/ui.zip https://user-gold-cdn.xitu.io/2019/12/30/16f573d8303b68d5
+    unzip -n ~/.config/clash/ui.zip -d ~/.config/clash/ui
+    rm -f ~/.config/clash/ui.zip
     echo -e "${green}install clash successfully!${plain}"
   else
     echo -e "${yellow}clash already installed!!${plain}"
