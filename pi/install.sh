@@ -95,7 +95,7 @@ install_gost() {
     gzip -d gost-linux-armv8*
     mv gost-linux-armv8* ~/gost/gost
     chmod +x ~/gost/gost
-    ~/gost/gost -v
+    ~/gost/gost -V
     echo -e "${green}install gost successfully!${plain}"
   else
     echo -e "${yellow}gost already installed!!${plain}"

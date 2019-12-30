@@ -7,3 +7,12 @@
   start_seconds: 3
   stop_timeout: 3
   user: pi
+- name: gost-o1
+  command: /home/pi/gost/gost
+  environ: []
+  directory: /home/pi/clash
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: pi
