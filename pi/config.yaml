@@ -56,15 +56,15 @@ Proxy:
   - { name: "gost-gcp", type: http, server: 127.0.0.1, port: 18083}
 
   - { name: "o1-rc4", type: ss, server: 127.0.0.1, port: 19930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "o1-chacha", type: ss, server: 127.0.0.1, port: 19931, cipher: chacha20, password: "K5cF778F63443579", udp: false }
+  - { name: "o1-chacha", type: ss, server: 127.0.0.1, port: 19931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
   - { name: "o1-256gcm", type: ss, server: 127.0.0.1, port: 19932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
 
   - { name: "o2-rc4", type: ss, server: 127.0.0.1, port: 29930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "o2-chacha", type: ss, server: 127.0.0.1, port: 29931, cipher: chacha20, password: "K5cF778F63443579", udp: false }
+  - { name: "o2-chacha", type: ss, server: 127.0.0.1, port: 29931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
   - { name: "o2-256gcm", type: ss, server: 127.0.0.1, port: 29932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
 
   - { name: "gcp-rc4", type: ss, server: 127.0.0.1, port: 39930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "gcp-chacha", type: ss, server: 127.0.0.1, port: 39931, cipher: chacha20, password: "K5cF778F63443579", udp: false }
+  - { name: "gcp-chacha", type: ss, server: 127.0.0.1, port: 39931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
   - { name: "gcp-256gcm", type: ss, server: 127.0.0.1, port: 39932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
 
   - { name: "_1", type: ss, server: de1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
