@@ -5,6 +5,7 @@ ROOT_DIR="/root/frp"
 CONF_PATH="${ROOT_DIR}/frpc.ini"
 EXE_PATH="${ROOT_DIR}/frpc"
 CONF_URL="https://raw.githubusercontent.com/wiki/cxjava/a/frp/pi.ini"
+# frp_0.30.0_linux_arm.tar.gz
 EXE_URL="https://user-gold-cdn.xitu.io/2019/12/17/16f12db357693d3c"
 
 echo "start $SERVICE!!"
