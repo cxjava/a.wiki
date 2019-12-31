@@ -25,6 +25,7 @@ install_gosuv() {
     cd ~/gosuv
     wget -qO- $(curl -s https://api.github.com/repos/cxjava/gosuv/releases | grep browser_download_url | grep 'Linux_ARM64[.]tar[.]gz' | head -n 1 | cut -d '"' -f 4) | tar xvz
     mv gosuv_*_Linux_ARM64/gosuv ~/gosuv/
+    rm -rf gosuv_*
     chmod +x ~/gosuv/gosuv
     ~/gosuv/gosuv -v
     mkdir -p ~/.gosuv/conf/

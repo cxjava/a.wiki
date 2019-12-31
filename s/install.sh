@@ -23,7 +23,7 @@ install_crontab() {
     echo -e "${yellow}restart job already installed!!${plain}"
   else
     echo -e "${green}add restart job!${plain}"
-    cat <(crontab -l) <(echo "30 02 * * * curl -fsSL -H 'Cache-Control: no-cache' -k -v 'https://git.io/Je6fx' | sh >> /tmp/restart.log") | crontab -
+    cat <(crontab -l) <(echo "30 02 * * * curl -kvfsSL -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log") | crontab -
     crontab -l
     echo -e "${green}add restart job successfully!${plain}"
   fi

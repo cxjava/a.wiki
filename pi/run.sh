@@ -1,21 +1,32 @@
+#!/usr/bin/env bash
+#
+# Auto install soft for pi
+# export http_proxy=http://192.168.123.91:1087;export https_proxy=http://192.168.123.91:1087;
+# sudo -u pi /home/pi/gosuv/gosuv start-server
+#
 killall() {
+  ~/gosuv/gosuv shutdown
   kill -9 $(ps -ef | grep clash | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep gost | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep gosuv | grep -v grep | awk '{print $2}')
 }
+
 main() {
   echo $(date)
+
+  nohup ~/gosuv/gosuv shutdown >/dev/null 2>&1 &
 
   ps aux | grep 'kcptun\|clash\|gost\|gosuv'
 
   nohup ~/gosuv/gosuv start-server >/dev/null 2>&1 &
 
-  nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
-  nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
-  nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
-
   echo $(date)
+
+  sleep 3
+
+  ps aux | grep 'kcptun\|clash\|gost\|gosuv'
 }
 
+killall
 main

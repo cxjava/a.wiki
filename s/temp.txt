@@ -1,3 +1,10 @@
+============VPS==========
+rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh https://git.io/Je6fx && chmod +x ./restart.sh && ./restart.sh
+
+rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeAg7 && chmod +x ./install.sh && ./install.sh
+
+====================
+
 DIR 878
 https://git.io/JeSKR
 */50 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
@@ -19,6 +26,14 @@ Raspberry 4B
 install.sh
 curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeN8V' | sh
 
+rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeN8V && chmod +x ./install.sh && ./install.sh
+
+run.sh
+https://git.io/JeAgp
+
+rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh https://git.io/JeAgp && chmod +x ./restart.sh && ./restart.sh
+
+
 curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://raw.githubusercontent.com/wiki/cxjava/a/pi/install.sh
 
 pi4.sh for frp
@@ -32,7 +47,6 @@ curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeAvI' | sh
 
 curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
-curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
 
 30 02 * * * curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log
 
@@ -42,7 +56,6 @@ curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
 
 # */30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
 
-https://cdn.jsdelivr.net/gh/cxjava/a/
 
 
 
