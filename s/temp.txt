@@ -58,11 +58,13 @@ curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 
 
 ===================
-docker build -f Dockerfile --build-arg ROOTFS_TARBALL=openwrt-brcm2708-bcm2711-rpi-4-rootfs.tar.gz -t openwrt-pi4 .
+docker build -t cxjava/openwrt .
 
-docker run --restart always --name openwrtx64 -d --network macnet --privileged op64:latest /sbin/init
+docker run -p 8118:8118 -p 1880:80 -p 1222:22 --restart always --name openwrt-local -d cxjava/openwrt /sbin/init
 
+docker run --restart always --name openwrt-cx -d --network macnet --privileged cxjava/openwrt:latest /sbin/init
 
+docker run --restart always --name openwrt -d --network macnet --privileged registry.cn-shanghai.aliyuncs.com/suling/openwrt:latest /sbin/init
 
 
 
