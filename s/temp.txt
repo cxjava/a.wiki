@@ -57,9 +57,10 @@ curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh
 # */30 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
 
 
+===================
+docker build -f Dockerfile --build-arg ROOTFS_TARBALL=openwrt-brcm2708-bcm2711-rpi-4-rootfs.tar.gz -t openwrt-pi4 .
 
-
-
+docker run --restart always --name openwrtx64 -d --network macnet --privileged op64:latest /sbin/init
 
 
 

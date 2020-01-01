@@ -1,0 +1,4 @@
+
+FROM registry.cn-shanghai.aliyuncs.com/suling/openwrt:latest
+EXPOSE 22 80 8118
+CMD ["/sbin/init"]
