@@ -1,4 +1,18 @@
 
-FROM registry.cn-shanghai.aliyuncs.com/suling/openwrt:latest
+FROM alpine AS builder
+
+ADD adbyby.tar.gz /adbyby.tar.gz
+RUN tar -zxvf /adbyby.tar.gz
+
+FROM alpine
+
+LABEL maintainer="Char <cxjava@gmail.com>"
+
+COPY --from=builder /adbyby/ /adbyby/
+
+WORKDIR /
+
 EXPOSE 22 80 8118
-CMD ["/sbin/init"]
+
+CMD ["/bin/bash", "-c", "/adbyby/adbyby"]
+
