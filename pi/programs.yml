@@ -1,5 +1,5 @@
 - name: clash
-  command: /home/pi/clash/clash
+  command: /home/pi/clash/clash -d .
   environ: []
   directory: /home/pi/clash
   start_auto: true

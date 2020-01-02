@@ -55,12 +55,11 @@ install_clash() {
     mv clash-linux-armv8* ~/clash/clash
     chmod +x ~/clash/clash
     ~/clash/clash -v
-    rm -f ~/.config/clash/config.yaml
-    mkdir -p ~/.config/clash/
-    wget -O ~/.config/clash/config.yaml https://raw.githubusercontent.com/wiki/cxjava/a/pi/config.yaml
-    wget -O ~/.config/clash/ui.zip https://user-gold-cdn.xitu.io/2019/12/30/16f573d8303b68d5
-    unzip -n ~/.config/clash/ui.zip -d ~/.config/clash/ui
-    rm -f ~/.config/clash/ui.zip
+    wget -O ~/clash/config.yaml https://raw.githubusercontent.com/wiki/cxjava/a/pi/config.yaml
+    wget -O ~/clash/Country.mmdb https://github.com/Dreamacro/maxmind-geoip/releases/latest/download/Country.mmdb
+    wget -O ~/clash/ui.zip https://user-gold-cdn.xitu.io/2019/12/30/16f573d8303b68d5
+    unzip -n ~/clash/ui.zip -d ~/clash/ui
+    rm -f ~/clash/ui.zip
     echo -e "${green}install clash successfully!${plain}"
   else
     echo -e "${yellow}clash already installed!!${plain}"
