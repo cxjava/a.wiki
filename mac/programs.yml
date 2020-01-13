@@ -25,15 +25,6 @@
   start_seconds: 3
   stop_timeout: 3
   user: root
-- name: clash
-  command: ~/Public/Software/clash/clash -d .
-  environ: []
-  directory: ~/Public/Software/clash
-  start_auto: true
-  start_retries: 3
-  start_seconds: 3
-  stop_timeout: 3
-  user: root
 - name: gost-o1
   command: ~/Public/Software/gost/gost -L=:18081 -F=kcp://140.238.44.236:59982
   environ: []
