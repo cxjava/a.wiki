@@ -39,6 +39,12 @@ install_gosuv() {
   fi
 }
 
+update_gosuv_conf() {
+    rm -f "${HOME}/.gosuv/conf/programs.yml"
+    wget -O "${HOME}/.gosuv/conf/programs.yml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/programs.yml
+    cat "${HOME}/.gosuv/conf/programs.yml"
+}
+
 reinstall_clash() {
   rm -rf "${ROOT_DIR}/clash/"
   install_clash
@@ -139,6 +145,7 @@ start_menu() {
   echo "========================="
   echo "1. 安装 gosuv/clash/kcptun/gost/aria2c-go "
   echo "2. 重装gosuv"
+  echo "21. update gosuv config"
   echo "3. 重装clash"
   echo "4. 重装kcptun"
   echo "5. 重装gost"
@@ -153,6 +160,11 @@ start_menu() {
     install_kcptun
     install_gost
     install_aria2c_go
+    sleep 2s
+    start_menu
+    ;;
+  21)
+    update_gosuv_conf
     sleep 2s
     start_menu
     ;;
