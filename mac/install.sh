@@ -114,14 +114,16 @@ reinstall_aria2c_go() {
 
 install_aria2c_go() {
   if [ ! -f "${ROOT_DIR}/aria2c/aria2c-go" ]; then
+    brew install aria2
     cd "${ROOT_DIR}"
     mkdir -p "${ROOT_DIR}/aria2c"
     cd "${ROOT_DIR}/aria2c"
     wget -qO- $(curl -s https://api.github.com/repos/cxjava/AriaNg-go/releases | grep browser_download_url | grep 'macOS_64-bit[.]tar[.]gz' | head -n 1 | cut -d '"' -f 4) | tar xvz
-    mv AriaNg-go_*_macOS_64/AriaNg-go "${ROOT_DIR}/aria2c/aria2c-go"
+    mv AriaNg-go_*_macOS_64-bit/AriaNg-go "${ROOT_DIR}/aria2c/aria2c-go"
     rm -rf AriaNg-go_*
     chmod +x "${ROOT_DIR}/aria2c/aria2c-go"
     "${ROOT_DIR}/aria2c/aria2c-go" -v
+    wget -O "${ROOT_DIR}/aria2c/aria2c.conf" https://raw.githubusercontent.com/wiki/cxjava/a/mac/aria2c.conf
     echo -e "${green}install aria2c-go successfully!${plain}"
   else
     echo -e "${yellow}aria2c-go already installed!!${plain}"
