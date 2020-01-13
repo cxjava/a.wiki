@@ -41,7 +41,7 @@ install_gosuv() {
 
 update_gosuv_conf() {
     rm -f "${HOME}/.gosuv/conf/programs.yml"
-    wget -O "${HOME}/.gosuv/conf/programs.yml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/programs.yml
+    curl -kfsSLv -H 'Cache-Control: no-cache' -o "${HOME}/.gosuv/conf/programs.yml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/programs.yml
     cat "${HOME}/.gosuv/conf/programs.yml"
 }
 
