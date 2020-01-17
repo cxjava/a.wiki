@@ -40,9 +40,9 @@ install_gosuv() {
 }
 
 update_gosuv_conf() {
-    rm -f "${HOME}/.gosuv/conf/programs.yml"
-    curl -kfsSLv -H 'Cache-Control: no-cache' -o "${HOME}/.gosuv/conf/programs.yml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/programs.yml
-    cat "${HOME}/.gosuv/conf/programs.yml"
+  rm -f "${HOME}/.gosuv/conf/programs.yml"
+  curl -kfsSLv -H 'Cache-Control: no-cache' -o "${HOME}/.gosuv/conf/programs.yml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/programs.yml
+  cat "${HOME}/.gosuv/conf/programs.yml"
 }
 
 reinstall_clash() {
@@ -69,6 +69,12 @@ install_clash() {
   else
     echo -e "${yellow}clash already installed!!${plain}"
   fi
+}
+
+update_clash_conf() {
+  rm -f "${ROOT_DIR}/clash/config.yaml"
+  curl -kfsSLv -H 'Cache-Control: no-cache' -o "${ROOT_DIR}/clash/config.yaml" https://raw.githubusercontent.com/wiki/cxjava/a/mac/config.yml
+  cat "${ROOT_DIR}/clash/config.yaml"
 }
 
 reinstall_kcptun() {
@@ -136,6 +142,27 @@ install_aria2c_go() {
   fi
 }
 
+
+reinstall_brook() {
+  rm -rf "${ROOT_DIR}/brook/"
+  install_brook
+}
+
+install_brook() {
+  if [ ! -f "${ROOT_DIR}/brook/brook" ]; then
+    cd "${ROOT_DIR}"
+    mkdir -p "${ROOT_DIR}/brook"
+    cd "${ROOT_DIR}/brook"
+    wget $(curl -s https://api.github.com/repos/txthinking/brook/releases | grep browser_download_url | grep 'brook_darwin_amd64' | head -n 1 | cut -d '"' -f 4)
+    mv brook_darwin_amd64 "${ROOT_DIR}/brook/brook"
+    chmod +x "${ROOT_DIR}/brook/brook"
+    "${ROOT_DIR}/brook/brook" -v
+    echo -e "${green}install brook successfully!${plain}"
+  else
+    echo -e "${yellow}brook already installed!!${plain}"
+  fi
+}
+
 #开始菜单
 start_menu() {
   clear
@@ -143,13 +170,15 @@ start_menu() {
   echo " 介绍：安装mac环境"
   echo " 作者：cxjava"
   echo "========================="
-  echo "1. 安装 gosuv/clash/kcptun/gost/aria2c-go "
+  echo "1. 安装 gosuv/clash/kcptun/gost/aria2c-go/brook "
   echo "2. 重装gosuv"
   echo "21. update gosuv config"
   echo "3. 重装clash"
+  echo "31. update clash config"
   echo "4. 重装kcptun"
   echo "5. 重装gost"
   echo "6. 重装aria2c-go"
+  echo "7. 重装brook"
   echo "0. 退出脚本"
   echo
   read -p "请输入数字:" num
@@ -160,6 +189,7 @@ start_menu() {
     install_kcptun
     install_gost
     install_aria2c_go
+    install_brook
     sleep 2s
     start_menu
     ;;
@@ -178,6 +208,11 @@ start_menu() {
     sleep 2s
     start_menu
     ;;
+  31)
+    update_clash_conf
+    sleep 2s
+    start_menu
+    ;;
   4)
     reinstall_kcptun
     sleep 2s
@@ -190,6 +225,11 @@ start_menu() {
     ;;
   6)
     reinstall_aria2c_go
+    sleep 2s
+    start_menu
+    ;;
+  7)
+    reinstall_brook
     sleep 2s
     start_menu
     ;;
