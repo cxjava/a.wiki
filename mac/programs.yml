@@ -142,3 +142,35 @@
   start_seconds: 3
   stop_timeout: 3
   user: root
+
+
+- name: brook-o1
+  command: ~/Public/Software/brook/brook client -l 127.0.0.1:48181 -i 127.0.0.1 -s 140.238.44.236:59960 -p passw0rd1024 --http
+  environ: []
+  directory: ~/Public/Software/brook
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: brook-o2
+  command: ~/Public/Software/brook/brook client -l 127.0.0.1:48182 -i 127.0.0.1 -s 132.145.113.70:59960 -p passw0rd1024 --http
+  environ: []
+  directory: ~/Public/Software/brook
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: brook-gcp
+  command: ~/Public/Software/brook/brook client -l 127.0.0.1:48183 -i 127.0.0.1 -s 35.234.3.52:59960 -p passw0rd1024 --http
+  environ: []
+  directory: ~/Public/Software/brook
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
