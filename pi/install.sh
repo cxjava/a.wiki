@@ -10,6 +10,7 @@ yellow='\033[0;33m'
 plain='\033[0m'
 
 cur_dir=$(pwd)
+ROOT_DIR="${HOME}"
 
 
 reinstall_gosuv() {
@@ -110,6 +111,31 @@ install_gost() {
   fi
 }
 
+
+reinstall_aria2c_go() {
+  rm -rf "${ROOT_DIR}/aria2c/"
+  install_aria2c_go
+}
+
+install_aria2c_go() {
+  if [ ! -f "${ROOT_DIR}/aria2c/aria2c-go" ]; then
+    cd "${ROOT_DIR}"
+    mkdir -p "${ROOT_DIR}/aria2c"
+    cd "${ROOT_DIR}/aria2c"
+    wget -qO- $(curl -s https://api.github.com/repos/cxjava/AriaNg-go/releases | grep browser_download_url | grep 'Linux_ARM64[.]tar[.]gz' | head -n 1 | cut -d '"' -f 4) | tar xvz
+    mv AriaNg-go_*_Linux_ARM64/AriaNg-go "${ROOT_DIR}/aria2c/aria2c-go"
+    rm -rf AriaNg-go_*
+    chmod +x "${ROOT_DIR}/aria2c/aria2c-go"
+    "${ROOT_DIR}/aria2c/aria2c-go" -v
+    wget -O "${ROOT_DIR}/aria2c/aria2c.conf" https://raw.githubusercontent.com/wiki/cxjava/a/pi/aria2c.conf
+    wget -O "${ROOT_DIR}/aria2c/aria2c" https://user-gold-cdn.xitu.io/2020/1/31/16ffa12ba5ee6728
+    chmod +x "${ROOT_DIR}/aria2c/aria2c"
+    echo -e "${green}install aria2c-go successfully!${plain}"
+  else
+    echo -e "${yellow}aria2c-go already installed!!${plain}"
+  fi
+}
+
 #开始菜单
 start_menu(){
     clear
@@ -117,11 +143,12 @@ start_menu(){
     echo " 介绍：安装pi环境"
     echo " 作者：cxjava"
     echo "========================="
-    echo "1. 安装 gosuv/clash/kcptun/gost "
+    echo "1. 安装 gosuv/clash/kcptun/gost/aria2c "
     echo "2. 重装gosuv"
     echo "3. 重装clash"
     echo "4. 重装kcptun"
     echo "5. 重装gost"
+    echo "6. 重装aria2c"
     echo "0. 退出脚本"
     echo
     read -p "请输入数字:" num
@@ -131,6 +158,7 @@ start_menu(){
       install_clash
       install_kcptun
       install_gost
+      install_aria2c_go
       ;;
       2)
       reinstall_gosuv
@@ -143,6 +171,9 @@ start_menu(){
       ;;
       5)
       reinstall_gost
+      ;;
+      6)
+      reinstall_aria2c_go
       ;;
       0)
       exit 1

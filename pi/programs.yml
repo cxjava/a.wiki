@@ -1,3 +1,21 @@
+- name: aria2c
+  command: /home/pi/aria2c/aria2c --conf-path=/home/pi/aria2c/aria2c.conf
+  environ: []
+  directory: /home/pi/aria2c
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+- name: aria2c-go
+  command: /home/pi/aria2c/aria2c-go server
+  environ: []
+  directory: /home/pi/aria2c
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
 - name: clash
   command: /home/pi/clash/clash -d .
   environ: []
