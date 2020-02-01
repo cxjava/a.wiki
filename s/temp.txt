@@ -43,6 +43,17 @@ https://git.io/JeAvI
 curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeAvI' | sh
 
 ============================
+Raspberry 4B  v7
+
+install.sh
+curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Jv3KO' | sh
+
+rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/Jv3KO && chmod +x ./install.sh && ./install.sh
+
+run.sh
+https://git.io/Jv3KO
+
+============================
 
 
 curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh

@@ -78,9 +78,9 @@ install_kcptun() {
     cd ~
     mkdir ~/kcptun
     cd ~/kcptun
-    wget -qO- $(curl -s https://api.github.com/repos/xtaci/kcptun/releases | grep browser_download_url | grep 'kcptun-linux-armv7' | head -n 1 | cut -d '"' -f 4) | tar xvz
-    mv client_linux_armv7 kcptun
-    rm server_linux_armv7
+    wget -qO- $(curl -s https://api.github.com/repos/xtaci/kcptun/releases | grep browser_download_url | grep 'kcptun-linux-arm7' | head -n 1 | cut -d '"' -f 4) | tar xvz
+    mv client_linux_arm7 kcptun
+    rm server_linux_arm7
     chmod +x ~/kcptun/kcptun
     ~/kcptun/kcptun -v
     echo -e "${green}install kcptun successfully!${plain}"
@@ -126,10 +126,11 @@ install_aria2c_go() {
     mv AriaNg-go_*_Linux_ARMv7/AriaNg-go "${ROOT_DIR}/aria2c/aria2c-go"
     rm -rf AriaNg-go_*
     chmod +x "${ROOT_DIR}/aria2c/aria2c-go"
-    "${ROOT_DIR}/aria2c/aria2c-go" -v
     wget -O "${ROOT_DIR}/aria2c/aria2c.conf" https://raw.githubusercontent.com/wiki/cxjava/a/piv7/aria2c.conf
-    wget -O "${ROOT_DIR}/aria2c/aria2c" https://user-gold-cdn.xitu.io/2020/1/31/16ffa12ba5ee6728
+    wget -O "${ROOT_DIR}/aria2c/aria2c" https://github.com/cxjava/a/releases/download/0.0.1/aria2c
     chmod +x "${ROOT_DIR}/aria2c/aria2c"
+    "${ROOT_DIR}/aria2c/aria2c" -v
+    "${ROOT_DIR}/aria2c/aria2c-go" version
     echo -e "${green}install aria2c-go successfully!${plain}"
   else
     echo -e "${yellow}aria2c-go already installed!!${plain}"
