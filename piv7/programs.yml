@@ -142,3 +142,13 @@
   start_seconds: 3
   stop_timeout: 3
   user: pi
+
+- name: syncthing
+  command: syncthing
+  environ: []
+  directory: /home/pi
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: pi
