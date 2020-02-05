@@ -60,9 +60,9 @@ install_gost() {
     cd ~
     mkdir ~/gost
     cd ~/gost
-    wget -qO- $(curl -s https://api.github.com/repos/ginuerzh/gost/releases | grep browser_download_url | grep 'linux_amd64[.]tar[.]gz' | head -n 1 | cut -d '"' -f 4) | tar xvz
-    mv gost_*_linux_amd64/gost gost
-    rm -rf gost_*_linux_amd64
+    wget $(curl -s https://api.github.com/repos/ginuerzh/gost/releases | grep browser_download_url | grep 'linux-amd64' | head -n 1 | cut -d '"' -f 4)
+    gzip -d gost-linux-amd64*
+    mv gost-linux-amd64* ~/gost/gost
     chmod +x ~/gost/gost
     ~/gost/gost -V
     echo -e "${green}install gost successfully!${plain}"

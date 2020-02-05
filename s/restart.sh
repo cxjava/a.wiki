@@ -30,11 +30,7 @@ main() {
 
   nohup ~/shadowsocks/rust-ss-server -m aes-256-gcm -k b842CAC3757222e0 -s 127.0.0.1:1234 --plugin "v2ray-plugin" --plugin-opts "server" >/dev/null 2>&1 &
 
-  nohup ~/gost/gost -L=h2://:59980 >/dev/null 2>&1 &
-  nohup ~/gost/gost -L=quic://:59981 >/dev/null 2>&1 &
-  nohup ~/gost/gost -L=kcp://:59982 >/dev/null 2>&1 &
-  nohup ~/gost/gost -L=ssh://:59983 >/dev/null 2>&1 &
-  nohup ~/gost/gost -L=h2c://:59984 >/dev/null 2>&1 &
+  nohup ~/gost/gost -L=h2://:59980 -L=quic://:59981 -L=kcp://:59982 -L=ssh://:59983 -L=h2c://:59984 >/dev/null 2>&1 &
 
   nohup ~/kcptun/kcptun -l :59930 -t 127.0.0.1:59947 --crypt none --mode fast3 --nocomp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --key "3c8cb4b5d835c18394670149aea615b859cd9086" --mode fast2 --nocomp >/dev/null 2>&1 &
