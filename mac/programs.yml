@@ -174,3 +174,23 @@
   start_seconds: 3
   stop_timeout: 3
   user: root
+
+- name: xom_clash
+  command: ~/Documents/clashxom/clash -d .
+  environ: []
+  directory: ~/Documents/clashxom
+  start_auto: false
+  start_retries: 3
+  user: root
+- name: markdown
+  command: ~/Public/Software/markdown/markdown
+  environ: []
+  directory: ~/Public/Software/markdown
+  start_auto: true
+  start_retries: 3
+- name: syncthing
+  command: syncthing
+  environ: []
+  directory: /
+  start_auto: true
+  start_retries: 3
