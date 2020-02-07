@@ -10,6 +10,8 @@ killall() {
   kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep gost | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep gosuv | grep -v grep | awk '{print $2}')
+  kill -9 $(ps -ef | grep aria2c | grep -v grep | awk '{print $2}')
+  kill -9 $(ps -ef | grep aria2c-go | grep -v grep | awk '{print $2}')
 }
 
 main() {

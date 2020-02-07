@@ -39,6 +39,35 @@ install_gosuv() {
   fi
 }
 
+
+reinstall_dnscryptproxy() {
+  kill -9 $(ps -ef | grep dnscrypt-proxy | grep -v grep | awk '{print $2}')
+  rm -rf ~/dnscryptproxy/
+  install_dnscryptproxy
+}
+
+install_dnscryptproxy() {
+  if [ ! -f ~/dnscryptproxy/dnscrypt-proxy ]; then
+    cd ~
+    mkdir ~/dnscryptproxy
+    cd ~/dnscryptproxy
+    wget -qO- $(curl -s https://api.github.com/repos/DNSCrypt/dnscrypt-proxy/releases | grep browser_download_url | grep 'dnscrypt-proxy-linux_arm' | head -n 1 | cut -d '"' -f 4) | tar xvz
+    mv linux-arm/dnscrypt-proxy ~/dnscryptproxy/
+    rm -rf linux-arm
+    chmod +x ~/dnscryptproxy/dnscrypt-proxy
+    ~/dnscrypt-proxy/dnscrypt-proxy -version
+    wget -O ~/dnscrypt-proxy/dnscrypt-proxy.toml https://raw.githubusercontent.com/wiki/cxjava/a/piv7/dnscrypt-proxy.toml
+    wget -O ~/dnscrypt-proxy/update.sh https://raw.githubusercontent.com/wiki/cxjava/a/piv7/update.sh
+    chmod +x ~/dnscryptproxy/update.sh
+    ~/dnscryptproxy/update.sh
+    echo -e "${green}install dnscryptproxy successfully!${plain}"
+#    sudo setcap cap_net_bind_service=+eip ~/dnscrypt-proxy/dnscrypt-proxy
+#    sudo setcap -r ~/dnscrypt-proxy/dnscrypt-proxy
+  else
+    echo -e "${yellow} dnscryptproxy installed!!${plain}"
+  fi
+}
+
 reinstall_clash() {
   kill -9 $(ps -ef | grep clash | grep -v grep | awk '{print $2}')
   rm -rf ~/clash/
