@@ -61,8 +61,8 @@ install_dnscryptproxy() {
     chmod +x ~/dnscryptproxy/update.sh
     ~/dnscryptproxy/update.sh
     echo -e "${green}install dnscryptproxy successfully!${plain}"
-#    sudo setcap cap_net_bind_service=+eip ~/dnscrypt-proxy/dnscrypt-proxy
-#    sudo setcap -r ~/dnscrypt-proxy/dnscrypt-proxy
+#    sudo setcap cap_net_bind_service=+eip ~/dnscryptproxy/dnscrypt-proxy
+#    sudo setcap -r ~/dnscryptproxy/dnscrypt-proxy
   else
     echo -e "${yellow} dnscryptproxy installed!!${plain}"
   fi
