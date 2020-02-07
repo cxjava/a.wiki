@@ -55,9 +55,9 @@ install_dnscryptproxy() {
     mv linux-arm/dnscrypt-proxy ~/dnscryptproxy/
     rm -rf linux-arm
     chmod +x ~/dnscryptproxy/dnscrypt-proxy
-    ~/dnscrypt-proxy/dnscrypt-proxy -version
-    wget -O ~/dnscrypt-proxy/dnscrypt-proxy.toml https://raw.githubusercontent.com/wiki/cxjava/a/piv7/dnscrypt-proxy.toml
-    wget -O ~/dnscrypt-proxy/update.sh https://raw.githubusercontent.com/wiki/cxjava/a/piv7/update.sh
+    ~/dnscryptproxy/dnscrypt-proxy -version
+    wget -O ~/dnscryptproxy/dnscrypt-proxy.toml https://raw.githubusercontent.com/wiki/cxjava/a/piv7/dnscrypt-proxy.toml
+    wget -O ~/dnscryptproxy/update.sh https://raw.githubusercontent.com/wiki/cxjava/a/piv7/update.sh
     chmod +x ~/dnscryptproxy/update.sh
     ~/dnscryptproxy/update.sh
     echo -e "${green}install dnscryptproxy successfully!${plain}"
