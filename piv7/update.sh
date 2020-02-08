@@ -5,7 +5,8 @@ echo '# Thanks to all contributors.' >>forwarding-rules.txt
 echo '' >>forwarding-rules.txt
 echo 'test.com 123.123.123.123' >>forwarding-rules.txt
 echo '' >>forwarding-rules.txt
-cat accelerated-domains.china.conf | grep -v '^#server' | sed -e 's|/| |g' -e 's|^server= ||' | sed 's/114.114.114.114/114.114.114.114,223.5.5.5,119.29.29.29/g' >>forwarding-rules.txt
+#cat accelerated-domains.china.conf | grep -v '^#server' | sed -e 's|/| |g' -e 's|^server= ||' | sed 's/114.114.114.114/114.114.114.114,223.5.5.5,119.29.29.29/g' >>forwarding-rules.txt
+cat accelerated-domains.china.conf | grep -v '^#server' | sed -e 's|/| |g' -e 's|^server= ||' | sed 's/114.114.114.114/127.0.0.1:5553/g' >>forwarding-rules.txt
 
 wget -N https://github.com/felixonmars/dnsmasq-china-list/raw/master/bogus-nxdomain.china.conf
 echo '# Converted from https://github.com/felixonmars/dnsmasq-china-list/blob/master/bogus-nxdomain.china.conf' >ip-blacklist.txt
