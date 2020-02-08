@@ -41,8 +41,13 @@ dns:
   listen: 0.0.0.0:6153
   enhanced-mode: fake-ip
   nameserver:
-    - 119.29.29.29
-    - 223.5.5.5
+    - 127.0.0.1
+  # - 223.5.5.5
+  # - 114.114.114.114
+  fallback:
+    - tls://dns.rubyfish.cn:853
+    - tls://1.0.0.1:853
+    - tls://dns.google:853
 
 # 代理节点
 Proxy:
