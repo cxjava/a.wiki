@@ -8,6 +8,7 @@ killall() {
   kill -9 $(ps -ef | grep mr2 | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
+  kill -9 $(ps -ef | grep geph-exit | grep -v grep | awk '{print $2}')
   kill -9 $(lsof -i | grep :599 | grep -v grep)
 }
 main() {
@@ -37,6 +38,7 @@ main() {
   nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp >/dev/null 2>&1 &
 
   nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59939 -r 127.0.0.1:59930 -k 5d835c18394670149 >/dev/null 2>&1 &
+  nohup ~/geph/geph-exit -singleHop :59938 >/dev/null 2>&1 &
 
   nohup ~/brook/brook server -l :59960 -p passw0rd1024 >/dev/null 2>&1 &
 
