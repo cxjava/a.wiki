@@ -25,6 +25,15 @@
   start_seconds: 3
   stop_timeout: 3
   user: pi
+- name: frpc
+  command: /home/pi/frp/frpc -c /home/pi/frp/frpc.ini
+  environ: []
+  directory: /home/pi/frp/
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: pi
 - name: gost-o1
   command: /home/pi/gost/gost -L=:18081 -F=kcp://140.238.44.236:59982
   environ: []
