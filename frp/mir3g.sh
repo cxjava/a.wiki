@@ -6,7 +6,7 @@ CONF_PATH="${ROOT_DIR}/frpc.ini"
 EXE_PATH="${ROOT_DIR}/frpc"
 CONF_URL="https://raw.githubusercontent.com/wiki/cxjava/a/frp/mir3g.ini"
 # frp_0.30.0_linux_mipsle.tar.gz
-EXE_URL="https://user-gold-cdn.xitu.io/2019/12/15/16f08517495e86c0"
+EXE_URL="https://user-gold-cdn.xitu.io/2020/2/12/170372edef9d6b81"
 
 echo "start $SERVICE!!"
 
