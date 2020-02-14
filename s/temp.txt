@@ -20,6 +20,10 @@ smartdns
 curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh
 */59 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/Je5YO' | sh -")&
 
+ps aux|grep smartdns
+sudo systemctl restart smartdns
+ps aux|grep smartdns
+
 ============================
 Raspberry 4B
 
