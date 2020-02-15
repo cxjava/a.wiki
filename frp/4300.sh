@@ -1,7 +1,7 @@
 #!/bin/sh
 
 SERVICE="frp"
-ROOT_DIR="/tmp/frp"
+ROOT_DIR="/opt/bin/frp"
 CONF_PATH="${ROOT_DIR}/frpc.ini"
 EXE_PATH="${ROOT_DIR}/frpc"
 CONF_URL="https://raw.githubusercontent.com/wiki/cxjava/a/frp/4300.ini"
@@ -66,6 +66,7 @@ start() {
 
 force_update() {
   echo "force update $SERVICE"
+  check_dir
   force_kill
   force_update_dir
   force_update_conf

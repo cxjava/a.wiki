@@ -66,6 +66,7 @@ start() {
 
 force_update() {
   echo "force update $SERVICE"
+  check_dir
   force_kill
   force_update_dir
   force_update_conf
