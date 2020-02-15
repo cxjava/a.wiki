@@ -5,6 +5,15 @@ rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh ht
 
 ====================
 
+NETGEAR WNDR4300 CPU:560Mhz
+
+https://git.io/JvlKG
+
+*/50 * * * * (sh -c "curl -kfsSLv 'https://git.io/JvlKG' | sh -")&
+
+
+====================
+
 DIR 878
 https://git.io/JeSKR
 */50 * * * * (sh -c "curl -kfsSLv -H 'Cache-Control: no-cache' 'https://git.io/JeSKR' | sh -")&
