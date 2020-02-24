@@ -18,12 +18,38 @@ clear_iptables() {
   sudo iptables --list
 }
 
+change_ssh_port() {
+  cat /etc/ssh/sshd_config
+  echo 'Port 22' >> /etc/ssh/sshd_config
+  echo 'Port 59909' >> /etc/ssh/sshd_config
+  echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config
+  echo 'StrictModes yes' >> /etc/ssh/sshd_config
+  echo 'PubkeyAuthentication yes' >> /etc/ssh/sshd_config
+  echo 'PasswordAuthentication no' >> /etc/ssh/sshd_config
+  cat /etc/ssh/sshd_config
+  systemctl restart sshd
+  systemctl restart sshd.service
+  systemctl status sshd.service
+  sudo apt-get install -y fail2ban
+  sudo systemctl start fail2ban
+  sudo systemctl enable fail2ban
+  echo '
+[sshd]
+enabled = true
+filter  = sshd
+port    = 59909
+# 这里的59909为你修改后的端口
+logpath = /var/log/auth.log
+maxretry = 3' >> /etc/fail2ban/jail.local
+  sudo systemctl restart fail2ban
+  fail2ban-client status sshd
+}
 install_crontab() {
   if crontab -l | grep "Je6fx"; then
     echo -e "${yellow}restart job already installed!!${plain}"
   else
     echo -e "${green}add restart job!${plain}"
-    cat <(crontab -l) <(echo "30 02 * * * curl -kvfsSL -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log") | crontab -
+    cat <(crontab -l) <(echo "30 20 * * * curl -kvfsSL -H 'Cache-Control: no-cache' 'https://git.io/Je6fx' | sh >> /tmp/restart.log") | crontab -
     crontab -l
     echo -e "${green}add restart job successfully!${plain}"
   fi
@@ -303,7 +329,7 @@ start_menu(){
     echo " 作者：cxjava"
     echo "========================="
     echo "1. 安装 golang/brook/gost/frp/v2ray_plugin/ss/upx/mr2/caddy/kcptun/udp2raw "
-    echo "2. 清除iptables"
+    echo "2. 清除iptables/change_ssh_port"
     echo "3. 添加定时重启脚本到crontab"
     echo "4. 重装golang"
     echo "5. 重装brook"
@@ -333,6 +359,7 @@ start_menu(){
       ;;
       2)
       clear_iptables
+      change_ssh_port
       ;;
       3)
       install_crontab
