@@ -9,7 +9,7 @@ killall() {
   kill -9 $(ps -ef | grep kcptun | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep geph-exit | grep -v grep | awk '{print $2}')
-  kill -9 $(lsof -i | grep :599 | grep -v grep)
+#  kill -9 $(lsof -i | grep :599 | grep -v grep)
 }
 main() {
   echo $(date)
