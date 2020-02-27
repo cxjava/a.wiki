@@ -52,7 +52,10 @@ main() {
   sudo iptables -P FORWARD ACCEPT
   sudo iptables -P OUTPUT ACCEPT
   sudo iptables -F
-
+  sudo systemctl restart sshd
+  sudo systemctl status sshd.service
+  sudo systemctl restart fail2ban
+  sudo fail2ban-client status sshd
   iptables --list
 
   echo $(date)
