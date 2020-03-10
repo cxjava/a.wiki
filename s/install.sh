@@ -16,6 +16,10 @@ clear_iptables() {
   sudo iptables -P OUTPUT ACCEPT
   sudo iptables -F
   sudo iptables --list
+  echo "ulimit -n 65535">> ~/.bashrc
+  echo "ulimit -n 65535">> ~/.zshrc
+  source ~/.bashrc
+  source ~/.zshrc
 }
 
 change_ssh_port() {
@@ -203,7 +207,6 @@ net.core.netdev_max_backlog = 250000
 net.core.somaxconn = 4096
 net.ipv4.tcp_syncookies = 1
 net.ipv4.tcp_tw_reuse = 1
-net.ipv4.tcp_tw_recycle = 0
 net.ipv4.tcp_fin_timeout = 30
 net.ipv4.tcp_keepalive_time = 1200
 net.ipv4.ip_local_port_range = 10000 65000
@@ -214,10 +217,8 @@ net.ipv4.tcp_mem = 25600 51200 102400
 net.ipv4.tcp_rmem = 4096 87380 67108864
 net.ipv4.tcp_wmem = 4096 65536 67108864
 net.ipv4.tcp_mtu_probing = 1
-net.core.rmem_max=26214400 // BDP - bandwidth delay product
-net.core.rmem_default=26214400
-net.core.wmem_max=26214400
-net.core.wmem_default=26214400
+net.core.rmem_default=67108864
+net.core.wmem_default=67108864
 net.core.netdev_max_backlog=2048 // proportional to -rcvwnd' >>/etc/sysctl.conf
     sysctl -p
     echo -e "${green}install rust-ss-server successfully!${plain}"
