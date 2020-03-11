@@ -10,12 +10,88 @@ plain='\033[0m'
 
 cur_dir=$(pwd)
 
+
+init() {
+  sudo apt-get update -y && sudo apt-get upgrade -y
+  sudo apt-get install git wget curl zsh tcsh lsof -y
+
+
+  sudo -i
+  passwd
+
+  ubuntu@instance-20191029-2333:~$ sudo -i
+  root@instance-20191029-2333:~# passwd
+  Enter new UNIX password:
+  Retype new UNIX password:
+  passwd: password updated successfully
+  root@instance-20191029-2333:~#
+
+  sh -c "$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+
+  mkdir ~/.zsh
+  cd ~/.zsh
+  git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ~/.zsh/zsh-syntax-highlighting
+  echo "source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" >> ${ZDOTDIR:-$HOME}/.zshrc
+
+  mkdir ~/.zsh
+  cd ~/.zsh
+  git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
+  echo "source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" >> ${ZDOTDIR:-$HOME}/.zshrc
+
+  mkdir /root/.ssh
+  chmod 700 /root/.ssh
+  touch /root/.ssh/authorized_keys
+  chmod 600 /root/.ssh/authorized_keys
+
+  chsh -s $( which bash )
+
+  sudo chsh -s /bin/zsh  $( which bash )
+
+  wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh && chmod +x bbr.sh && ./bbr.sh
+
+  uname -r
+  sysctl net.ipv4.tcp_available_congestion_control
+  sysctl net.ipv4.tcp_congestion_control
+  sysctl net.core.default_qdisc
+  lsmod | grep bbr
+
+  sudo apt update -y
+  sudo apt upgrade -y
+  sudo apt full-upgrade -y
+  sudo apt autoremove -y
+
+
+  export VPN_SERVER_WG_PORT=59991
+
+  wget https://github.com/teddysun/across/raw/master/wireguard.sh && chmod +x wireguard.sh && ./wireguard.sh
+
+  #停止firewall
+  systemctl stop firewalld.service
+
+  #禁止firewall开机启动
+  systemctl disable firewalld.service
+
+  #关闭iptables
+  service iptables stop
+
+  #去掉iptables开机启动
+  chkconfig iptables off
+
+
+}
+
 clear_iptables() {
   sudo iptables -P INPUT ACCEPT
   sudo iptables -P FORWARD ACCEPT
   sudo iptables -P OUTPUT ACCEPT
   sudo iptables -F
   sudo iptables --list
+
+  sudo echo 'sudo iptables -P INPUT ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -P OUTPUT ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -F' >> /etc/rc.local
+
   echo "ulimit -n 65535">> ~/.bashrc
   echo "ulimit -n 65535">> ~/.zshrc
   source ~/.bashrc
@@ -25,7 +101,7 @@ clear_iptables() {
 change_ssh_port() {
   cat /etc/ssh/sshd_config
   echo 'Port 22' >> /etc/ssh/sshd_config
-  echo 'Port 59909' >> /etc/ssh/sshd_config
+  echo 'Port 49909' >> /etc/ssh/sshd_config
   echo 'PermitRootLogin yes' >> /etc/ssh/sshd_config
   echo 'StrictModes yes' >> /etc/ssh/sshd_config
   echo 'PubkeyAuthentication yes' >> /etc/ssh/sshd_config
@@ -41,8 +117,8 @@ change_ssh_port() {
 [sshd]
 enabled = true
 filter  = sshd
-port    = 59909
-# 这里的59909为你修改后的端口
+port    = 49909
+# 这里的49909为你修改后的端口
 logpath = /var/log/auth.log
 maxretry = 3' >> /etc/fail2ban/jail.local
   sudo systemctl restart fail2ban
@@ -219,6 +295,7 @@ net.ipv4.tcp_wmem = 4096 65536 67108864
 net.ipv4.tcp_mtu_probing = 1
 net.core.rmem_default=67108864
 net.core.wmem_default=67108864
+net.ipv4.ip_forward = 1
 net.core.netdev_max_backlog=2048 // proportional to -rcvwnd' >>/etc/sysctl.conf
     sysctl -p
     echo -e "${green}install rust-ss-server successfully!${plain}"
