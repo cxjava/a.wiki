@@ -56,17 +56,17 @@ Proxy:
   - { name: "gost-o2", type: http, server: 127.0.0.1, port: 18082}
   - { name: "gost-gcp", type: http, server: 127.0.0.1, port: 18083}
 
-  - { name: "o1-rc4", type: ss, server: 127.0.0.1, port: 19930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "o1-chacha", type: ss, server: 127.0.0.1, port: 19931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
-  - { name: "o1-256gcm", type: ss, server: 127.0.0.1, port: 19932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
+  - { name: "o1-xchacha20", type: ss, server: 127.0.0.1, port: 19930, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "o1-chacha", type: ss, server: 127.0.0.1, port: 19931, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "o1-256gcm", type: ss, server: 127.0.0.1, port: 19932, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
 
-  - { name: "o2-rc4", type: ss, server: 127.0.0.1, port: 29930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "o2-chacha", type: ss, server: 127.0.0.1, port: 29931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
-  - { name: "o2-256gcm", type: ss, server: 127.0.0.1, port: 29932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
+  - { name: "o2-xchacha20", type: ss, server: 127.0.0.1, port: 29930, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "o2-chacha", type: ss, server: 127.0.0.1, port: 29931, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "o2-256gcm", type: ss, server: 127.0.0.1, port: 29932, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
 
-  - { name: "gcp-rc4", type: ss, server: 127.0.0.1, port: 39930, cipher: rc4-md5, password: "K5cF778F63443579", udp: false }
-  - { name: "gcp-chacha", type: ss, server: 127.0.0.1, port: 39931, cipher: chacha20-ietf, password: "K5cF778F63443579", udp: false }
-  - { name: "gcp-256gcm", type: ss, server: 127.0.0.1, port: 39932, cipher: aes-256-gcm, password: "K5cF778F63443579", udp: false }
+  - { name: "gcp-xchacha20", type: ss, server: 127.0.0.1, port: 39930, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "gcp-chacha", type: ss, server: 127.0.0.1, port: 39931, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "gcp-256gcm", type: ss, server: 127.0.0.1, port: 39932, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
 
   - { name: "_1", type: ss, server: de1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
   - { name: "_2", type: ss, server: de1-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
@@ -133,7 +133,7 @@ Proxy Group:
   # 注意，不同于 Surge，后面要用到的策略组要放到前面
 
   # url-test 通过指定的 URL 测试并选择延迟最低的节点
-  - { name: "UrlTest", type: url-test, proxies: ["gost-o1", "gost-o2", "gost-gcp", "o1-rc4", "o1-chacha", "o1-256gcm", "o2-rc4", "o2-chacha", "o2-256gcm", "gcp-rc4", "gcp-chacha", "gcp-256gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
+  - { name: "UrlTest", type: url-test, proxies: ["gost-o1", "gost-o2", "gost-gcp", "o1-xchacha20", "o1-chacha", "o1-256gcm", "o2-xchacha20", "o2-chacha", "o2-256gcm", "gcp-xchacha20", "gcp-chacha", "gcp-256gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
 
   # fallback 通过指定的 URL 测试并选择可用的节点，当 1 故障不可用时自动切换到 2 以此类推
   # - { name: "FallBack", type: fallback, proxies: ["_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
@@ -142,7 +142,7 @@ Proxy Group:
   # - { name: "LoadBalance", type: load-balance, proxies: ["_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
 
   # 代理节点选择
-  - { name: "PROXY", type: select, proxies: ["UrlTest", "gost-o1", "gost-o2", "gost-gcp", "o1-rc4", "o1-chacha", "o1-256gcm", "o2-rc4", "o2-chacha", "o2-256gcm", "gcp-rc4", "gcp-chacha", "gcp-256gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"] }
+  - { name: "PROXY", type: select, proxies: ["UrlTest", "gost-o1", "gost-o2", "gost-gcp", "o1-xchacha20", "o1-chacha", "o1-256gcm", "o2-xchacha20", "o2-chacha", "o2-256gcm", "gcp-xchacha20", "gcp-chacha", "gcp-256gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"] }
   - { name: "ADBlock", type: select, proxies: [ "DIRECT", "adbyby"] }
   # 白名单模式 PROXY，黑名单模式 DIRECT
   - { name: "Final", type: select, proxies: ["PROXY", "DIRECT", "ADBlock"] }

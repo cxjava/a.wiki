@@ -44,7 +44,7 @@
   stop_timeout: 3
   user: pi
 - name: gost-o2
-  command: /home/pi/gost/gost -L=:18082 -F=kcp://132.145.113.70:59982
+  command: /home/pi/gost/gost -L=:18082 -F=kcp://140.238.39.58:59982
   environ: []
   directory: /home/pi/gost
   start_auto: true
@@ -61,7 +61,7 @@
   start_seconds: 3
   stop_timeout: 3
   user: pi
-- name: kcp-o1-rc4
+- name: kcp-o1-xchacha20
   command: /home/pi/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
@@ -81,7 +81,7 @@
   stop_timeout: 3
   user: pi
 
-- name: kcp-o1-256gcm
+- name: kcp-o1-128gcm
   command: /home/pi/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
@@ -91,8 +91,8 @@
   stop_timeout: 3
   user: pi
 
-- name: kcp-o2-rc4
-  command: /home/pi/kcptun/kcptun -r 132.145.113.70:59930 -l :29930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+- name: kcp-o2-xchacha20
+  command: /home/pi/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -102,7 +102,7 @@
   user: pi
 
 - name: kcp-o2-chacha
-  command: /home/pi/kcptun/kcptun -r 132.145.113.70:59931 -l :29931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: /home/pi/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -111,8 +111,8 @@
   stop_timeout: 3
   user: pi
 
-- name: kcp-o2-256gcm
-  command: /home/pi/kcptun/kcptun -r 132.145.113.70:59932 -l :29932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+- name: kcp-o2-128gcm
+  command: /home/pi/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -122,7 +122,7 @@
   user: pi
 
 
-- name: kcp-gcp-rc4
+- name: kcp-gcp-xchacha20
   command: /home/pi/kcptun/kcptun -r 35.234.3.52:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
@@ -142,7 +142,7 @@
   stop_timeout: 3
   user: pi
 
-- name: kcp-gcp-256gcm
+- name: kcp-gcp-128gcm
   command: /home/pi/kcptun/kcptun -r 35.234.3.52:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: /home/pi/kcptun
