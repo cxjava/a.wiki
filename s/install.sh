@@ -65,6 +65,10 @@ init() {
 
   wget https://github.com/teddysun/across/raw/master/wireguard.sh && chmod +x wireguard.sh && ./wireguard.sh
 
+
+  wget https://raw.githubusercontent.com/complexorganizations/wireguard-manager/master/wireguard-server.sh && chmod +x wireguard-server.sh && ./wireguard-server.sh
+
+
   #停止firewall
   systemctl stop firewalld.service
 
