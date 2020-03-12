@@ -87,12 +87,25 @@ init() {
   echo "export VPN_SERVER_WG_PORT=59991" >> ~/.zshrc
 
   echo "export LANGUAGE=en_US.UTF-8
-  export LANG=en_US.UTF-8
-  export LC_ALL=en_US.UTF-8">> ~/.bashrc
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8">> ~/.zshrc
 
-  echo "export LANGUAGE=en_US.UTF-8
-  export LANG=en_US.UTF-8
-  export LC_ALL=en_US.UTF-8">> ~/.zshrc
+  sed -i 's/ZSH_THEME="robbyrussell"/ZSH_THEME="ys"/g' ~/.zshrc
+  source ~/.zshrc
+
+  apt-get -y remove wireguard wireguard-dkms wireguard-tools
+
+  rm -f /usr/bin/wg
+  rm -f /usr/bin/wg-quick
+  rm -f /usr/share/man/man8/wg.8
+  rm -f /usr/share/man/man8/wg-quick.8
+  modprobe -r wireguard
+  rm -fr /etc/wireguard
+
+  cat /etc/wireguard/wg0.conf
+  cat /etc/wireguard/wg0_client
+
+  sed 's/要被取代的字串/新的字串/g'
 
 }
 
