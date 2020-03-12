@@ -44,7 +44,7 @@
   stop_timeout: 3
   user: root
 - name: gost-gcp
-  command: ~/Public/Software/gost/gost -L=:18083 -F=kcp://35.234.3.52:59982
+  command: ~/Public/Software/gost/gost -L=:18083 -F=kcp://34.92.213.226:59982
   environ: []
   directory: ~/Public/Software/gost
   start_auto: true
@@ -114,7 +114,7 @@
 
 
 - name: kcp-gcp-xchacha20
-  command: ~/Public/Software/kcptun/kcptun -r 35.234.3.52:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.92.213.226:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -124,7 +124,7 @@
   user: root
 
 - name: kcp-gcp-chacha
-  command: ~/Public/Software/kcptun/kcptun -r 35.234.3.52:59931 -l :39931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.92.213.226:59931 -l :39931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -134,7 +134,7 @@
   user: root
 
 - name: kcp-gcp-128gcm
-  command: ~/Public/Software/kcptun/kcptun -r 35.234.3.52:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.92.213.226:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -166,7 +166,7 @@
   user: root
 
 - name: brook-gcp
-  command: ~/Public/Software/brook/brook client -l 127.0.0.1:48183 -i 127.0.0.1 -s 35.234.3.52:59960 -p passw0rd1024 --http
+  command: ~/Public/Software/brook/brook client -l 127.0.0.1:48183 -i 127.0.0.1 -s 34.92.213.226:59960 -p passw0rd1024 --http
   environ: []
   directory: ~/Public/Software/brook
   start_auto: true
