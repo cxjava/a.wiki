@@ -76,9 +76,12 @@ init() {
 
   #去掉iptables开机启动
   chkconfig iptables off
-echo "export LANGUAGE=en_US.UTF-8
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8">> ~/.bashrc
+
+  sudo locale-gen en_US.UTF-8
+
+  echo "export LANGUAGE=en_US.UTF-8
+  export LANG=en_US.UTF-8
+  export LC_ALL=en_US.UTF-8">> ~/.bashrc
 
   echo "export LANGUAGE=en_US.UTF-8
   export LANG=en_US.UTF-8
