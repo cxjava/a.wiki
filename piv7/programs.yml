@@ -152,6 +152,16 @@
   stop_timeout: 3
   user: pi
 
+- name: brook-kcp
+  command: /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :7777 --rcvwnd 2548 --crypt none --mode fast --nocomp
+  environ: []
+  directory: /home/pi/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: pi
+
 - name: syncthing
   command: syncthing
   environ: []
