@@ -153,7 +153,7 @@
   user: root
 
 - name: brook-o1-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --rcvwnd 2548 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -173,7 +173,7 @@
   user: root
 
 - name: brook-o2-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --rcvwnd 2548 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -193,7 +193,7 @@
   user: root
 
 - name: brook-gcp-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --rcvwnd 2548 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
