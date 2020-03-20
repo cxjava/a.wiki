@@ -107,6 +107,8 @@ export LC_ALL=en_US.UTF-8">> ~/.zshrc
 
   sed 's/要被取代的字串/新的字串/g'
 
+  hostname o111 or o222  or gcp
+
 }
 
 clear_iptables() {
