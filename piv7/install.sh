@@ -40,6 +40,26 @@ install_gosuv() {
 }
 
 
+reinstall_brook() {
+  rm -rf "${ROOT_DIR}/brook/"
+  install_brook
+}
+
+install_brook() {
+  if [ ! -f "${ROOT_DIR}/brook/brook" ]; then
+    cd "${ROOT_DIR}"
+    mkdir -p "${ROOT_DIR}/brook"
+    cd "${ROOT_DIR}/brook"
+    wget $(curl -s https://api.github.com/repos/txthinking/brook/releases | grep browser_download_url | grep 'brook_linux_arm7' | head -n 1 | cut -d '"' -f 4)
+    mv brook_linux_arm7 "${ROOT_DIR}/brook/brook"
+    chmod +x "${ROOT_DIR}/brook/brook"
+    "${ROOT_DIR}/brook/brook" -v
+    echo -e "${green}install brook successfully!${plain}"
+  else
+    echo -e "${yellow}brook already installed!!${plain}"
+  fi
+}
+
 reinstall_dnscryptproxy() {
   kill -9 $(ps -ef | grep dnscrypt-proxy | grep -v grep | awk '{print $2}')
   rm -rf ~/dnscryptproxy/
@@ -179,6 +199,7 @@ start_menu(){
     echo "4. 重装kcptun"
     echo "5. 重装gost"
     echo "6. 重装aria2c"
+    echo "7. 重装brook"
     echo "0. 退出脚本"
     echo
     read -p "请输入数字:" num
@@ -204,6 +225,9 @@ start_menu(){
       ;;
       6)
       reinstall_aria2c_go
+      ;;
+      7)
+      reinstall_brook
       ;;
       0)
       exit 1
