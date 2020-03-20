@@ -53,7 +53,7 @@
   stop_timeout: 3
   user: root
 - name: kcp-o1-xchacha20
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -63,7 +63,7 @@
   user: root
 
 - name: kcp-o1-chacha
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -73,7 +73,7 @@
   user: root
 
 - name: kcp-o1-128gcm
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -83,7 +83,7 @@
   user: root
 
 - name: kcp-o2-xchacha20
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -93,7 +93,7 @@
   user: root
 
 - name: kcp-o2-chacha
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -103,7 +103,7 @@
   user: root
 
 - name: kcp-o2-128gcm
-  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -114,7 +114,7 @@
 
 
 - name: kcp-gcp-xchacha20
-  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -124,7 +124,7 @@
   user: root
 
 - name: kcp-gcp-chacha
-  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
@@ -134,7 +134,7 @@
   user: root
 
 - name: kcp-gcp-128gcm
-  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt aes-128 --mode fast2 --nocomp
+  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
   start_auto: true
