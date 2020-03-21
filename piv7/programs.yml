@@ -75,7 +75,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -85,7 +85,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -216,6 +216,47 @@
   command: syncthing
   environ: []
   directory: /home/pi
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: o1-tunnel-ssh-fast
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 2 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  environ: []
+  directory: /home/pi/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: o1-tunnel-h2c-fast
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  environ: []
+  directory: /home/pi/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: o1-tunnel-chacha20
+  command: ~/gost/gost -L=tcp://:19931/127.0.0.1:59948?ttl=60 -F=h2c://127.0.0.1:8567?ping=60
+  environ: []
+  directory: /home/pi/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: o1-tunnel-gcm
+  command: ~/gost/gost -L=tcp://:19932/127.0.0.1:59949?ttl=60 -F=ssh://127.0.0.1:4567?ping=60
+  environ: []
+  directory: /home/pi/kcptun
   start_auto: true
   start_retries: 3
   start_seconds: 3
