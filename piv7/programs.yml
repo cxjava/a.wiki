@@ -223,7 +223,7 @@
   user: root
 
 - name: o1-tunnel-ssh-fast
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 2 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 3 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -233,7 +233,7 @@
   user: root
 
 - name: o1-tunnel-h2c-fast
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 3 --rcvwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
