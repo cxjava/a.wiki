@@ -62,7 +62,7 @@
   stop_timeout: 3
   user: root
 - name: kcp-o1-xchacha20
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -72,7 +72,7 @@
   user: root
 
 - name: kcp-o1-chacha
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -82,7 +82,7 @@
   user: root
 
 - name: kcp-o1-128gcm
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -92,7 +92,7 @@
   user: root
 
 - name: kcp-o2-xchacha20
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -102,7 +102,7 @@
   user: root
 
 - name: kcp-o2-chacha
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -112,7 +112,7 @@
   user: root
 
 - name: kcp-o2-128gcm
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -123,7 +123,7 @@
 
 
 - name: kcp-gcp-xchacha20
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -133,7 +133,7 @@
   user: root
 
 - name: kcp-gcp-chacha
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -143,7 +143,7 @@
   user: root
 
 - name: kcp-gcp-128gcm
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -153,7 +153,7 @@
   user: root
 
 - name: brook-o1-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --conn 3 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -173,7 +173,7 @@
   user: root
 
 - name: brook-o2-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --conn 3 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -193,7 +193,7 @@
   user: root
 
 - name: brook-gcp-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --conn 3 --rcvwnd 2048 --crypt none --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
