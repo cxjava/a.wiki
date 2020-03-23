@@ -232,6 +232,16 @@
   stop_timeout: 3
   user: root
 
+- name: o1-tunnel-http-fast
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 3 --autoexpire 0 --scavengettl -1 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  environ: []
+  directory: /home/pi/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
 - name: o1-tunnel-chacha20-h2c
   command: ~/gost/gost -L=tcp://:19931/127.0.0.1:59948?ttl=60 -F=h2c://127.0.0.1:8567?ping=20
   environ: []
@@ -243,8 +253,8 @@
   user: root
 
 
-- name: o1-tunnel-gcm-h2c
-  command: ~/gost/gost -L=tcp://:19932/127.0.0.1:59949?ttl=60 -F=h2c://127.0.0.1:8567?ping=20
+- name: o1-tunnel-gcm-http
+  command: ~/gost/gost -L=tcp://:19932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:4567?ping=20
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
