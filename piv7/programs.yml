@@ -223,7 +223,7 @@
   user: root
 
 - name: o1-tunnel-h2c-fast
-  command: /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -233,7 +233,7 @@
   user: root
 
 - name: o1-tunnel-http-fast
-  command: /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59934 -l :4567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
