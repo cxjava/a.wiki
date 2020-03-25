@@ -37,8 +37,8 @@ main() {
 
   nohup ~/kcptun/kcptun -l :59937 -t 127.0.0.1:59960 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp >/dev/null 2>&1 &
 
-  nohup ~/kcptun/kcptun -l :59934 -t 127.0.0.1:59985 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59938 -t 127.0.0.1:59984 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59939 -t 127.0.0.1:59985 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp --tcp >/dev/null 2>&1 &
 
 #  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59939 -r 127.0.0.1:59930 -k 5d835c18394670149 >/dev/null 2>&1 &
 #  nohup ~/geph/geph-exit -keyfile ~/geph/keyfile.bin -singleHop :59938 >/dev/null 2>&1 &
