@@ -227,7 +227,7 @@
   user: root
 
 
-- name: o1-tunnel-gcm-h2c
+- name: o2-tunnel-gcm-h2c
   command: ~/Public/Software/gost/gost -L=tcp://:29932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:48568?ping=20
   environ: []
   directory: ~/Public/Software/gost
@@ -249,7 +249,7 @@
   user: root
 
 
-- name: o1-tunnel-gcm-h2c
+- name: kcp-tunnel-gcm-h2c
   command: ~/Public/Software/gost/gost -L=tcp://:39932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:48569?ping=20
   environ: []
   directory: ~/Public/Software/gost
