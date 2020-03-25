@@ -76,7 +76,7 @@
   command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -106,7 +106,7 @@
   command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -137,7 +137,7 @@
   command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --conn 3 --rcvwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: ~/Public/Software/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -194,3 +194,67 @@
   directory: /
   start_auto: true
   start_retries: 3
+
+- name: o1-tunnel-h2c-fast
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.44.236:59938 -l :48567 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  environ: []
+  directory: ~/Public/Software/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: o1-tunnel-gcm-h2c
+  command: ~/Public/Software/gost/gost -L=tcp://:19932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:48567?ping=20
+  environ: []
+  directory: ~/Public/Software/gost
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: o2-tunnel-h2c-fast
+  command: ~/Public/Software/kcptun/kcptun -r 140.238.39.58:59938 -l :48568 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  environ: []
+  directory: ~/Public/Software/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: o1-tunnel-gcm-h2c
+  command: ~/Public/Software/gost/gost -L=tcp://:29932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:48568?ping=20
+  environ: []
+  directory: ~/Public/Software/gost
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: kcp-tunnel-h2c-fast
+  command: ~/Public/Software/kcptun/kcptun -r 34.85.106.173:59938 -l :48569 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  environ: []
+  directory: ~/Public/Software/kcptun
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+
+- name: o1-tunnel-gcm-h2c
+  command: ~/Public/Software/gost/gost -L=tcp://:39932/127.0.0.1:59949?ttl=60 -F=http://127.0.0.1:48569?ping=20
+  environ: []
+  directory: ~/Public/Software/gost
+  start_auto: true
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
