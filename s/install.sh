@@ -449,6 +449,7 @@ start_menu(){
     echo "10. 重装mr2"
     echo "11. 重装kcptun"
     echo "12. 重装udp2raw"
+    echo "13. 重装gost/ss/kcptun"
     echo "0. 退出脚本"
     echo
     read -p "请输入数字:" num
@@ -499,6 +500,11 @@ start_menu(){
       ;;
       12)
       reinstall_udp2raw
+      ;;
+      13)
+      reinstall_gost
+      reinstall_ss
+      reinstall_kcptun
       ;;
       0)
       exit 1
