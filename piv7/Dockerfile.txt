@@ -16,3 +16,9 @@ EXPOSE 22 80 8118
 
 CMD ["/bin/bash", "-c", "/adbyby/adbyby"]
 
+
+
+--autoexpire 多长时间后使用新的udp连接
+--scavengettl 如果之前过期的udp连接所承载的服务没断开则为其保留多长时间或到其断开
+
+
