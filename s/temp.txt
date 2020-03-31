@@ -1,7 +1,15 @@
 ============VPS==========
-rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh https://git.io/Je6fx && chmod +x ./restart.sh && ./restart.sh
+sudo su
+wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh && chmod +x bbr.sh && ./bbr.sh
 
-rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeAg7 && chmod +x ./install.sh && ./install.sh
+  uname -r
+  sysctl net.ipv4.tcp_available_congestion_control
+  sysctl net.ipv4.tcp_congestion_control
+  sysctl net.core.default_qdisc
+  lsmod | grep bbr
+rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh https://git.io/Je6fx && chmod +x ./restart.sh
+
+rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeAg7 && chmod +x ./install.sh
 
 ====================
 

@@ -18,6 +18,7 @@ main() {
   echo $(date)
 
   nohup ~/gosuv/gosuv shutdown >/dev/null 2>&1 &
+  nohup ~/supervisor/supervisord -c supervisor.conf -d >> /tmp/supervisor.log &
 
   ps aux | grep 'kcptun\|clash\|gost\|gosuv'
 

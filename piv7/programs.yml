@@ -234,7 +234,7 @@
 
 
 - name: tunnel-1
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 35.220.132.150:59938 -l :8567 --conn 2 --autoexpire 300 --scavengettl 120 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: false
@@ -246,10 +246,10 @@
 
 
 - name: tunnel-2
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.92.101.13:59938 -l :8567 --conn 2 --autoexpire 300 --scavengettl 120 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: false
+  start_auto: true
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -258,7 +258,7 @@
 
 
 - name: tunnel-3
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59938 -l :8567 --conn 2 --autoexpire 300 --scavengettl 120 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
   start_auto: false
