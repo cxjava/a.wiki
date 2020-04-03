@@ -42,6 +42,7 @@ main() {
 
 #  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59939 -r 127.0.0.1:59930 -k 5d835c18394670149 >/dev/null 2>&1 &
 #  nohup ~/geph/geph-exit -keyfile ~/geph/keyfile.bin -singleHop :59938 >/dev/null 2>&1 &
+#  nohup /home/pi/supervisor/supervisord -c /home/pi/supervisor/supervisor.conf -d >/dev/null 2>&1 &
 
   nohup ~/brook/brook server -l :59960 -p passw0rd1024 >/dev/null 2>&1 &
 
