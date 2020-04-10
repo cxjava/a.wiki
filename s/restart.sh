@@ -14,6 +14,20 @@ killall() {
 main() {
   echo $(date)
 
+
+  sudo iptables -P INPUT ACCEPT
+  sudo iptables -P FORWARD ACCEPT
+  sudo iptables -P OUTPUT ACCEPT
+  sudo iptables -F
+  sudo iptables -X
+  sudo iptables -t nat -F
+  sudo iptables -t nat -X
+  sudo iptables -t mangle -F
+  sudo iptables -t mangle -X
+  sudo iptables iptables -t raw -F
+  sudo iptables -t raw -X
+  sudo iptables -L -n -v
+
   killall
   service caddy stop
   wg-quick down wg0
@@ -55,17 +69,6 @@ main() {
 
   wg-quick up wg0
 
-  sudo iptables -P INPUT ACCEPT
-  sudo iptables -P FORWARD ACCEPT
-  sudo iptables -P OUTPUT ACCEPT
-  sudo iptables -F
-  sudo iptables -X
-  sudo iptables -t nat -F
-  sudo iptables -t nat -X
-  sudo iptables -t mangle -F
-  sudo iptables -t mangle -X
-  sudo iptables iptables -t raw -F
-  sudo iptables -t raw -X
   sudo iptables -L -n -v
 
   sudo systemctl restart sshd

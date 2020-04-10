@@ -135,7 +135,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: false
+  start_auto: true
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -146,7 +146,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39941 -l :29932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -156,7 +156,7 @@
   command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39941 -r 140.238.39.58:59910 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -186,7 +186,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: false
+  start_auto: true
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -197,7 +197,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39942 -l :39932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -207,7 +207,7 @@
   command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39942 -r 34.85.106.173:59910 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -215,7 +215,7 @@
 
 
 - name: brook-o1-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: false
@@ -235,7 +235,7 @@
   user: root
 
 - name: brook-o2-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -255,7 +255,7 @@
   user: root
 
 - name: brook-gcp-kcp
-  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp
+  command: sudo /home/pi/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
