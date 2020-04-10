@@ -306,10 +306,10 @@
   user: root
 
 - name: o1-tunnel-h2c-fast
-  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: false
+  start_auto: true
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
@@ -320,7 +320,7 @@
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39936 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp
   environ: []
   directory: /home/pi/kcptun
-  start_auto: true
+  start_auto: false
   start_retries: 3
   start_seconds: 3
   stop_timeout: 3
