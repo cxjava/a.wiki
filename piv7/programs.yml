@@ -91,7 +91,7 @@
   stop_timeout: 3
   user: root
 
-- name: kcp-o1-128gcm
+- name: kcp-o1-128gcm-udp
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39940 -l :19932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
@@ -142,7 +142,7 @@
   user: root
 
 
-- name: kcp-o2-128gcm
+- name: kcp-o2-128gcm-udp
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39941 -l :29932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
@@ -193,7 +193,7 @@
   user: root
 
 
-- name: kcp-gcp-128gcm
+- name: kcp-gcp-128gcm-udp
   command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39942 -l :39932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /home/pi/kcptun
