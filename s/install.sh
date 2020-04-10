@@ -417,7 +417,7 @@ install_udp2raw() {
     cd ~
     mkdir ~/udp2raw
     cd ~/udp2raw
-    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20181113.0/udp2raw_binaries.tar.gz
+    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20190716.test.0/udp2raw_binaries.tar.gz
     tar -zxvf udp2raw_binaries.tar.gz
     mv udp2raw_amd64 udp2raw
     rm udp2raw_*

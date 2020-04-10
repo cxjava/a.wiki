@@ -35,12 +35,17 @@ main() {
   nohup ~/kcptun/kcptun -l :59931 -t 127.0.0.1:59948 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp >/dev/null 2>&1 &
   nohup ~/kcptun/kcptun -l :59932 -t 127.0.0.1:59949 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp >/dev/null 2>&1 &
 
+  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59910 -r 127.0.0.1:59932 -k 94670149aea615b8 --fix-gro >/dev/null 2>&1 &
+
   nohup ~/kcptun/kcptun -l :59937 -t 127.0.0.1:59960 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp >/dev/null 2>&1 &
 
   nohup ~/kcptun/kcptun -l :59938 -t 127.0.0.1:59984 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp >/dev/null 2>&1 &
-  nohup ~/kcptun/kcptun -l :59939 -t 127.0.0.1:59984 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp --tcp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59939 -t 127.0.0.1:59984 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp >/dev/null 2>&1 &
 
-#  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59939 -r 127.0.0.1:59930 -k 5d835c18394670149 >/dev/null 2>&1 &
+#  kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
+#  kill -9 $(lsof -i | grep :59939 | grep -v grep)
+  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59911 -r 127.0.0.1:59938 -k 94670149aea615b8 --fix-gro >/dev/null 2>&1 &
+  nohup ~/udp2raw/udp2raw -s -l 0.0.0.0:59912 -r 127.0.0.1:59939 -k 94670149aea615b8 --fix-gro >/dev/null 2>&1 &
 #  nohup ~/geph/geph-exit -keyfile ~/geph/keyfile.bin -singleHop :59938 >/dev/null 2>&1 &
 #  nohup /home/pi/supervisor/supervisord -c /home/pi/supervisor/supervisor.conf -d >/dev/null 2>&1 &
 
@@ -56,11 +61,20 @@ main() {
   sudo iptables -P FORWARD ACCEPT
   sudo iptables -P OUTPUT ACCEPT
   sudo iptables -F
+  sudo iptables -X
+  sudo iptables -t nat -F
+  sudo iptables -t nat -X
+  sudo iptables -t mangle -F
+  sudo iptables -t mangle -X
+  sudo iptables iptables -t raw -F
+  sudo iptables -t raw -X
+  sudo iptables -L -n -v
+
   sudo systemctl restart sshd
   sudo systemctl status sshd.service
   sudo systemctl restart fail2ban
   sudo fail2ban-client status sshd
-  iptables --list
+  sudo iptables -L -n -v
 
   echo $(date)
   ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun'

@@ -186,6 +186,29 @@ install_aria2c_go() {
   fi
 }
 
+reinstall_udp2raw() {
+  kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
+  rm -rf ~/udp2raw/
+  install_udp2raw
+}
+
+install_udp2raw() {
+  if [ ! -f ~/udp2raw/udp2raw ]; then
+    cd ~
+    mkdir ~/udp2raw
+    cd ~/udp2raw
+    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20190716.test.0/udp2raw_binaries.tar.gz
+    tar -zxvf udp2raw_binaries.tar.gz
+    mv udp2raw_arm udp2raw
+    rm udp2raw_*
+    rm version.txt
+    chmod +x ~/udp2raw/udp2raw
+    ~/udp2raw/udp2raw --help
+    echo -e "${green}install udp2raw successfully!${plain}"
+  else
+    echo -e "${yellow}udp2raw already installed!!${plain}"
+  fi
+}
 #开始菜单
 start_menu(){
     clear
