@@ -24,7 +24,7 @@ main() {
   sudo iptables -t nat -X
   sudo iptables -t mangle -F
   sudo iptables -t mangle -X
-  sudo iptables iptables -t raw -F
+  sudo iptables -t raw -F
   sudo iptables -t raw -X
   sudo iptables -L -n -v
 
