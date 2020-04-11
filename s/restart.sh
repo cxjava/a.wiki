@@ -52,7 +52,7 @@ main() {
   nohup ~/kcptun/kcptun -l :59937 -t 127.0.0.1:59960 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp --tcp >/dev/null 2>&1 &
 
   nohup ~/kcptun/kcptun -l :59938 -t 127.0.0.1:59984 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp >/dev/null 2>&1 &
-  nohup ~/kcptun/kcptun -l :59939 -t 127.0.0.1:59984 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp >/dev/null 2>&1 &
+  nohup ~/kcptun/kcptun -l :59939 -t 127.0.0.1:59984 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp --tcp >/dev/null 2>&1 &
 
 #  kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
 #  kill -9 $(lsof -i | grep :59939 | grep -v grep)

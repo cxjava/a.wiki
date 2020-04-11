@@ -285,7 +285,47 @@
   user: root
 
 
-- name: udp2raw1
+- name: udp2raw-gcp
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 34.85.106.173:59911 -k 94670149aea615b8 --fix-gro
+  environ: []
+  directory: /home/pi/udp2raw
+  start_auto: false
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: udp2raw-gcp-normal
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 34.85.106.173:59912 -k 94670149aea615b8 --fix-gro
+  environ: []
+  directory: /home/pi/udp2raw
+  start_auto: false
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: udp2raw-o2
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.39.58:59911 -k 94670149aea615b8 --fix-gro
+  environ: []
+  directory: /home/pi/udp2raw
+  start_auto: false
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: udp2raw-o2-normal
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.39.58:59912 -k 94670149aea615b8 --fix-gro
+  environ: []
+  directory: /home/pi/udp2raw
+  start_auto: false
+  start_retries: 3
+  start_seconds: 3
+  stop_timeout: 3
+  user: root
+
+- name: udp2raw-o1
   command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.44.236:59911 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
@@ -295,7 +335,7 @@
   stop_timeout: 3
   user: root
 
-- name: udp2raw2
+- name: udp2raw-o1-normal
   command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.44.236:59912 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
@@ -306,7 +346,7 @@
   user: root
 
 - name: o1-tunnel-h2c-fast
-  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 5 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: true
@@ -317,7 +357,7 @@
 
 
 - name: o1-tunnel-h2c-normal
-  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39936 -l :8567 --conn 3 --autoexpire 0 --scavengettl -1 --keepalive 5 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp
+  command: sudo /home/pi/kcptun/kcptun -r 127.0.0.1:39936 -l :8567 --conn 3 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp
   environ: []
   directory: /home/pi/kcptun
   start_auto: false
@@ -337,7 +377,7 @@
   user: root
 
 
-- name: o1-tunnel-gcm-http
+- name: o1-tunnel-gcm-h2c
   command: /home/pi/gost/gost -L=tcp://:19932/127.0.0.1:59949?ttl=60 -F=h2c://127.0.0.1:8567?ping=20
   environ: []
   directory: /home/pi/kcptun
