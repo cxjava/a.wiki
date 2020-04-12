@@ -286,7 +286,7 @@
 
 
 - name: udp2raw-gcp
-  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 34.85.106.173:59911 -k 94670149aea615b8 --fix-gro
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 34.92.101.13:59911 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
   start_auto: false
@@ -296,7 +296,7 @@
   user: root
 
 - name: udp2raw-gcp-normal
-  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 34.85.106.173:59912 -k 94670149aea615b8 --fix-gro
+  command: sudo /home/pi/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 34.92.101.13:59912 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /home/pi/udp2raw
   start_auto: false
