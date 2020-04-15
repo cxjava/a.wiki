@@ -11,6 +11,8 @@ rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh ht
 
 rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeAg7 && chmod +x ./install.sh
 
+curl -kfsSLv https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
+
 ====================
 
 NETGEAR WNDR4300 CPU:560Mhz
