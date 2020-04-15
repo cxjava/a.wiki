@@ -15,7 +15,7 @@ funWithParam() {
   watermark_name="${filename}_watermark.mp4"
 
   echo "Rclone config detected"
-  echo -e "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+  echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
   echo "start download $filename"
 
@@ -48,3 +48,5 @@ funWithParam() {
 for i in "NiY-xCfvsjg" "aSbs3edLFRk" "nDz6UxlkpoA"; do
   funWithParam $i
 done
+
+rm -rf rclone.conf
