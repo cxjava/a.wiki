@@ -4,9 +4,7 @@ watermark="/root/watermark.jpg"
 textFile="/root/text.txt"
 fontFile="/root/simhei.ttf"
 
-array=("https://www.youtube.com/watch?v=NiY-xCfvsjg" "https://www.youtube.com/watch?v=aSbs3edLFRk" "https://www.youtube.com/watch?v=nDz6UxlkpoA")
-
-for i in "${array[@]}"; do
+for i in "NiY-xCfvsjg" "aSbs3edLFRk" "nDz6UxlkpoA"; do
   funWithParam $i
 done
 
@@ -14,7 +12,7 @@ funWithParam() {
 
   videoUrl="$1"
 
-  filename=$(youtube-dl $videoUrl -f 'best[height<=1080]' --get-filename)
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=1080]' --get-filename)
 
   echo $filename
 
