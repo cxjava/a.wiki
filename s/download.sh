@@ -4,10 +4,6 @@ watermark="/root/watermark.jpg"
 textFile="/root/text.txt"
 fontFile="/root/simhei.ttf"
 
-for i in "NiY-xCfvsjg" "aSbs3edLFRk" "nDz6UxlkpoA"; do
-  funWithParam $i
-done
-
 funWithParam() {
 
   videoUrl="$1"
@@ -48,3 +44,7 @@ funWithParam() {
   echo "finish download $filename"
 
 }
+
+for i in "NiY-xCfvsjg" "aSbs3edLFRk" "nDz6UxlkpoA"; do
+  funWithParam $i
+done
