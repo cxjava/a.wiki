@@ -4,7 +4,7 @@ watermark="/root/watermark.jpg"
 textFile="/root/text.txt"
 fontFile="/root/simhei.ttf"
 
-array=(one two three)
+array=("https://www.youtube.com/watch?v=NiY-xCfvsjg" "https://www.youtube.com/watch?v=aSbs3edLFRk" "https://www.youtube.com/watch?v=nDz6UxlkpoA")
 
 for i in "${array[@]}"; do
   funWithParam $i
