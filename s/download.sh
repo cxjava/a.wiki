@@ -16,9 +16,6 @@ funWithParam() {
 
   watermark_name="${filename}_watermark.mp4"
 
-  echo "Rclone config detected"
-  echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
-
   echo "start download $filename"
 
   youtube-dl ${videoUrl} -f 'best[height<=720]' -v
@@ -48,6 +45,11 @@ funWithParam() {
   echo "finish download $filename"
 
 }
+
+
+echo "Rclone config detected"
+echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+
 
 # Blippi all 160
 #for i in "PKBtmAU0caI" "fdQ72fTORg8" "sRmByDMcMF4" "Qavd3I3kMak" "ClQShkPou0M" "JfETdDhaIF8" "abKZYpyEjD8" "X6k7sGUzprI" "bvVPBd3ZoxY" "Pk3Sj9bnFrY" "eGaNvkZCVQE" "8qRoI9XAYSc" "TLBR6PRi5Bc" "ZzoXzVbSFXE"; do
