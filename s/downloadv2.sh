@@ -57,7 +57,7 @@ funWithParam() {
 
   videoUrl="$1"
 
-  filename=$()
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=720]' --get-filename)
 
   echo $filename
 
