@@ -23,6 +23,11 @@ youtube-dl --version
 curl https://rclone.org/install.sh | sudo bash
 rclone version
 
+
+echo "Rclone config detected"
+echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+
+
 check_ffmpeg() {
 
   if [ ! -f $watermark ]; then
@@ -47,9 +52,6 @@ check_ffmpeg() {
 
   ls -al /opt/
 }
-
-echo "Rclone config detected"
-echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
 funWithParam() {
 
