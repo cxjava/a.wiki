@@ -13,9 +13,14 @@ timedatectl set-timezone Asia/Shanghai
 
 date +"%Y-%m-%d %T"
 sudo apt-get update
-sudo apt-get install -y ffmpeg youtube-dl rclone
+sudo apt-get install -y ffmpeg
 ffmpeg -version
+
+sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl
+sudo chmod a+rx /usr/local/bin/youtube-dl
 youtube-dl --version
+
+curl https://rclone.org/install.sh | sudo bash
 rclone version
 
 check_ffmpeg() {
@@ -43,18 +48,19 @@ check_ffmpeg() {
   ls -al /opt/
 }
 
+echo "Rclone config detected"
+echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+
 funWithParam() {
 
   videoUrl="$1"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=720]' --get-filename)
+  filename=$()
 
   echo $filename
 
   watermark_name="${filename}_watermark.mp4"
 
-  echo "Rclone config detected"
-  echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
   echo "start download $filename"
 
@@ -93,3 +99,4 @@ for i in "PKBtmAU0caI" "fdQ72fTORg8" "sRmByDMcMF4" "Qavd3I3kMak" "ClQShkPou0M" "
 done
 
 rm -rf rclone.conf
+youtube-dl "https://www.youtube.com/watch?v=PKBtmAU0caI" -f 'best[height<=720]' --get-filename
