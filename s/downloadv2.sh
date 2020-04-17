@@ -14,12 +14,7 @@ timedatectl set-timezone Asia/Shanghai
 date +"%Y-%m-%d %T"
 
 check_ffmpeg() {
-  if ! [ -x "$(command -v ffmpeg)" ]; then
-    echo 'installing ffmpeg!'
-    apt-get update && apt-get install -y ffmpeg
-  else
-    echo "ffmpeg already installed!!"
-  fi
+  apt-get update && apt-get install -y ffmpeg
   ffmpeg -version
   if [ ! -f $watermark ]; then
     curl -sSL https://raw.githubusercontent.com/wiki/cxjava/a/s/watermark.jpg -o /root/watermark.jpg
