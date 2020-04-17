@@ -25,7 +25,7 @@ rclone version
 
 
 echo "Rclone config detected"
-echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+echo "[DRIVE]\n$RCLONE_CONFIG" > rclone.conf
 
 
 check_ffmpeg() {
@@ -56,6 +56,7 @@ check_ffmpeg() {
 funWithParam() {
 
   videoUrl="$1"
+  pwd
 
   filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=720]' --get-filename)
 
@@ -77,7 +78,7 @@ funWithParam() {
   echo "time2 $n2"
   echo "time3 $n3"
 
-  ffmpeg -i "${filename}" -i "${watermark}" -filter_complex "[0:v][1:v]overlay=main_w-overlay_w-5:main_h-overlay_h-5:enable='lt(mod(t\,${n1})\,${n3})',drawtext=fontfile=${fontFile}:textfile=${textFile}:y=10:x=(w-text_w)/2:fontsize=34:fontcolor=yellow@0.5:enable='lt(mod(t\,${n2})\,${n3})'" "${watermark_name}"
+  ffmpeg -i "${filename}" -i "${watermark}" -filter_complex "[0:v][1:v]overlay=main_w-overlay_w-5:main_h-overlay_h-5:enable='lt(mod(t\,${n1})\,${n3})',drawtext=fontfile=${fontFile}:textfile=${textFile}:y=10:x=(w-text_w)/2:fontsize=34:fontcolor=yellow@0.5:enable='lt(mod(t\,${n2})\,${n3})'" "${watermark_name}" < /dev/null
 
   echo "start Rclone"
 #  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" 2>&1
