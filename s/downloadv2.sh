@@ -1,8 +1,8 @@
 #!/bin/bash
 
-watermark="/root/watermark.jpg"
-textFile="/root/text.txt"
-fontFile="/root/simhei.ttf"
+watermark="/opt/watermark.jpg"
+textFile="/opt/text.txt"
+fontFile="/opt/simhei.ttf"
 RCLONE_DESTINATION="/Dave_and_Ava_Halloween_Songs"
 
 
@@ -12,24 +12,26 @@ RCLONE_DESTINATION="/Dave_and_Ava_Halloween_Songs"
 timedatectl set-timezone Asia/Shanghai
 
 date +"%Y-%m-%d %T"
+sudo apt-get update
+sudo apt-get install -y ffmpeg
+ffmpeg -version
 
 check_ffmpeg() {
-  apt-get update && apt-get install -y ffmpeg
-  ffmpeg -version
+
   if [ ! -f $watermark ]; then
-    curl -sSL https://raw.githubusercontent.com/wiki/cxjava/a/s/watermark.jpg -o /root/watermark.jpg
+    curl -sSL https://raw.githubusercontent.com/wiki/cxjava/a/s/watermark.jpg -o $watermark
   else
     echo "$watermark already installed!!"
   fi
 
   if [ ! -f $textFile ]; then
-    echo "微信视频号:恩仔双语成长记" >/root/text.txt
+    echo "微信视频号:恩仔双语成长记" > $textFile
   else
     echo "$textFile already installed!!"
   fi
 
   if [ ! -f $fontFile ]; then
-    curl -sSL https://github.com/cxjava/j2ee/releases/download/v0.0.2/simhei.ttf -o /root/simhei.ttf
+    curl -sSL https://github.com/cxjava/j2ee/releases/download/v0.0.2/simhei.ttf -o $fontFile
   else
     echo "$fontFile already installed!!"
   fi
@@ -45,11 +47,11 @@ check_tool() {
   fi
 
   if [ ! -f /bin/rclone ]; then
-    curl -sSL https://downloads.rclone.org/v1.51.0/rclone-v1.51.0-linux-amd64.zip -o /root/rclone-v1.51.0-linux-amd64.zip
-    unzip -n /root/rclone-v1.51.0-linux-amd64.zip -d /bin
-    rm -rf /root/rclone-v1.51.0-linux-amd64.zip
-    mv /bin/rclone-v1.51.0-linux-amd64/rclone /bin/rclone
-    rm -rf /bin/rclone-v1.51.0-linux-amd64
+    curl -sSL https://downloads.rclone.org/v1.51.0/rclone-v1.51.0-linux-amd64.zip -o /opt/rclone-v1.51.0-linux-amd64.zip
+    unzip -n /opt/rclone-v1.51.0-linux-amd64.zip -d .
+    rm -rf /opt/rclone-v1.51.0-linux-amd64.zip
+    mv /opt/rclone-v1.51.0-linux-amd64/rclone /bin/rclone
+    rm -rf /opt/rclone-v1.51.0-linux-amd64
     chmod a+rx /bin/rclone
   else
     echo "rclone already installed!!"
