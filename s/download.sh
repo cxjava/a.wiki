@@ -37,7 +37,7 @@ funWithParam() {
 
   echo "start Rclone"
 #  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION" 2>&1
-  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" 2>&1
+  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION"
   echo "finish Rclone"
 
   echo "start delete $filename"
