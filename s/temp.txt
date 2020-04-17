@@ -15,6 +15,8 @@ https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 
 
 https://secret-atoll-50073.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
 
+https://infinite-hollows-82885.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
+
 ====================
 
 NETGEAR WNDR4300 CPU:560Mhz
