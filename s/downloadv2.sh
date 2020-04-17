@@ -16,7 +16,7 @@ sudo apt-get update
 sudo apt-get install -y ffmpeg youtube-dl rclone
 ffmpeg -version
 youtube-dl --version
-rclone
+rclone version
 
 check_ffmpeg() {
 
