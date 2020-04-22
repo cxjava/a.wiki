@@ -11,11 +11,11 @@ rm -f ./restart.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o restart.sh ht
 
 rm -f ./install.sh && curl -kfsSLv -H 'Cache-Control: no-cache' -o install.sh https://git.io/JeAg7 && chmod +x ./install.sh
 
-https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
+https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh?c | sh
 
-https://secret-atoll-50073.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
+https://secret-atoll-50073.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh?b | sh
 
-https://infinite-hollows-82885.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh | sh
+https://infinite-hollows-82885.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/download.sh?a | sh
 
 ====================
 
