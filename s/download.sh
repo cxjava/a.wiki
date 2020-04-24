@@ -75,3 +75,4 @@ for i in "ZcU6qDgXaeo" "nmkNfZE4s6I" "jjtpVNLAblQ" "zN8DUInXKpI" "bgXTXve1n9A" "
 done
 
 rm -rf rclone.conf
+rm -rf /root/pcs_config.json
