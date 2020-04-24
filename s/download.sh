@@ -6,6 +6,18 @@ fontFile="/root/simhei.ttf"
 RCLONE_DESTINATION="/BabyBus"
 #RCLONE_DESTINATION="/Blippi"
 #RCLONE_DESTINATION="/Blippi_Toys"
+#RCLONE_DESTINATION="/Art_for_Kids_Hub"
+
+checkBaidu(){
+  if [ ! -f /root/BaiduPCS-Go ]; then
+    curl -sSL $(curl -sSL https://api.github.com/repos/cxjava/BaiduPCS-Go/releases | grep browser_download_url | grep 'linux_amd64' | head -n 1 | cut -d '"' -f 4) | zcat > /root/BaiduPCS-Go
+    chmod +x /root/BaiduPCS-Go
+  else
+    echo "/root/BaiduPCS-Go already installed!!"
+  fi
+  echo "baidu pan config detected"
+  echo "$PCS_CONFIG" > /root/pcs_config.json
+}
 
 funWithParam() {
 
@@ -33,10 +45,14 @@ funWithParam() {
 
 #  ffmpeg -i "${filename}" -i "${watermark}" -filter_complex "[0:v][1:v]overlay=main_w-overlay_w-5:main_h-overlay_h-5:enable='lt(mod(t\,${n1})\,${n3})',drawtext=fontfile=${fontFile}:textfile=${textFile}:y=10:x=(w-text_w)/2:fontsize=34:fontcolor=yellow@0.5:enable='lt(mod(t\,${n2})\,${n3})'" "${watermark_name}" </dev/null
 
-  echo "start Rclone"
-#  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
-  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION"
-  echo "finish Rclone"
+#  echo "start Rclone"
+##  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
+#  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION"
+#  echo "finish Rclone"
+
+  echo "start baidu"
+  /root/BaiduPCS-Go upload "${filename}" "$RCLONE_DESTINATION"
+  echo "finish baidu"
 
   echo "start delete $filename"
   rm -rf "${filename}"
@@ -47,6 +63,7 @@ funWithParam() {
 
 }
 
+checkBaidu
 
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
