@@ -56,10 +56,10 @@ install_clash() {
     mv clash-linux-amd64* "${ROOT_DIR}/clash/clash"
     chmod +x "${ROOT_DIR}/clash/clash"
     "${ROOT_DIR}/clash/clash" -v
-    if [ ! -f "${CUR_DIR}/config.yml" ]; then
+    if [ ! -f "${CUR_DIR}/config.yaml" ]; then
       wget -O "${ROOT_DIR}/clash/config.yaml" https://raw.githubusercontent.com/wiki/cxjava/a/64/config.yaml
     else
-      cp "${CUR_DIR}/config.yml" "${ROOT_DIR}/clash/config.yaml"
+      cp "${CUR_DIR}/config.yaml" "${ROOT_DIR}/clash/config.yaml"
     fi
     wget -O "${ROOT_DIR}/clash/Country.mmdb" https://github.com/Dreamacro/maxmind-geoip/releases/latest/download/Country.mmdb
     wget -O "${ROOT_DIR}/clash/ui.zip" https://user-gold-cdn.xitu.io/2019/12/30/16f573d8303b68d5
