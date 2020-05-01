@@ -22,8 +22,9 @@ checkBaidu(){
 funWithParam() {
 
   videoUrl="$1"
+  format="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=720]' --get-filename)
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s')
 
   echo $filename
 
@@ -31,7 +32,7 @@ funWithParam() {
 
   echo "start download $filename"
 
-  youtube-dl ${videoUrl} -f 'best[height<=720]' -v
+  youtube-dl ${videoUrl} -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v
   echo "finish download $filename"
 
   n1=$(((RANDOM % 30) + 40))

@@ -1,0 +1,5 @@
+https://github.com/rufengsuixing/luci-app-adguardhome/releases
+
+opkg install luci-app-adguardhome_1.0-1_x86_64.ipk
+
+
