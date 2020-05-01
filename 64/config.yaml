@@ -41,13 +41,12 @@ dns:
   listen: 0.0.0.0:6153
   enhanced-mode: fake-ip
   nameserver:
-    - 127.0.0.1
-  # - 223.5.5.5
-  # - 114.114.114.114
+    - 223.5.5.5
+    - 114.114.114.114
   fallback:
-    - tls://dns.rubyfish.cn:853
+    - tls://115.159.131.230:853
     - tls://1.0.0.1:853
-    - tls://dns.google:853
+    - tls://8.8.4.4:853
 
 # 代理节点
 Proxy:
@@ -77,81 +76,33 @@ Proxy:
   - { name: "gcp-chacha", type: ss, server: 127.0.0.1, port: 39931, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
   - { name: "gcp-128gcm", type: ss, server: 127.0.0.1, port: 39932, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
 
-  - { name: "_1", type: ss, server: de1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "_2", type: ss, server: de1-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "_3", type: ss, server: nl1-sta112.48360.pw, port: 42111, cipher: chacha20-ietf-poly1305, password: "TGX8ycaydrcsby5", udp: false }
-  - { name: "_4", type: ss, server: nl1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "_5", type: ss, server: nl1-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "_6", type: ss, server: nl1-sta83.yg2wx.pw, port: 13294, cipher: chacha20-ietf-poly1305, password: "fY4k6zYnFHApSTF", udp: false }
-  - { name: "AU_澳大利亚", type: ss, server: au.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "DE_德国", type: ss, server: de.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "GB_英国", type: ss, server: uk.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "HK_香港1", type: ss, server: 47.52.229.178, port: 31568, cipher: chacha20-ietf-poly1305, password: "ss123", udp: false }
-  - { name: "HK_香港2", type: ss, server: au1-sta112.48360.pw, port: 42111, cipher: chacha20-ietf-poly1305, password: "TGX8ycaydrcsby5", udp: false }
-  - { name: "HK_香港3", type: ss, server: au1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "HK_香港4", type: ss, server: hk5-sta112.48360.pw, port: 42111, cipher: chacha20-ietf-poly1305, password: "TGX8ycaydrcsby5", udp: false }
-  - { name: "HK_香港5", type: ss, server: hk5-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "HK_香港6", type: ss, server: hk5-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "HK_香港7", type: ss, server: hk5-sta83.yg2wx.pw, port: 13294, cipher: chacha20-ietf-poly1305, password: "fY4k6zYnFHApSTF", udp: false }
-  - { name: "JP_日本1", type: ss, server: hk.yuntiss.pro, port: 15538, cipher: aes-256-gcm, password: "a090227d", udp: false }
-  - { name: "JP_日本2", type: ss, server: hk2.yuntiss.pro, port: 15538, cipher: aes-256-gcm, password: "a090227d", udp: false }
-  - { name: "JP_日本3", type: ss, server: jp01.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本4", type: ss, server: jp03.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本5", type: ss, server: jp04.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本6", type: ss, server: jp05.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本7", type: ss, server: jp06.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本8", type: ss, server: jp07.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本9", type: ss, server: jp08.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "JP_日本10", type: ss, server: jp1-sta112.48360.pw, port: 42111, cipher: chacha20-ietf-poly1305, password: "TGX8ycaydrcsby5", udp: false }
-  - { name: "JP_日本11", type: ss, server: jp1-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "JP_日本12", type: ss, server: jp1-sta30.bn6zq.pw, port: 39173, cipher: chacha20-ietf-poly1305, password: "DyBn4M3CaXzdraf", udp: false }
-  - { name: "JP_日本13", type: ss, server: jp1-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "JP_日本14", type: ss, server: jp1-sta52.kug2y.pw, port: 22098, cipher: chacha20-ietf-poly1305, password: "tYhDg5sJ677beAx", udp: false }
-  - { name: "JP_日本15", type: ss, server: jp1-sta6.06e59.space, port: 11379, cipher: chacha20-ietf-poly1305, password: "7UuH4TejmcbkF7K", udp: false }
-  - { name: "JP_日本16", type: ss, server: jp1-sta83.yg2wx.pw, port: 13294, cipher: chacha20-ietf-poly1305, password: "fY4k6zYnFHApSTF", udp: false }
-  - { name: "JP_日本17", type: ss, server: jp2-sta112.48360.pw, port: 42111, cipher: chacha20-ietf-poly1305, password: "TGX8ycaydrcsby5", udp: false }
-  - { name: "JP_日本18", type: ss, server: jp2-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "JP_日本19", type: ss, server: jp2-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "JP_日本20", type: ss, server: jp2-sta83.yg2wx.pw, port: 13294, cipher: chacha20-ietf-poly1305, password: "fY4k6zYnFHApSTF", udp: false }
-  - { name: "JP_日本21", type: ss, server: jp3-sta2.06e59.space, port: 15515, cipher: chacha20-ietf-poly1305, password: "GEDM77TNMKu9MUu", udp: false }
-  - { name: "JP_日本22", type: ss, server: jp3-sta47.htone.pw, port: 17238, cipher: chacha20-ietf-poly1305, password: "XP4nmhnzLJBa6jT", udp: false }
-  - { name: "JP_日本23", type: ss, server: usa.yuntiss.pro, port: 15538, cipher: aes-256-gcm, password: "a090227d", udp: false }
-  - { name: "SG_新加坡1", type: ss, server: sg01.0bad.com, port: 34077, cipher: aes-128-cfb, password: "h71514", udp: false }
-  - { name: "SG_新加坡2", type: ss, server: sgp01.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国1", type: ss, server: 67.216.222.81, port: 6443, cipher: chacha20-ietf-poly1305, password: "6174", udp: false }
-  - { name: "US_美国2", type: ss, server: chaojp.swdt.shop, port: 1113, cipher: aes-256-cfb, password: "1837129387", udp: false }
-  - { name: "US_美国3", type: ss, server: fr.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国4", type: ss, server: ru02.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国5", type: ss, server: ru03.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国6", type: ss, server: ru04.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国7", type: ss, server: ru05.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国8", type: ss, server: ru06.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国9", type: ss, server: ru07.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国10", type: ss, server: ru08.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国11", type: ss, server: ss.41115102.com, port: 1433, cipher: aes-128-gcm, password: "6392019", udp: false }
-  - { name: "US_美国12", type: ss, server: us0.0bad.com, port: 34077, cipher: aes-128-cfb, password: "h71514", udp: false }
-  - { name: "US_美国13", type: ss, server: us01.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国14", type: ss, server: us02.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国15", type: ss, server: us03.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国16", type: ss, server: us04.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国17", type: ss, server: us05.longlongtimenosee.com, port: 32927, cipher: rc4-md5, password: "s7y2s8LTc9", udp: false }
-  - { name: "US_美国18", type: ss, server: us6.0bad.com, port: 34077, cipher: aes-128-cfb, password: "h71514", udp: false }
+  - { name: "og-o1-xchacha20", type: ss, server: 140.238.44.236, port: 59947, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-o1-chacha", type: ss, server: 140.238.44.236, port: 59948, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-o1-128gcm", type: ss, server: 140.238.44.236, port: 59949, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
+
+  - { name: "og-o2-xchacha20", type: ss, server: 140.238.39.58, port: 59947, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-o2-chacha", type: ss, server: 140.238.39.58, port: 59948, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-o2-128gcm", type: ss, server: 140.238.39.58, port: 59949, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
+
+  - { name: "og-gcp-xchacha20", type: ss, server: 34.85.106.173, port: 59947, cipher: xchacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-gcp-chacha", type: ss, server: 34.85.106.173, port: 59948, cipher: chacha20-ietf-poly1305, password: "K5cF778F63443579", udp: false }
+  - { name: "og-gcp-128gcm", type: ss, server: 34.85.106.173, port: 59949, cipher: aes-128-gcm, password: "K5cF778F63443579", udp: false }
 
 # 代理组策略
 Proxy Group:
   # 注意，不同于 Surge，后面要用到的策略组要放到前面
 
   # url-test 通过指定的 URL 测试并选择延迟最低的节点
-  - { name: "UrlTest", type: url-test, proxies: ["gost-o1", "gost-o2", "gost-gcp","brook-o1", "brook-o2", "brook-gcp", "o1-xchacha20", "o1-chacha", "o1-128gcm", "o2-xchacha20", "o2-chacha", "o2-128gcm", "gcp-xchacha20", "gcp-chacha", "gcp-128gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
+  - { name: "UrlTest", type: url-test, proxies: ["gost-o1", "gost-o2", "gost-gcp","brook-o1", "brook-o2", "brook-gcp", "o1-xchacha20", "o1-chacha", "o1-128gcm", "o2-xchacha20", "o2-chacha", "o2-128gcm", "gcp-xchacha20", "gcp-chacha", "gcp-128gcm", "og-o1-xchacha20", "og-o1-chacha", "og-o1-128gcm", "og-o2-xchacha20", "og-o2-chacha", "og-o2-128gcm", "og-gcp-xchacha20", "og-gcp-chacha", "og-gcp-128gcm"], url: "http://www.gstatic.com/generate_204", interval: 300 }
 
   # fallback 通过指定的 URL 测试并选择可用的节点，当 1 故障不可用时自动切换到 2 以此类推
-  # - { name: "FallBack", type: fallback, proxies: ["_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
+  # - { name: "FallBack", type: fallback, proxies: ["og-o1-xchacha20", "og-o1-chacha", "og-o1-128gcm", "og-o2-xchacha20", "og-o2-chacha", "og-o2-128gcm", "og-gcp-xchacha20", "og-gcp-chacha", "og-gcp-128gcm",], url: "http://www.gstatic.com/generate_204", interval: 300 }
 
   # load-balance: 负载均衡
-  # - { name: "LoadBalance", type: load-balance, proxies: ["_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"], url: "http://www.gstatic.com/generate_204", interval: 300 }
+  # - { name: "LoadBalance", type: load-balance, proxies: ["og-o1-xchacha20", "og-o1-chacha", "og-o1-128gcm", "og-o2-xchacha20", "og-o2-chacha", "og-o2-128gcm", "og-gcp-xchacha20", "og-gcp-chacha", "og-gcp-128gcm",], url: "http://www.gstatic.com/generate_204", interval: 300 }
 
   # 代理节点选择
-  - { name: "PROXY", type: select, proxies: ["UrlTest", "gost-o1", "gost-o2", "gost-gcp","brook-o1", "brook-o2", "brook-gcp", "o1-xchacha20", "o1-chacha", "o1-128gcm", "o2-xchacha20", "o2-chacha", "o2-128gcm", "gcp-xchacha20", "gcp-chacha", "gcp-128gcm", "_1", "_2", "_3", "_4", "_5", "_6", "AU_澳大利亚", "DE_德国", "GB_英国", "HK_香港1", "HK_香港2", "HK_香港3", "HK_香港4", "HK_香港5", "HK_香港6", "HK_香港7", "JP_日本1", "JP_日本2", "JP_日本3", "JP_日本4", "JP_日本5", "JP_日本6", "JP_日本7", "JP_日本8", "JP_日本9", "JP_日本10", "JP_日本11", "JP_日本12", "JP_日本13", "JP_日本14", "JP_日本15", "JP_日本16", "JP_日本17", "JP_日本18", "JP_日本19", "JP_日本20", "JP_日本21", "JP_日本22", "JP_日本23", "SG_新加坡1", "SG_新加坡2", "US_美国1", "US_美国2", "US_美国3", "US_美国4", "US_美国5", "US_美国6", "US_美国7", "US_美国8", "US_美国9", "US_美国10", "US_美国11", "US_美国12", "US_美国13", "US_美国14", "US_美国15", "US_美国16", "US_美国17", "US_美国18"] }
+  - { name: "PROXY", type: select, proxies: ["UrlTest", "gost-o1", "gost-o2", "gost-gcp","brook-o1", "brook-o2", "brook-gcp", "o1-xchacha20", "o1-chacha", "o1-128gcm", "o2-xchacha20", "o2-chacha", "o2-128gcm", "gcp-xchacha20", "gcp-chacha", "gcp-128gcm","og-o1-xchacha20", "og-o1-chacha", "og-o1-128gcm", "og-o2-xchacha20", "og-o2-chacha", "og-o2-128gcm", "og-gcp-xchacha20", "og-gcp-chacha", "og-gcp-128gcm"] }
   - { name: "ADBlock", type: select, proxies: [ "DIRECT", "adbyby"] }
   # 白名单模式 PROXY，黑名单模式 DIRECT
   - { name: "Final", type: select, proxies: ["PROXY", "DIRECT", "ADBlock"] }
