@@ -35,7 +35,7 @@
   stop_timeout: 3
   user: root
 - name: kcp-o1-xchacha20
-  command: sudo /root/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.44.236:59930 -l :19930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -45,7 +45,7 @@
   user: root
 
 - name: kcp-o1-chacha
-  command: sudo /root/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.44.236:59931 -l :19931 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -55,7 +55,7 @@
   user: root
 
 - name: kcp-o1-128gcm
-  command: sudo /root/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.44.236:59932 -l :19932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -65,7 +65,7 @@
   user: root
 
 - name: kcp-o1-128gcm-udp
-  command: sudo /root/kcptun/kcptun -r 127.0.0.1:39940 -l :19932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 127.0.0.1:39940 -l :19932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -75,7 +75,7 @@
   user: root
 
 - name: kcp-o1-128gcm-udp2raw
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39940 -r 140.238.44.236:59910 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39940 -r 140.238.44.236:59910 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -85,7 +85,7 @@
   user: root
 
 - name: kcp-o2-xchacha20
-  command: sudo /root/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.39.58:59930 -l :29930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -95,7 +95,7 @@
   user: root
 
 - name: kcp-o2-chacha
-  command: sudo /root/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.39.58:59931 -l :29931 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -105,7 +105,7 @@
   user: root
 
 - name: kcp-o2-128gcm
-  command: sudo /root/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: /root/kcptun/kcptun -r 140.238.39.58:59932 -l :29932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -116,7 +116,7 @@
 
 
 - name: kcp-o2-128gcm-udp
-  command: sudo /root/kcptun/kcptun -r 127.0.0.1:39941 -l :29932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 127.0.0.1:39941 -l :29932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -126,7 +126,7 @@
   user: root
 
 - name: kcp-o2-128gcm-udp2raw
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39941 -r 140.238.39.58:59910 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39941 -r 140.238.39.58:59910 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -136,7 +136,7 @@
   user: root
 
 - name: kcp-gcp-xchacha20
-  command: sudo /root/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 34.85.106.173:59930 -l :39930 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast3 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -146,7 +146,7 @@
   user: root
 
 - name: kcp-gcp-chacha
-  command: sudo /root/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
+  command: /root/kcptun/kcptun -r 34.85.106.173:59931 -l :39931 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast2 --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -156,7 +156,7 @@
   user: root
 
 - name: kcp-gcp-128gcm
-  command: sudo /root/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
+  command: /root/kcptun/kcptun -r 34.85.106.173:59932 -l :39932 --conn 5 --autoexpire 60 --scavengettl 5 --keepalive 5 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp --tcp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -167,7 +167,7 @@
 
 
 - name: kcp-gcp-128gcm-udp
-  command: sudo /root/kcptun/kcptun -r 127.0.0.1:39942 -l :39932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 127.0.0.1:39942 -l :39932 --conn 3 --rcvwnd 2048 --sndwnd 2048 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -177,7 +177,7 @@
   user: root
 
 - name: kcp-gcp-128gcm-udp2raw
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39942 -r 34.85.106.173:59910 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39942 -r 34.85.106.173:59910 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -188,7 +188,7 @@
 
 
 - name: brook-o1-kcp
-  command: sudo /root/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 140.238.44.236:59937 -l :17777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: false
@@ -208,7 +208,7 @@
   user: root
 
 - name: brook-o2-kcp
-  command: sudo /root/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 140.238.39.58:59937 -l :27777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -228,7 +228,7 @@
   user: root
 
 - name: brook-gcp-kcp
-  command: sudo /root/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 34.85.106.173:59937 -l :37777 --conn 3 --rcvwnd 2048 --sndwnd 2048 --crypt none --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -248,7 +248,7 @@
   user: root
 
 - name: udp2raw-gcp
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 34.92.101.13:59911 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 34.92.101.13:59911 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -258,7 +258,7 @@
   user: root
 
 - name: udp2raw-gcp-normal
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 34.92.101.13:59912 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 34.92.101.13:59912 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -268,7 +268,7 @@
   user: root
 
 - name: udp2raw-o2
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.39.58:59911 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.39.58:59911 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -278,7 +278,7 @@
   user: root
 
 - name: udp2raw-o2-normal
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.39.58:59912 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.39.58:59912 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: false
@@ -288,7 +288,7 @@
   user: root
 
 - name: udp2raw-o1-fast
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.44.236:59911 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39935 -r 140.238.44.236:59911 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: true
@@ -298,7 +298,7 @@
   user: root
 
 - name: udp2raw-o1-normal
-  command: sudo /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.44.236:59912 -k 94670149aea615b8 --fix-gro
+  command: /root/udp2raw/udp2raw -c -l 127.0.0.1:39936 -r 140.238.44.236:59912 -k 94670149aea615b8 --fix-gro
   environ: []
   directory: /root/udp2raw
   start_auto: true
@@ -308,7 +308,7 @@
   user: root
 
 - name: o1-tunnel-h2c-fast
-  command: sudo /root/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 5 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
+  command: /root/kcptun/kcptun -r 127.0.0.1:39935 -l :8567 --conn 5 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 2548 --sndwnd 2548 --key 94670149aea615b8 --crypt salsa20 --mode fast --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: true
@@ -319,7 +319,7 @@
 
 
 - name: o1-tunnel-h2c-normal
-  command: sudo /root/kcptun/kcptun -r 127.0.0.1:39936 -l :8567 --conn 3 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp
+  command: /root/kcptun/kcptun -r 127.0.0.1:39936 -l :8567 --conn 3 --autoexpire 120 --scavengettl 5 --keepalive 3 --rcvwnd 3548 --sndwnd 3548 --key 94670149aea615b8 --crypt salsa20 --mode normal --nocomp
   environ: []
   directory: /root/kcptun
   start_auto: false

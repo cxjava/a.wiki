@@ -7,6 +7,6 @@ kill -9 $(ps -ef | grep udp2raw | grep -v grep | awk '{print $2}')
 
 iptables -L -n -v
 
-nohup /root/gosuv start-server -c /root/.gosuv/conf/config.yml >/dev/null 2>&1 &
+nohup /root/gosuv/gosuv start-server -c /root/.gosuv/conf/config.yml >/dev/null 2>&1 &
 
 iptables -L -n -v

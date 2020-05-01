@@ -18,7 +18,7 @@ install_gosuv() {
     cd "${ROOT_DIR}"
     mkdir -p "${ROOT_DIR}/gosuv/"
     cd "${ROOT_DIR}/gosuv"
-    curl -sSL $(curl -s https://api.github.com/repos/cxjava/gosuv/releases | grep browser_download_url | grep 'linux_amd64[.]gz' | head -n 1 | cut -d '"' -f 4) | zcat > "${ROOT_DIR}/gosuv/gosuv"
+    curl -sSL $(curl -s https://api.github.com/repos/cxjava/gosuv/releases | grep browser_download_url | grep 'linux_amd64' | head -n 1 | cut -d '"' -f 4) | zcat > "${ROOT_DIR}/gosuv/gosuv"
     chmod +x "${ROOT_DIR}/gosuv/gosuv"
     "${ROOT_DIR}/gosuv/gosuv" -v
     mkdir -p "${HOME}/.gosuv/conf/"
