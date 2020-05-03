@@ -61,9 +61,7 @@ funWithParam() {
   youtube-dl ${videoUrl} -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v
   echo "finish download $filename"
 
-  ls -al
   ff $filename
-  ls -al
 
   echo "start Rclone"
 #  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
@@ -72,7 +70,6 @@ funWithParam() {
 
   echo "start delete $filename"
   rm -rf "${filename}"
-  ls -al
   echo "finish download $filename"
 
 }
