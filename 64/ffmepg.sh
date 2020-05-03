@@ -273,3 +273,177 @@ ffprobe -i input.file -show_format -v quiet | sed -n 's/duration=//p'
  2475  ffmpeg
  2515  history | grep ffmpeg
  2533  ffmpeg -encoders | grep 264
+
+ffmpeg -i a.mp4 -vcodec copy -acodec copy 1.ts
+ffmpeg -i ab.mp4 -vcodec copy -acodec copy 2.ts
+ffmpeg -i "concat:1.ts|2.ts" -c copy output33.mp4
+
+ffmpeg -i "concat:input1.mpg|input2.mpg|input3.mpg" -c copy output.mpg
+
+
+
+ffmpeg -i 111.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 1.ts
+ffmpeg -i c.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 2.ts
+ffmpeg -i "concat:1.ts|2.ts" -acodec copy -vcodec copy -absf aac_adtstoasc output_ts2.mp4
+
+
+
+ffmpeg -i "concat:a.mp4|ab.mp4" -acodec copy -vcodec copy -absf aac_adtstoasc output_concat.mp4
+
+
+ffmpeg -i 1.mp4 -sameq 1.mpg
+  ffmpeg -i ab.mp4 -sameq 2.mpg
+  cat 1.mpg 2.mpg | ffmpeg -f mpeg -i - -sameq -vcodec mpeg4 output23.mp4
+
+cat 1.mpg 2.mpg | ffmpeg -fflags +igndts -i - -map 0:0 -map 0:2 -c:v copy -c:a copy OUTPUT.mp4
+
+
+
+ffmpeg -i "concat:a.mp4|ab.mp4" -c copy output8.mp4
+
+
+ffmpeg -f concat -i file.txt -c copy output2.mp4
+
+
+
+ffmpeg -i 540_header.mp4 -i 540_body.mp4 -filter_complex "[0:v:0][0:a:0][1:v:0][1:a:0]concat=n=2:v=1:a=1[outv][outa]" -map "[outv]" -map "[outa]" output.mp4
+
+
+
+ffmpeg -i a.mp4 -i aa.mp4 -filter_complex "[0:v:0][0:a:0][1:v:0][1:a:0]concat=n=2:v=1:a=1:unsafe=1[outv][outa]" -map "[outv]" -map "[outa]" output5.mp4
+
+
+ffmpeg -i ab.mov -pix_fmt yuv420p  ab.mp4
+
+
+
+480.MOV
+720.MOV
+1080.MOV
+
+
+
+
+
+ffmpeg -i 720.MOV -pix_fmt yuv420p -video_track_timescale 30 -vcodec copy -acodec copy 720.mp4
+rm 1280_720.ts
+ffmpeg -i 720.mp4 -pix_fmt yuv420p -vcodec copy -video_track_timescale 30 -acodec copy -vbsf h264_mp4toannexb 1280_720.ts
+
+ffprobe 1280_720.ts
+ffprobe 2.mp4.ts
+
+ffmpeg -i "concat:2.mp4.ts|1280_720.ts" -c copy -bsf:a aac_adtstoasc -video_track_timescale 30 "2.mp4.ts.mp4"
+
+
+ffmpeg -i 480.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 480.mp4
+ffmpeg -i 720.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 720.mp4
+ffmpeg -i 1080.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 1080.mp4
+
+ffmpeg -i 1080.MOV -s "640x360" -pix_fmt yuv420p -vcodec copy -acodec copy 360.mp4
+
+-s "${width}x${height}"
+
+ffmpeg -i 480.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 480.ts
+ffmpeg -i 720.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 720.ts
+ffmpeg -i 1080.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 1080.ts
+
+
+
+ffmpeg -i 1080.mp4  -vf scale=360:-2,setsar=1:1 -c:v libx264 -c:a copy  360__.mp4
+
+
+ffmpeg -i 33.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb 111.ts
+ffmpeg -i "concat:111.ts|480.ts" -acodec copy -vcodec copy -absf aac_adtstoasc 3output_480.mp4
+ffmpeg -i "concat:111.ts|720.ts" -acodec copy -vcodec copy -absf aac_adtstoasc 3output_720.mp4
+ffmpeg -i "concat:111.ts|1080.ts" -acodec copy -vcodec copy -absf aac_adtstoasc 3output_1080.mp4
+
+
+ffmpeg -i 2.MOV -q 0 -pix_fmt yuv420p -video_track_timescale 30 -r 25 -vcodec copy -acodec copy -vbsf h264_mp4toannexb -vf fps=30 2.ts
+
+ffmpeg -i 2.MOV -vcodec copy -acodec copy -vbsf h264_mp4toannexb -pix_fmt yuv420p  -y 2.mp4
+ffmpeg -i 2.MOV -vcodec copy -acodec copy  -y 2.mp4
+
+ffmpeg -i 2.MOV -vf "scale=1280x720,setsar=1:1" -video_track_timescale 90000 -c:v libx264 -profile:v high -r 30000/1001 -pix_fmt yuv420p -acodec copy -y 2.mp4
+
+ffmpeg -i 2.mp4 -vcodec copy -acodec copy -vbsf h264_mp4toannexb -f mpegts -b:v 1M -y 2.ts
+
+
+ffmpeg -i 22.mp4 -vcodec copy -acodec copy -y 22.ts
+
+ffmpeg -i "concat:22.ts|2.ts" -acodec copy -vcodec copy -bsf:a aac_adtstoasc -y output_ts2.mp4
+
+ffmpeg -i "concat:22.mp4|2.mp4" -c copy -f mp4 -y output_ts2.mp4
+
+
+ffmpeg -f concat -safe 0 -i file.txt -c copy -y output2.mp4
+
+
+ffmpeg -i 22.mp4 -video_track_timescale 90000 -vcodec copy -acodec copy -vbsf h264_mp4toannexb -f mpegts -y 22.ts
+ffmpeg -i 2.mp4 -video_track_timescale 90000 -vcodec copy -acodec copy -vbsf h264_mp4toannexb -f mpegts -y 2.ts
+
+ffmpeg -fflags +igndts -r 30000/1001 -i "concat:2.ts|22.ts" -acodec copy -vcodec copy -bsf:a aac_adtstoasc -y output_ts2.mp4
+
+
+ffmpeg -i 2.MOV -vf "scale=1280x720,setsar=1:1" -video_track_timescale 90000 -c:v libx264 -profile:v high -r 30000/1001 -pix_fmt yuv420p -acodec copy -y 2.mp4
+
+
+
+    ffmpeg -i "concat:22.ts|2.ts" -video_track_timescale 25 -acodec copy -vcodec copy -absf aac_adtstoasc -movflags faststart -f mp4 output.mp4
+
+
+ffprobe 22.ts
+ffprobe 2.ts
+
+
+( echo file '22.mp4' & echo file '2.mp4' ) | ffmpeg -y file,pipe -f concat -i pipe: -c copy output---.mp4
+
+( echo file '22.mp4' & echo file '2.mp4' ) | ffmpeg -y -f concat -acodec copy -vcodec copy -bsf:a aac_adtstoasc output---.mp4
+
+
+
+ffmpeg -i 2.mp4 -c:a pcm_s16le 2.mov
+ffmpeg -i 22.mp4 -c:a pcm_s16le 22.mov
+
+
+ffmpeg -f concat -safe 0 -i files.txt -c:v copy concat.mp4
+
+
+
+ffmpeg -y -i 2.mp4 -c copy -bsf:v h264_mp4toannexb -f mpegts -y 2.mp4.ts
+ffmpeg -y -i 22.mp4 -c copy -bsf:v h264_mp4toannexb -f mpegts -y 22.mp4.ts
+
+
+cat 22.ts 2.ts | ffmpeg -fflags +igndts -i - -map 0:0 -map 0:2 -c:v copy -c:a copy OUTPUT3.mp4
+
+
+ffmpeg -i "concat:2.ts|22.ts" -acodec copy -vcodec copy -bsf:a aac_adtstoasc -video_track_timescale 600 -y output_ts2.mp4
+
+
+ffmpeg -y -i "concat:22.mp4.ts|2.mp4.ts" -c:v libx264 -preset ultrafast -crf 20 -vf fps=60 -b:v 8M -minrate 8M -maxrate 12M -bufsize -8M -c:a aac -b:a 256k -y output.mp4
+
+
+
+ffmpeg -i b.mp4 -video_track_timescale 90000 -r 30000/1001 -pix_fmt yuv420p  -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y output1.ts
+ffmpeg -i 2.mov  -video_track_timescale 90000 -r 30000/1001 -pix_fmt yuv420p -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y output2.ts
+
+ffmpeg -i "concat:output1.ts|output2.ts" -acodec copy -vcodec copy -absf aac_adtstoasc -movflags faststart -f mp4 -y output.mp4
+
+
+ffmpeg -f concat -i file.txt -acodec copy -vcodec copy -absf aac_adtstoasc -y output.mp4
+
+ffmpeg -i "concat:output1.ts|output2.ts" -acodec copy -vcodec copy -absf aac_adtstoasc -movflags faststart -f mp4 -y output.mp4
+
+
+ffprobe output1.ts
+ffprobe output2.ts
+
+
+ffmpeg -i 480.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 480.mp4
+ffmpeg -i 2.MOV -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y 720.ts
+ffmpeg -i 1.MOV -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y 1080.ts
+
+
+ffmpeg -y -loglevel 'repeat+info' -i 'file:22.ts' -i 'file:2.ts' -c copy 'file:outaaaa.mp4'
+
+
+
