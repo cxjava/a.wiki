@@ -434,9 +434,20 @@ ffmpeg -f concat -i file.txt -acodec copy -vcodec copy -absf aac_adtstoasc -y ou
 ffmpeg -i "concat:output1.ts|output2.ts" -acodec copy -vcodec copy -absf aac_adtstoasc -movflags faststart -f mp4 -y output.mp4
 
 
+使用ffmpeg合并MP4文件
+
+ffmpeg -i "Apache Sqoop Tutorial Part 1.mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts intermediate1.ts
+ffmpeg -i "Apache Sqoop Tutorial Part 2.mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts intermediate2.ts
+ffmpeg -i "Apache Sqoop Tutorial Part 3.mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts intermediate3.ts
+ffmpeg -i "Apache Sqoop Tutorial Part 4.mp4" -c copy -bsf:v h264_mp4toannexb -f mpegts intermediate4.ts
+ffmpeg -i "concat:intermediate1.ts|intermediate2.ts|intermediate3.ts|intermediate4.ts" -c copy -bsf:a aac_adtstoasc "Apache Sqoop Tutorial.mp4"
+
 ffprobe output1.ts
 ffprobe output2.ts
 
+# -->(.+)\n(.+)\n(.+)\n\n
+
+ffmpeg -i 1.mp4 -vf "subtitles=1.srt:force_style='Fontsize=10,MarginV=2,BorderStyle=1,Outline=1,Shadow=0,PrimaryColour=&HFFFFFF&,OutlineColour=&H853F1B&,Spacing=2'" -c:a copy -y output.mp4
 
 ffmpeg -i 480.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 480.mp4
 ffmpeg -i 2.MOV -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y 720.ts
