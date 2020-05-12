@@ -447,6 +447,8 @@ ffprobe output2.ts
 
 # -->(.+)\n(.+)\n(.+)\n\n
 
+#-->$1\n$2 $3\n\n
+
 ffmpeg -i 1.mp4 -vf "subtitles=1.srt:force_style='Fontsize=10,MarginV=2,BorderStyle=1,Outline=1,Shadow=0,PrimaryColour=&HFFFFFF&,OutlineColour=&H853F1B&,Spacing=2'" -c:a copy -y output.mp4
 
 ffmpeg -i 480.MOV -pix_fmt yuv420p -vcodec copy -acodec copy 480.mp4

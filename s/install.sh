@@ -13,7 +13,7 @@ cur_dir=$(pwd)
 
 init() {
   sudo apt-get update -y && sudo apt-get upgrade -y
-  sudo apt-get install git wget curl zsh tcsh lsof -y
+  sudo apt-get install git wget curl zsh tcsh lsof sudo -y
 
 
   sudo -i
@@ -43,9 +43,10 @@ init() {
   touch /root/.ssh/authorized_keys
   chmod 600 /root/.ssh/authorized_keys
 
-  chsh -s $( which bash )
+  chsh -s $( which zsh )
 
-  sudo chsh -s /bin/zsh  $( which bash )
+  sudo chsh -s $( which zsh )
+
 
   wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh && chmod +x bbr.sh && ./bbr.sh
 
