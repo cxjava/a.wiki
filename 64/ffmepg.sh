@@ -458,5 +458,12 @@ ffmpeg -i 1.MOV -vcodec copy -acodec copy -vbsf h264_mp4toannexb -y 1080.ts
 
 ffmpeg -y -loglevel 'repeat+info' -i 'file:22.ts' -i 'file:2.ts' -c copy 'file:outaaaa.mp4'
 
+ffmpeg -i input.srt output.ass
 
+ffmpeg -i "布鲁伊 第02集 爸爸机器人.mp4" -vf ass="ass/s01e02 - Daddy Robot SDTV.en.ass" -c:v h264_omx -b:v 0 -y "布鲁伊 第02集 爸爸机器人.en_cn.mp4"
+
+ffmpeg -i "s01e01 - Magic Xylophone SDTV.mp4" -vf ass="ass/s01e01 - Magic Xylophone SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e01 - Magic Xylophone SDTV.en.mp4"
+ffmpeg -i "s01e02 - Daddy Robot SDTV.mp4" -vf ass="ass/s01e02 - Daddy Robot SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e02 - Daddy Robot SDTV.en.mp4"
+ffmpeg -i "s01e03 - Shadowlands SDTV.mp4" -vf ass="ass/s01e03 - Shadowlands SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e03 - Shadowlands SDTV.en.mp4"
+ffmpeg -i "s01e04 - Keepy Uppy SDTV.mp4" -vf ass="ass/s01e04 - Keepy Uppy SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e04 - Keepy Uppy SDTV.en.mp4"
 
