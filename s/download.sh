@@ -59,18 +59,18 @@ funWithParam() {
 
   echo "start download $filename"
 
-  youtube-dl ${videoUrl} -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v
+  youtube-dl ${videoUrl} -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v || :
   echo "finish download $filename"
 
 #  ff "$filename"
 
   echo "start Rclone"
 #  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
-  rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION"
+  rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
   echo "finish Rclone"
 
   echo "start delete $filename"
-  rm -rf "${filename}"
+  rm -rf "${filename}" || :
   echo "finish download $filename"
 
 }
