@@ -28,8 +28,10 @@ funWithParam() {
 #  ff "$filename"
 
   echo "start Rclone"
+  if [ -f "${filename}" ]; then
 #  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
-  rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
+    rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
+  fi
   echo "finish Rclone"
 
   echo "start delete $filename"
@@ -41,7 +43,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in  "bnTdc6UwKL0"  "ckVB1i7OsUY" ; do
+for i in  "ckVB1i7OsUY" ; do
   funWithParam "$i" || :
 done
 
