@@ -9,6 +9,8 @@ RCLONE_DESTINATION="/Blippi"
 #RCLONE_DESTINATION="/Blippi_Toys"
 #RCLONE_DESTINATION="/Art_for_Kids_Hub"
 
+youtube-dl -U
+
 funWithParam() {
 
   videoUrl="$1"
