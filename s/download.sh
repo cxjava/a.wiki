@@ -20,7 +20,7 @@ funWithParam() {
 
   echo "start download $filename"
 
-  youtube-dl ${videoUrl} -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v || :
+  youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v || :
   echo "finish download $filename"
 
 #  ff "$filename"
