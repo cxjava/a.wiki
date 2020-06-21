@@ -1,106 +1,16 @@
 #!/bin/bash
+set -e
 
-watermark="/opt/watermark.jpg"
-textFile="/opt/text.txt"
-fontFile="/opt/simhei.ttf"
-RCLONE_DESTINATION="/Dave_and_Ava_Halloween_Songs"
-
-
-#env:
-#    TZ: Asia/Shanghai
-
-timedatectl set-timezone Asia/Shanghai
-
-date +"%Y-%m-%d %T"
-sudo apt-get update
-sudo apt-get install -y ffmpeg
-ffmpeg -version
-
-sudo curl -L https://yt-dl.org/downloads/latest/youtube-dl -o /usr/local/bin/youtube-dl
-sudo chmod a+rx /usr/local/bin/youtube-dl
-youtube-dl --version
-
-curl https://rclone.org/install.sh | sudo bash
-rclone version
-
-
-echo "Rclone config detected"
-echo "[DRIVE]\n$RCLONE_CONFIG" > rclone.conf
-
-
-check_ffmpeg() {
-
-  if [ ! -f $watermark ]; then
-    curl -sSLv https://raw.githubusercontent.com/wiki/cxjava/a/s/watermark.jpg -o $watermark
-  else
-    echo "$watermark already installed!!"
-  fi
-
-  if [ ! -f $textFile ]; then
-    echo "微信视频号:恩仔双语成长记" > $textFile
-  else
-    echo "$textFile already installed!!"
-  fi
-
-  cat $textFile
-
-  if [ ! -f $fontFile ]; then
-    curl -sSLv https://github.com/cxjava/j2ee/releases/download/v0.0.2/simhei.ttf -o $fontFile
-  else
-    echo "$fontFile already installed!!"
-  fi
-
-  ls -al /opt/
-}
-
-funWithParam() {
+getName() {
 
   videoUrl="$1"
-  pwd
+  format="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f 'best[height<=720]' --get-filename)
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s')
 
-  echo $filename
-
-  watermark_name="${filename}_watermark.mp4"
-
-
-  echo "start download $filename"
-
-  youtube-dl ${videoUrl} -f 'best[height<=720]' -v
-  echo "finish download $filename"
-
-  n1=$(((RANDOM % 130) + 240))
-  n2=$(((RANDOM % 140) + 450))
-  n3=$(((RANDOM % 5) + 4))
-
-  echo "time1 $n1"
-  echo "time2 $n2"
-  echo "[0:v][1:v]overlay=main_w-overlay_w-5:main_h-overlay_h-5:enable='lt(mod(t\,${n1})\,${n3})',drawtext=fontfile=${fontFile}:textfile=${textFile}:y=10:x=(w-text_w)/2:fontsize=34:fontcolor=yellow@0.5:enable='lt(mod(t\,${n2})\,${n3})'"
-  echo "time3 $n3"
-
-  ffmpeg -i "${filename}" -i "${watermark}" -filter_complex "[0:v][1:v]overlay=main_w-overlay_w-5:main_h-overlay_h-5:enable='lt(mod(t\,${n1})\,${n3})',drawtext=fontfile=${fontFile}:textfile=${textFile}:y=10:x=(w-text_w)/2:fontsize=34:fontcolor=yellow@0.5:enable='lt(mod(t\,${n2})\,${n3})'" "${watermark_name}" </dev/null
-
-  echo "start Rclone"
-#  rclone -v --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" 2>&1
-    rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION" 2>&1
-  echo "finish Rclone"
-
-  echo "start delete $filename"
-  rm -rf "${filename}"
-
-  echo "start delete $watermark_name"
-  rm -rf "${watermark_name}"
-  echo "finish download $filename"
-
+  echo "==$videoUrl==>:$filename"
 }
 
-check_ffmpeg
-
-#for i in "WcrIjf0Ps6E" "oCJTJPjmB8s" "yTTVE-gKadM" "IuaFBrlKdps" "2fOWFfpLYW0" "Dqq4H6JsP5A" "M6XAHFlLtFk" "yPC-kdaqZwk" "uSIb-Wbyx6Y" "rPe4yziWiOg" "FwOikFwEAKk" "ly0a8gwqeBs" "O1PnPqy1p7o" "mB69kHKFTkE" "3a-TKb6JUeQ" "OayHglz-Wd8" "8ipdSaTf5v0" "W_rewgw5-TI" "llVuFYmuDvU" "sMMH_mzOPGA" "-KkJW8p2hPA" "o5-MkuEnDoA" "jxtlT5_RmOM" "stxv2HUxKKc" "DBr5-fceV3k" "dgc0yPumWmU" "CkNV6Bv4ibM" "Aj7eeWBfkn0" "cO8SA_miz2c" "JG5gTF0S2LI" "cHCRT7XtQOE" "Q0QrhOEOAyc" "yrhqPCMhVh0" "bVGvmhzxmKk" "UdrG_UUNacY" "gTf7VFLXPys" "yUGt-ZtWsKM" "9zAcgU8R0o8" "M_n0HNwBHws" "II0hXVCsUsw" "kwqJUNFD9Ug" "Iupwh7ExSxs" "EyN6X9LHXRY" "eTvrSLFWmLo" "eINQdeux2yg" "m23hIkyZIF8" "q5OOQsHi0zY" "ke5oxJLCezU" "cSjNd2kZW-k" "2Ri-Pt5aYag" "YNEJz9xhNEM" "MILhzvM0cRA" "i6GUW1rpMIg" "U7ZTL1oUnZo" "YeJZ5JDNXQ0" "D235f-7xrCA" "iOtX7GRzCfE" "XlHzvTEstz8" "WZ0W8aSGzZE" "L83OcYpiwx0" "1zxznpbpx-g" "hpVoTUmZIZs" "8GuUeMCakFM" "Ff1ecYv24-E" "Ku-ForS6G3I" "4i7j2npFOtE" "Fm6QLqWmpnw" "yPbtfWYanMg" "MvF8QF10V1M" "bflhzGveiu4" "Ky7H4CGPbvY" "UqJID6cSVeA" "67JzSRnyXr4" "JrxSHak6tZk" "_cVGrRNi_2k" "HgGz9VY3dqc" "fysFwSfdQzc" "MvVuFBHMTk8" "5_gY5yXAegA" "cEqu-KQPGnU" "xzWLoGdx3DE" "g8W6cD8rSF8" "KIWXcJ2wbyw" "UBax68QdHuY" "GozyJ8iPDVE" "9DWgnPo0oVI" "C9Z_YgbOLnY" "nz9c9ar4h64" "zxr_ySlEO2A" "_XS3Qbr1XFA" "I4BbyVV2kxc" "WgXdJglxcRg" "7V4vLD1dgko" "0OV__vhIFCI" "DFpZjLH6qmg" "cji_1LMV2qk" "Vn5ejFWx0MQ" "_a4hMhRVapc" "M-haNyBMdVU" "maj1iJlLz34"; do
-for i in "PKBtmAU0caI" "fdQ72fTORg8" "sRmByDMcMF4" "Qavd3I3kMak" "ClQShkPou0M" "JfETdDhaIF8" "abKZYpyEjD8" "X6k7sGUzprI" "bvVPBd3ZoxY" "Pk3Sj9bnFrY" "eGaNvkZCVQE" "8qRoI9XAYSc" "TLBR6PRi5Bc" "ZzoXzVbSFXE"; do
-  funWithParam $i
+for i in "h9kgnG7EiG0" "Wh4Jt92riGI" "fKy43DZ8NU8" "GkRt9woaGV8" "e_oMxWVcbk0" "CQQImhSVx1o" "EjLv0Fbfn_M" "u1sYaKlFrWc" "HDpna0IiHmA" "CjbC9wAErts" "5tCu81Ivpc4" "Rq-coOBsOgU" "lT2C3nk5EkI" "sHRWUTHUELA" "98AP1-eJX3Y" "6SZwShdOGlU" "2arNc0AaaM4" "unFi4BnFda0" "BI_0ROCsmCc" "3DBfEqTkvCE" "hCKm7y-npcM" "hMS02SgR6Is" "myRZ_pNB3B0" "FXqZ_W71Mbw" "qzfXqBi21-A" "q7ntpU-egbE" "Da9EG6F38Qs" "cEH1RpPh_l8" "pFaxYleUATc" "oTLZ4Essy8o" "Jwu0yNc0tXg" "_D2gsEY8f6w" "EL7LNGzL0cc" "BkANTp128rc" "MutkoAXJcnU" "eU4qSPbVtu4" "uhHmR7zlGbg" "yscr5dcwbic" "TVDVDfP79tg" "0DiKJZ4krO8" "rZgkDxbEXZs" "__Se7eA1SE8" "UksLudzbUdU" "vHQjvrFUdrE" "llQnOrvPo2k" "mwElEhIF8NY" "YQCZRQQ19E0" "DtFDan6_LFU" "gpn367VW75o" "uKF0OxIGWTs" "MxohtnbJDwM" "ctK6mNyVpHQ" "qbVo6EGpVH8" "xc2HkBH3PtM" "7b4CJsTRmMg" "Z8oWnCi_Vaw" "oS7zHMS-o1A" "GDQovUTdvyc" "odTEVFBWJ68" "6pqCWWJs6CU" "J4ST8F3_3kU" "kUgecAkXOB0" "9Y3e_agATB4" "G-Pq1XLNTlY" "kH8pBirqWF4" "AlupMaSfvWQ" "rAPg4QdnwCI" "K8Pax3y2YnM" "i7E1hL403Jo" "0Qww3JWkdGg" "Vyu23gNly5E" "vH_gHahUIMA" "cG4WXPO5agg" "zxA49vlyop0" "oMNoCylTnlA" "WzQaiGs8Bs4" "pMbg_SxC6uY" "0ElfdZfW8xc" "q1fjTVPz0h4" "LtZ9pB6cWuk" "hAP0e7XpG98" "TX-jjzzTkhk" "ihIVEO9maWI" "uXaifgOV_8U" "lvYdi432OjQ" "MGW7V88HxOY" "H7FUoV7R_w4" "DuV6uJbD8Is" "fhzRq7knmcg" "OQ7Ht6NV2ZM" "oO4Ju1Xi6x0" "e7M2Vo0GrAw" "LH3h9bNWQ6E" "rfG7dGlD9Pc" "4lcLvrYEbT8" "d450fEnnb-s" "KuLy3mePMnk" "r7rBvIAMljs" "I3cNsu92nHE" "bcshwUhRt_E" "rvirXBov-4M" "TSH8ChxUZM8" "YhXF2QXNbWk" "v6jvc3ukqL0" "oIYr10Nntbw" "mu6RrR4mIMQ" "hNAC-fVAyGM" "YqoeuV29Occ" "_Mhem1xH2aA" "1InSbLNhQAs" "5MMMOH29OzQ" "o7WRp-6lNAk" "O5t7yq7wmyE" "x72mFO4QCtw" "GMKsxTqQu5o" "Go9nXFVbFDM" "WMo6SrDmaGY" "xW14hQrjDdY" "J_pKNAldA8I"  ; do
+  getName "$i" || :
 done
-
-rm -rf rclone.conf
-youtube-dl "https://www.youtube.com/watch?v=PKBtmAU0caI" -f 'best[height<=720]' --get-filename
