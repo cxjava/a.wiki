@@ -467,3 +467,21 @@ ffmpeg -i "s01e02 - Daddy Robot SDTV.mp4" -vf ass="ass/s01e02 - Daddy Robot SDTV
 ffmpeg -i "s01e03 - Shadowlands SDTV.mp4" -vf ass="ass/s01e03 - Shadowlands SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e03 - Shadowlands SDTV.en.mp4"
 ffmpeg -i "s01e04 - Keepy Uppy SDTV.mp4" -vf ass="ass/s01e04 - Keepy Uppy SDTV.en.ass" -c:v h264_omx -b:v 0 -y "s01e04 - Keepy Uppy SDTV.en.mp4"
 
+ffmpeg -i "22.mp4" -vf "subtitles='2.srt':force_style='Fontsize=10,MarginV=2,BorderStyle=1,Outline=1,Shadow=0,PrimaryColour=&HFFFFFF&,OutlineColour=&H000000&,Spacing=2',scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y output1.mp4
+
+
+
+ffmpeg -i "11.mp4" -vf "scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y output1.mp4
+
+
+
+		ffmpeg -i "$video" -filter_complex "[0:v]drawtext=fontfile=simhei.ttf:textfile=text.txt:y=10:x=(w-text_w):fontsize=18:fontcolor=black:enable=${enable},scale=1920x1080,setsar=1:1" -c:v h264_omx -b:v 0 -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y "${outdir}/${video}_watermark.mp4" </dev/null
+
+		# ffmpeg -c:v h264_mmal -i "$video" -i "$dir/watermark1.jpg" -i "$dir/watermark2.jpg" -filter_complex "[0:v][1:v]${w1}${w2}${w3}" -c:v h264_omx -preset slow -crf 18 -c:a copy -b:v 1000k "${outdir}/${video}_watermark.mp4" </dev/null
+		# ffmpeg -i "$video" -i "$dir/watermark1.jpg" -i "$dir/watermark2.jpg" -filter_complex "[0:v][1:v]${w1}${w2}${w3}" -c:v h264_omx -b:v 1000k -crf 1 -preset veryslow -y "${outdir}/${video}_watermark_yu.mp4" </dev/null
+		# ffmpeg -i "$video" -i "$dir/watermark1.jpg" -i "$dir/watermark2.jpg" -filter_complex "[0:v][1:v]${w1}${w2}${w3}" -c:v h264_omx -b:v 0 -y "${outdir}/${video}_watermark_yu.mp4" </dev/null
+		# ffmpeg -i "$video" -i "$dir/watermark1.jpg" -i "$dir/watermark2.jpg" -filter_complex "[0:v][1:v]${w1}${w2}${w3}" -y "${outdir}/${video}_watermark_yu.mp4" </dev/null
+		# ffmpeg -i "$video" -filter_complex "[0:v]${w3}" -c:v h264_omx -b:v 1000k -crf 1 -preset veryslow -y "${outdir}/${video}_watermark.mp4" </dev/null
+		# ffmpeg -i "$video" -filter_complex "[0:v]drawtext=fontfile=simhei.ttf:textfile=text.txt:y=10:x=(w-text_w)/2:fontsize=24:fontcolor=yellow@1:enable=${enable},scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y "${outdir}/${video}_watermark.mp4" </dev/null
+		ffmpeg -i "$video" -filter_complex "[0:v]drawtext=fontfile=simhei.ttf:textfile=text.txt:y=10:x=(w-text_w):fontsize=18:fontcolor=black:enable=${enable},scale=1920x1080,setsar=1:1" -c:v h264_omx -b:v 0 -movflags faststart -y "${outdir}/${video}_watermark.mp4" </dev/null
+		# ffmpeg -i "11.mp4" -vf "scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y output1.mp4
