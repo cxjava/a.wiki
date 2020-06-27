@@ -6,7 +6,7 @@ getName() {
   videoUrl="$1"
   format="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s')
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames )
 
   echo "==$videoUrl==>:$filename"
 }
