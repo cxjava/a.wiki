@@ -43,7 +43,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in "j3-6Ov5Q_gI"; do
+for i in "zDtRvUx-AHQ" "4aldPmVDxHg"; do
   funWithParam "$i" || :
 done
 
