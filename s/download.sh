@@ -8,7 +8,8 @@ fontFile="/root/simhei.ttf"
 #RCLONE_DESTINATION="/Blippi"
 #RCLONE_DESTINATION="/Blippi_Toys"
 #RCLONE_DESTINATION="/BarefootBooks"
-RCLONE_DESTINATION="/ItsReadingTime"
+#RCLONE_DESTINATION="/ItsReadingTime"
+RCLONE_DESTINATION="/Dave_and_Ava"
 
 youtube-dl -U
 
@@ -44,7 +45,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in "nQTNvaXcTxU" "VQFaQEXfr7Q" "DUNGbKw5l_Q" "Huo-DRbqRd0" "UB91GeRrwSU" "BhRbUKDQlzE" "7SnekDW2vMo" "ma3sQR-oa5Y" "rPKu1Pr5upE" "5wUKzQYnDXo" "4lVcgeOZQYc" "7sZtMTBXDdI" "Iy0o-puh1PM" "3NWUq6kCIn8" "YJjVZRr3_Z0" "rQuNuKxHw40" "SFZWT_zMWmY" "tOE1Wvply-A" "gij57or3yF4" "1Nk1rRGekuc" "5Jwjz1UVW8A" "I57ss0kjAKs" "D7iWyM4ss1o" "SB9fdsopllM" "FGx_JPwsaXQ" "unjeMECTy8M" "7qvik9_LAq4" "67qpbm3Gz7g" "e87Mu4kUj2A" "VQ-VRiEA04o" "VA4npkaiAV8" "0CeVIr8IFik" "bEtKlPyU6IA" "HBUP1gAMzvk" "P3LSOUrN9M8" "V7Eh600JwzM" "mSH0DfSeJ0c" "sqWCi-NW384" "prFxZJEv1kA" "j5QdKxCgdWQ" "BCDUWGN8sLU" "7H-NaOKrVNI" "xY17zgAYpEY" "atk03iVvITg" "bgPW8dvwI34" "Jj_FoPw8KoM" "Q9SSI9r5zw0" "9lOv9hjMfiE" "IVJW3y_QVcs" "Em3gLBrGz7M" "fbLx5CY4wdA" "GVjQkJWMTxQ" "W3XEFzfb3uI" "ExMYQVFg7As" "paRn_lbUb7E" "cSQ1zjDriOw" "BRHEgVB1pLQ" "dnYNLbryGJI" "1OaCflZh0Yw" "aN2UefxkvC4" "G5HXYkYNXn8" "cyBxrcr3yTY" "GcH3voFlCsg" "D2E88kj9sx4" "4q92Kz-tKRk" "ZLDG7fvnTcU" "S_UVNIW4uyU" "2fGLoysOQi8" "4ChGwbztArI" ; do
+for i in "7yquGZl0r-w" "x_9KfWfhVpY" "PVJSJNNxCgQ" "TBoDisAaOyo" "6MbL48LGfCY" "WNtaIneoH2s" "c_opYvMerrg" "MHwXCQkhREo" "ZBFgI4Qv9Qo" "YXBECo_ifdM" "1jGm3TvqEuk" "YLE3HbHhCHY" "iE7PlroO0OY" "fnl-ztgm-zA" "c7C3DpiwRTQ" "f6GvFUA79vI" "ysnV47jGP_M" "i5JpxkY3_LE" "omwA3szqH8U" "hYFcFU1McRM" "r_TVYtX1Bu8" ; do
   funWithParam "$i" || :
 done
 
