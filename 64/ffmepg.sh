@@ -485,3 +485,16 @@ ffmpeg -i "11.mp4" -vf "scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -pre
 		# ffmpeg -i "$video" -filter_complex "[0:v]drawtext=fontfile=simhei.ttf:textfile=text.txt:y=10:x=(w-text_w)/2:fontsize=24:fontcolor=yellow@1:enable=${enable},scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y "${outdir}/${video}_watermark.mp4" </dev/null
 		ffmpeg -i "$video" -filter_complex "[0:v]drawtext=fontfile=simhei.ttf:textfile=text.txt:y=10:x=(w-text_w):fontsize=18:fontcolor=black:enable=${enable},scale=1920x1080,setsar=1:1" -c:v h264_omx -b:v 0 -movflags faststart -y "${outdir}/${video}_watermark.mp4" </dev/null
 		# ffmpeg -i "11.mp4" -vf "scale=1920x1080,setsar=1:1" -r 25 -c:a copy -crf 18 -preset fast -profile:v high -movflags faststart -y output1.mp4
+
+youtube-dl --proxy http://127.0.0.1:1087 "https://www.youtube.com/watch?v=RI6UT82cB_E" -f "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames --merge-output-format mp4 --write-sub --sub-lang en
+
+youtube-dl --proxy http://127.0.0.1:1087 -f "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames --merge-output-format mp4 --write-sub --sub-lang en --embed-subs --exec "mkdir temp && ffmpeg -i {} -vf subtitles={}:force_style='FontName=Arial' -acodec copy temp/{} && mv -f temp/{} {} && rm -r temp" "https://www.youtube.com/watch?v=RI6UT82cB_E"
+
+
+
+https://www.youtube.com/watch?v=4aldPmVDxHg
+
+youtube-dl --list-subs --proxy http://127.0.0.1:1087 "https://www.youtube.com/watch?v=4aldPmVDxHg" -v
+youtube-dl --write-sub --skip-download --proxy http://127.0.0.1:1087 "https://www.youtube.com/watch?v=RI6UT82cB_E" -v
+
+

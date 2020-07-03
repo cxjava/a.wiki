@@ -9,7 +9,8 @@ fontFile="/root/simhei.ttf"
 #RCLONE_DESTINATION="/Blippi_Toys"
 #RCLONE_DESTINATION="/BarefootBooks"
 #RCLONE_DESTINATION="/ItsReadingTime"
-RCLONE_DESTINATION="/Dave_and_Ava"
+#RCLONE_DESTINATION="/Dave_and_Ava"
+RCLONE_DESTINATION="/EnglishSingsing"
 
 youtube-dl -U
 
@@ -45,7 +46,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in "7yquGZl0r-w" "x_9KfWfhVpY" "PVJSJNNxCgQ" "TBoDisAaOyo" "6MbL48LGfCY" "WNtaIneoH2s" "c_opYvMerrg" "MHwXCQkhREo" "ZBFgI4Qv9Qo" "YXBECo_ifdM" "1jGm3TvqEuk" "YLE3HbHhCHY" "iE7PlroO0OY" "fnl-ztgm-zA" "c7C3DpiwRTQ" "f6GvFUA79vI" "ysnV47jGP_M" "i5JpxkY3_LE" "omwA3szqH8U" "hYFcFU1McRM" "r_TVYtX1Bu8" ; do
+for i in "jCYoRvyTG08" "fHf2CxOQe7E" "x_maAPehJbk" "aeu9SVC9w4g" "DoYI5QoQ30s" "tRoh4zJZJAo" "_jV-8RE_d3U" "EGvdAnN8m1U" "C9GafLF1_Q8" "rljIGmkZqB0" "cHTViXmUixk" "4jyl3cochA8" "6dbbYQy8EIQ" "U2eGhS7vVa0" "plX3YJfVB4s" "Gm_hYf3KDEU" "I8V0Y5GAcY8" "ahZ5xyPKnQY" "Kh4UDfJWLw8" "dcfxyH7CNQQ" "9yvEJ7S7qAs" "VvUilHWzxu0" "eu6pjGKhgyo" "D3Hukdc6ve4" "RfAMjbaHMVU" "8-_GPPZZ7sg" "-7y4_ybRyYg" "IkIjDkyq870" "1Gy5kMlDIPs" "-ocVkD21huI" "wBJ_sD149qs" "qs8DZ5HoTM0" "7w4f-QDnMkw" "PS_Q2a61XiA" "Jd76gKMePcI" "kP98TTKiVGc" "221e38wzeFc" "SNSlQMGy54Y" "V8kQsRkF9mc" "v0QjJORZ7Hg" "p7tKxfzkQ6Q" "oT8Spbv4y3s" "59FTQnfMbIE" "kHkf4zEhT5U" "FaX7v2I9uYY" "51vBHY-3BuQ" "WxJ5BOV5JMs" "03XgDWozJOw" "gPvLv3geky8" "pngsFg36ydk" "ZTFfdEeB6j8" "OdjnQbXET_I" "g9S4YGXHG1k" "eWWDqQD0FSw" "svS0UikccrY" "IeCrbOnUbkI" "6nV0oZHo8uU" "qJVEpLK4gXo" "YRMvaIR79g8" "oEHiJsHFzLI" "3UVFaOoSeyU" "RDAis_wFjXM" "mef1gsdSu_I" "a9W4fEVTFHY" "i7bjpemlfxc" "o-haaJkZlbc" "kd8o_DTCs6o" "w0q3LaNayxA" "1o4G9VJAWdQ" "p9yIs_NqS5c" "uYzwtiymDN4" "MgqAQAvwqCU" "uUykQaCCAc4" "xYkxpzM0sJU" "r4BrRcWmOzk" "CThfI7_E7Vk" "y2dVHuNCXrk" "ZWu5P7OuMIE" "5P-89FdwlGc" "zv6uQ9wUYxE" "USh9VWF5vxM" "_tplbpIAPL0" "JlKANbZ7Vpg" "X4-61jfeD7M" "SHp4ftbMZlA" "Zm8zhzYsOHI" "ukoKq_yb9_8" "f6r1K8jAt2k" "Ja0xp2j_JhM" "kL7mbSnsdhg" "SOkrQN-4O58" "H6gTpZ-7a4I" "r67mDu3kJP8" ; do
   funWithParam "$i" || :
 done
 
