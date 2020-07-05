@@ -1,16 +1,51 @@
 #!/bin/bash
 set -e
 
-getName() {
+#RCLONE_DESTINATION="/Pinkfong"
+#RCLONE_DESTINATION="/Blippi"
+#RCLONE_DESTINATION="/Blippi_Toys"
+#RCLONE_DESTINATION="/BarefootBooks"
+#RCLONE_DESTINATION="/ItsReadingTime"
+#RCLONE_DESTINATION="/Dave_and_Ava"
+RCLONE_DESTINATION="/EnglishSingsing"
+
+youtube-dl -U
+
+funWithParam() {
 
   videoUrl="$1"
   format="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames )
+  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames || :)
 
-  echo "==$videoUrl==>:$filename"
+  echo $filename
+
+  echo "start download $filename"
+
+  youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
+  echo "finish download $filename"
+
+#  ff "$filename"
+
+  echo "start Rclone"
+  if [ -f "${filename}" ]; then
+#  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
+    rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
+  fi
+  echo "finish Rclone"
+
+  echo "start delete $filename"
+  rm -rf "${filename}" || :
+  echo "finish download $filename"
+
 }
 
-for i in "04yxn3p2LsM" "0A_gzNXWkQI" "0EDD5J_kAIE" "0gQbDvLuaLk" "0R2k1TEgQoA" "0rULYy26zjM" "17lecEVLYSA" "1eV2Vwgvax8" "1JPZOIQcjAQ" "1yoAD79QoWw" "2-QZD2d-QqI" "25WIA-7LZFg" "2DL703qra9k" "2ha1fXEg7MQ" "2QK1bST3ijc" "2ROXVoXMnPA" "2WQ8KWNebcc" "39AtvZDK7vI" "39o8pPLbtt0" "3DtdUJvkLH8" "3twyZU7vuJw" "3yG8_HJLwhE" "3z8Yi5i9M7M" "421miR6a98I" "4G2mqt6pEcE" "4N-m_D2Zax0" "4puWEgMQ1ZY" "4tbNHErf8sQ" "4vWM0v0k8EQ" "4ZvccIHyMPc" "5-CqFOBn_VY" "51LGEA_5Wvg" "5C9A5J79pcc" "5FGe-8f2fY0" "5oaMuB4qQDM" "5OflynNaZxM" "5Opj9QInLD0" "6JrVO17DOj0" "6ltscHBw6e0" "6rWPGryk2xk" "6Y574jLQI30" "6Zkswv3DLkc" "7E8FcaiUYPg" "7LtpM2uk27A" "7ORcApUXMT0" "7srKknBWatE" "7yRzAFKviyk" "83jnSulcoJI" "8CMOouiDIcQ" "8jMZqPu3sDs" "8qRoI9XAYSc" "97wFth-uHVY" "97ZPSZu1grg" "9_LTbIHIgOY" "9AFEA6xNHTU" "9DD05RpEYLo" "9MI0hznOTyY" "_4OrqKbsFmg" "_aRyn86sofo" "_fkBCV6IgEg" "_h6bwhQLm70" "_PAyP43WlJc" "A0FiMc7BOT0" "abKZYpyEjD8" "AFSUq-fbiSA" "aGekd6giA-o" "aHN7mlZFvKc" "aJqkquMMfPk" "AmSoqREFS0c" "aMUCeUzi-GQ" "AQQ0Mm3ulwE" "asKz20MEBnA" "aSXPTxafbPA" "aVmEuPqQxhE" "AyQ-WmXbzjk" "b087s44F7vY" "B0ymGvBoebo" "BEqh-Vw4EP4" "bFA15Y_VEiQ" "BoHFPb2NYK4" "bOUiKUryG7I" "bUBpHGJSaZI" "C1Ei-p5b6zI" "C9DOcfnmbxg" "cau74M1euRI" "CbnDY1ufZUg" "CFld6mDXiI4" "cKsieA9yqWo" "CS624XPmlak" "cTKunkEFZxk" "ctrSzbTQIKU" "cYOyGDc9PK0" "czUUifwhswg" "D-nqfUwr9dA" "D58NrQXyTx4" "d8fMDhU-NHI" "dkJ9Htuzc68" "dNlKp2J32gw" "dPfWDozplLg" "dpGYmYC3p0I" "Dso48e_YBR8" "DxmJ-HnwjPg" "dYDr1m1gGZk" "dYs0544Lms0" "e2S86QvUQIY" "e64bZ9c_kxw" "E8HbtsJzYkE" "e8kCEdMuNkg" "EA-77j2ds_U" "EassoJkqvWc" "entrx9jQ0Js" "eXuKMF86_eY" "EYI-seIQMNE" "EyOMCvFFcS0" "F-28HzOrW2g" "F3aK_LAet9E" "fdQ72fTORg8" "FFW5GbRTvzk" "fi4013l_IhA" "FmAE38332Sk" "FosJIsuBN9E" "FR5FVvcE2aU" "fTy-6Wt27ks" "G7MYIR7olUw" "g9xubmm3tgU" "GcsjhHhVunI" "giOu1Cc5RZE" "gM4Rte2M9ow" "gQzQC42kNeQ" "GvrqKKLeN2Q" "GWm5u1ruDA0" "gy8Wk_a2FGc" "GYz0tfiO0HM" "H-rTDaFhr2o" "H4YvUhvr7gs" "H7hT1HaR9pw" "h_rGcJpd_3o" "HFypgjYXfCA" "hgUV6jAwsEQ" "hJtp4cqRujI" "hq7EGBbRRgs" "hQa_iur7NAE" "hrRRgtrCr68" "hVSa9QVllXk" "HXaT6FWBQMM" "ie8JQLLisao" "IGBujFBFqlE" "IGIGHr2pMj4" "II_YrfWjNRE" "iLZ9vWKi_3c" "INVjoHge2qw" "iq9HIQny9s0" "iQICTtPz0mg" "ITLr-FWoJLI" "itnr77QnTV4" "iVpzFEpoLao" "j-dkPvMLVCs" "JcZgcV-rW3A" "JdQZC2XWRMs" "JkXDmcRJJcE" "JQ-KT0cQmik" "JRxXA1iq-zI" "JTIXGdsM73M" "JVI1ljbuj6g" "jwL8EfZGxT0" "JzHjfykKXCM" "k4Hih_00KT0" "k_6qez59LAs" "kc5I1Kb88yY" "kHUw3JtqeJw" "KkankXz1PbI" "KlbXWzZ59k4" "kPiGsrwdxuQ" "kqI1CIrXynQ" "kYLRs7SsZv4" "l-cGyFIIFUw" "L4uhn1HedTM" "LccWovSJGRk" "LrqP_3IWios" "luK-d4qatoI" "lzvhuweIeV4" "M2UOuJX0ljM" "McVxUs7d7ok" "mHLLclRQ10o" "ml7ZKNjthEU" "mS-Ivz74wFs" "msTqHGYWN5Q" "mvbjhy11ECg" "n8DVwcnrSV0" "NaKRIjDSCx4" "nDepQMIMh1w" "nE8ULCHsy1s" "nft_kYth3B4" "NnN-opv07g4" "Nupt0QzHbcM" "O1RumsJ4lCA" "o1wGaPy4TuI" "o_b3HciciLM" "oCdpZMh1Ea8" "oISKjPd2iRY" "Om6fL5BTHyM" "OmKlXfyHRSc" "OyfGW7GRdfQ" "oZX_GM9_HlE" "P_-ITNd3zKw" "pcytYBxe86I" "pheR5a608IA" "PjUiOcSJeDI" "pK2ICue_z8w" "Pk3Sj9bnFrY" "PKBtmAU0caI" "pnSBH6fwwgc" "PPg9lNREQTg" "PSAkZJPMlao" "PsyyUREmdV8" "pWXwHvh1GW8" "pxOlne-ZWbI" "Q0qpyf7LGZM" "q_k5Nq4mIeA" "qa9PJz6PqVg" "qIoe65FExPs" "qlvuo_Trsnk" "qmYh8LYW8Rg" "qsTaCvRSUpM" "QW43zLIF8ac" "rDFLay3VQKQ" "rDmu2cki2II" "Rfxx5pfglCc" "rioaDKmAKnQ" "rLQMhjXYYMI" "rm3SKAeYrVI" "Ros6UL4dz_A" "RtPAPRJDtmc" "RXL6huy4Ego" "S8W9BJ8VIfE" "s_Il9MyLzGI" "SdRbkizKKNc" "SihtdboIcmk" "sRmByDMcMF4" "sRnc7CpOBw8" "swAubWEvjLk" "T2-B_LSCfrA" "T3tPL-GrIKY" "T47qVN8g4UI" "TDyoG61vf3s" "teGujBdxqPY" "TlzXEwIB_co" "TO9yU4Hyjto" "tpVpUet9SF8" "TShuR2ZtzwY" "TWVgBZqPmlc" "tzQH6sz4Msg" "U2uJeEJVRBs" "UAp9HtnXJng" "UApyqOh90Wg" "uCcn6ZILQG8" "uF84we84Umg" "UhJHvzwhHNo" "UIhDar8_BbE" "UivjsjwDo8Y" "uM73eNe9uRA" "UOJnT6z4nCU" "upvRVPwJgBc" "USJs5tbGXHU" "uYvKvHzuHgw" "UZC6aAOlKbA" "V3K0L-J1Koo" "v_DsIPqyFW4" "vBfoQzpItIE" "vfx5r4p_fCA" "VMhRQEXMPgw" "vQZC2r29sCs" "vrIlXPgejKo" "W-10SdTLAS8" "w0eJJUv9BEQ" "W1S9Eqc2--o" "w64alSMBq6c" "waacy53T5RU" "WBc7tAMQcdM" "WbUP2PO9gFI" "WcUwCK7OYao" "wf6uzJ-XjvA" "WiIgmLeN4bs" "wPcrhBAxvFI" "WPE_-VO4vkc" "wQKCbrooyck" "wXZ7lr1dCew" "wzC5XVzKyTI" "x08yatzOEVE" "X1UguLTT8kM" "x4hhJ5HoHcY" "XmgbEUTh6gc" "xYX1qKJUuj0" "Y-_J_N-OlqI" "Y46BqNVsl-Q" "y9AUZT5QTqc" "YfF9VQmJoi4" "YFLt_5O-VFA" "YjJNyFPJLjs" "yTKTGez7XY0" "YwxrAyZLd6k" "z1MxdSDHbK8" "z_nXMoyPZgs" "ZGDY_39VWM4" "ZIo4vZyLo68" "zO2h9wRn8qQ" "zP6e8TdRSgI" "zPRJ4WhX7kQ" "zS3OX7UUQQY" "zSb0vsImVK8" "zT2HDu8c5l4" "zUETbgWvkbM" "zv7raMBIpRM" "ZYiPnxEsYEU" "ZzlbkNsJvO8" ; do
-  getName "$i" || :
+echo "Rclone config detected"
+echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+
+#for i in "jCYoRvyTG08" "fHf2CxOQe7E" "x_maAPehJbk" "aeu9SVC9w4g" "DoYI5QoQ30s" "tRoh4zJZJAo" "_jV-8RE_d3U" "EGvdAnN8m1U" "C9GafLF1_Q8" "rljIGmkZqB0" "cHTViXmUixk" "4jyl3cochA8" "6dbbYQy8EIQ" "U2eGhS7vVa0" "plX3YJfVB4s" "Gm_hYf3KDEU" "I8V0Y5GAcY8" "ahZ5xyPKnQY" "Kh4UDfJWLw8" "dcfxyH7CNQQ" "9yvEJ7S7qAs" "VvUilHWzxu0" "eu6pjGKhgyo" "D3Hukdc6ve4" "RfAMjbaHMVU" "8-_GPPZZ7sg" "-7y4_ybRyYg" "IkIjDkyq870" "1Gy5kMlDIPs" "-ocVkD21huI" "wBJ_sD149qs" "qs8DZ5HoTM0" "7w4f-QDnMkw" "PS_Q2a61XiA" "Jd76gKMePcI" "kP98TTKiVGc" "221e38wzeFc" "SNSlQMGy54Y" "V8kQsRkF9mc" "v0QjJORZ7Hg" "p7tKxfzkQ6Q" "oT8Spbv4y3s" "59FTQnfMbIE" "kHkf4zEhT5U" "FaX7v2I9uYY" "51vBHY-3BuQ" "WxJ5BOV5JMs" "03XgDWozJOw" "gPvLv3geky8" "pngsFg36ydk" "ZTFfdEeB6j8" "OdjnQbXET_I" "g9S4YGXHG1k" "eWWDqQD0FSw" "svS0UikccrY" "IeCrbOnUbkI" "6nV0oZHo8uU" "qJVEpLK4gXo" "YRMvaIR79g8" "oEHiJsHFzLI" "3UVFaOoSeyU" "RDAis_wFjXM" "mef1gsdSu_I" "a9W4fEVTFHY" "i7bjpemlfxc" "o-haaJkZlbc" "kd8o_DTCs6o" "w0q3LaNayxA" "1o4G9VJAWdQ" "p9yIs_NqS5c" "uYzwtiymDN4" "MgqAQAvwqCU" "uUykQaCCAc4" "xYkxpzM0sJU" "r4BrRcWmOzk" "CThfI7_E7Vk" "y2dVHuNCXrk" "ZWu5P7OuMIE" "5P-89FdwlGc" "zv6uQ9wUYxE" "USh9VWF5vxM" "_tplbpIAPL0" "JlKANbZ7Vpg" "X4-61jfeD7M" "SHp4ftbMZlA" "Zm8zhzYsOHI" "ukoKq_yb9_8" "f6r1K8jAt2k" "Ja0xp2j_JhM" "kL7mbSnsdhg" "SOkrQN-4O58" "H6gTpZ-7a4I" "r67mDu3kJP8" ; do
+for i in "SUt8q0EKbms" "LF3crlV28xA" "ybt2jhCQ3lA" "S2hX3N7mHYk" "Oxw6FoUNeT4" "v0hN3UP0PQo" "tksBMUzZUAs" "85OIh59Bhtk" "aEM9d_8_i0k" "9DudksqYoWw" "gOO_1SE5k_A" "K0yyw8Fk1Uk" "4c6FyuetSVo" "o5jZIswSfSE" "LNajQTnZviQ" "5xZYFPJ0fps" "qD1pnquN_DM" "448Lxex55sU" "owppK-GHPTU" "LeiZGYUwOYQ" "jbxXG6hwcRk" "CXKj7bm4Ops" "Q_EwuVHDb5U" "FHaObkHEkHQ" "EfD2k9beP-4" "2i4CbCINjWA" "AnZxeX_8mVk" "AS5nhKzaOqo" "R9intHqlzhc" "OEVgB870ues" "r06kDev9D1s" "EMQC0GaP3hU" "sD1-rS_TM2o" "pkjJsYsy5cA" "IwBe7e8d74Y" "PKFgBK5fbfc" "BfegL6UbX-0" "N1o4oOXLOZc" "LhZ2N5KAWak" "RjRbX4UTOG8" "Lu8E13_Irm8" "L_rzvbkwYFw" "BXWNhq-lPD8" "d8SbAkn3uvs" "nUGX9zQg2rs" "4TLCGGRWnCI" "aSdnkKnL6Ys" "U5q--gohexQ" "dk8zDjQT0aE" "R69YKFmlcnA" "utwgf_G91Eo" "wWRSjxRFY9k" "54UN6ML9nL4" "54eYmGDlChA" "P-uwIskha3M" "BOGTMLiRzdo" "x39KwsXxl_0" "SaJpgNlsh38" "hPTwprjSzZs" "s1yGXu9K7aw" "Kg__vXsU8xw" "pZAmG993mew" ; do
+  funWithParam "$i" || :
 done
+
+rm -rf rclone.conf
