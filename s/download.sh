@@ -10,7 +10,7 @@ fontFile="/root/simhei.ttf"
 #RCLONE_DESTINATION="/BarefootBooks"
 #RCLONE_DESTINATION="/ItsReadingTime"
 #RCLONE_DESTINATION="/Dave_and_Ava"
-RCLONE_DESTINATION="/EnglishSingsing/Kids_Vocabulary"
+RCLONE_DESTINATION="/EnglishSingsing/English_Singsing_Phonics"
 
 youtube-dl -U
 
@@ -52,7 +52,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in "SUt8q0EKbms" "LF3crlV28xA" "ybt2jhCQ3lA" "S2hX3N7mHYk" "Oxw6FoUNeT4" "v0hN3UP0PQo" "tksBMUzZUAs" "85OIh59Bhtk" "aEM9d_8_i0k" "9DudksqYoWw" "gOO_1SE5k_A" "K0yyw8Fk1Uk" "4c6FyuetSVo" "o5jZIswSfSE" "LNajQTnZviQ" "5xZYFPJ0fps" "qD1pnquN_DM" "448Lxex55sU" "owppK-GHPTU" "LeiZGYUwOYQ" "jbxXG6hwcRk" "CXKj7bm4Ops" "Q_EwuVHDb5U" "FHaObkHEkHQ" "EfD2k9beP-4" "2i4CbCINjWA" "AnZxeX_8mVk" "AS5nhKzaOqo" "R9intHqlzhc" "OEVgB870ues" "r06kDev9D1s" "EMQC0GaP3hU" "sD1-rS_TM2o" "pkjJsYsy5cA" "IwBe7e8d74Y" "PKFgBK5fbfc" "BfegL6UbX-0" "N1o4oOXLOZc" "LhZ2N5KAWak" "RjRbX4UTOG8" "Lu8E13_Irm8" "L_rzvbkwYFw" "BXWNhq-lPD8" "d8SbAkn3uvs" "nUGX9zQg2rs" "4TLCGGRWnCI" "aSdnkKnL6Ys" "U5q--gohexQ" "dk8zDjQT0aE" "R69YKFmlcnA" "utwgf_G91Eo" "wWRSjxRFY9k" "54UN6ML9nL4" "54eYmGDlChA" "P-uwIskha3M" "BOGTMLiRzdo" "x39KwsXxl_0" "SaJpgNlsh38" "hPTwprjSzZs" "s1yGXu9K7aw" "Kg__vXsU8xw" "pZAmG993mew" ; do
+for i in "uXtFMuCPn2g" "rPqhxhd0iJI" "tPS4VLz3J2Y" "-WJMWxDGUnk" "JacULsEjphI" "3B4VvPQiHa0" "J_89TUoYBV4" "C_UZYYMNeQ8" "JqtES85TKjM" "ymLtdRVQImI" "Ze4kSoGpAqk" "3Ot_xO8sCa4" "WKwKmArZxJw" "aF-N5dyNkto" "cirE1Yaz218" "ZAbr9Cpi1FA" "2tQCRuFvAdg" "Iit8vWsGim0" "LOQMyLTExvY" "VsdnkXjybAQ" "qD-t5ozC_9Q" "qcSDM2f_FA4" "CcapHEtGYUI" "ANVFQswEr9I" "JL71zOW84eY" "ipLJbSr6rC4" "LKOKL2laUQ4" ; do
   funWithParam "$i" || :
 done
 
