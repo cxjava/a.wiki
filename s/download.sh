@@ -25,14 +25,23 @@ funWithParam() {
 
   echo "start download $filename"
 
-  youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
+  if youtube-dl --list-subs "https://www.youtube.com/watch?v=$videoUrl" | grep -q 'vailable subtitles for'; then
+    echo "Have subtitles"
+    youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames --merge-output-format mp4 --write-sub --sub-lang en --embed-subs --exec "mkdir temp && ffmpeg -i {} -vf subtitles={}:force_style='FontName=Arial' -acodec copy temp/{} && mv -f temp/{} {} && rm -r temp" || :
+    echo "merged subtitles!!"
+    ls -al
+ else
+    echo "No subtitles"
+    youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
+  fi
+
+
   echo "finish download $filename"
 
 #  ff "$filename"
 
   echo "start Rclone"
   if [ -f "${filename}" ]; then
-#  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
     rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
   fi
   echo "finish Rclone"
