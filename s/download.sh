@@ -26,11 +26,10 @@ funWithParam() {
   echo "start download $filename"
   subtitles=$(youtube-dl --list-subs "https://www.youtube.com/watch?v=$videoUrl" | tail -1 | awk -F ' ' '{print $1}')
   if [ "$subtitles" != "en" ] && [ "$subtitles" != "en-US" ] && [ "$subtitles" != "en-us" ]; then
-    echo "No subtitles"
-    echo "==subtitle is ==>${subtitles}"
+    echo "No subtitles  ==>${subtitles}"
     youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
   else
-    echo "Have en or en-US subtitles"
+    echo "==subtitle is ==>${subtitles}"
     youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames --merge-output-format mp4 --write-sub --sub-lang "${subtitles}" --embed-subs || :
     echo "merged subtitles!!"
   fi
