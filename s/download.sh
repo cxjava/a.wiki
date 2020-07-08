@@ -6,8 +6,8 @@ textFile="/root/text.txt"
 fontFile="/root/simhei.ttf"
 #RCLONE_DESTINATION="/Pinkfong"
 #RCLONE_DESTINATION="/Blippi"
-RCLONE_DESTINATION="/JunyTony"
-#RCLONE_DESTINATION="/kidstv123"
+#RCLONE_DESTINATION="/JunyTony"
+RCLONE_DESTINATION="/kidstv123"
 #RCLONE_DESTINATION="/Blippi_Toys"
 #RCLONE_DESTINATION="/BarefootBooks"
 #RCLONE_DESTINATION="/ItsReadingTime"
@@ -54,7 +54,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-for i in "SBYN4JTjZb4" "aAIHMRzQyDo" "zZz7w5wQEWQ" "XsKburbwT7Q" "zzVL5JyhVcg" "MIOxRtzR9vY" "eaZSbyT09kY" "f5rvggXoEC8" "5K_dRAcvaWQ" "Eoih4ieays8" "doqmaNzLApI" "qOJCk8CFQ9Q" "9KeeoP8eBkg" "W14okp7mCyM" "DOcmoydw_V4" "EiB2OoJgB2M" "O5fdFbneY_U" "7dd5nkxTLwQ" "O8mNDeG3SnM" "cMOC1i4_qQk" "0R3YKBxWTmw" "WEqVFdC73a4" "IM3K05CDRRk" "dpsMwLT2uWE" "EMIJE4sqKyk" "qV0rFO-OW0U" "mAhW1MHmTTs" "WoUfnlb8vIE" "HOpxP_UwoCM" "ofTmBPj4uro" "EEBi200gcRk" "mSBJoRegyjg" "m-MJYx7Zo4M" "HCv-jL9p7ew" "dUVo-fEduwU" "JrvmuNJE0B4" "BHn1uVmj4bw" "ZZ9y9ROsUVE" "OD8nsKdlKkY" "pC7IAyAXrMs" "Wd9fGMQGlYg" "pckDSfqG7yk" "ZukbyGrBrWg" "-HJ45BAkHbE" "3i0kCtEXfXQ" "Vy_-LUzJJMg" "0xCpwiDWpew" "0Ig6hDcrEso" "azlVGEDrgds" "POQf5MeSH9E" "ZIHtbFmUWMk" "b8b8Kl9-TnI" "PXZQsvP3v1E" "0EqARtXM2vQ" "9GtIv-TFVkA" "kE0InPUjInI" "iOSqt37-6aM" "qdiVaBPSwa8" "S63msLYXa9g" "hU6YQf6VutM" "xbQvreKeV2A" "rov5t-aggeQ" "nfquwFBWPXI" "JpY6daK1qO8" "HQ3KYqgw61E" ; do
+for i in "Ks_Hkx9oxiI" "KKHf5htjTcY" "tQASh8bbkUY" "ffeZXPtTGC4" "IwfZvRuE7s8" "WTeqUejf3D0" "idJYhjGyWTU" "ffeZXPtTGC4" "tRNy2i75tCc" "BQ-UDSJ-cRQ" "aOBO7xRRCVk" "pjdOF5bLEBE" "HGeuA4iJ8vI" "e0dJWfQHF8Y" "4L6e0mwbGXw"  ; do
   funWithParam "$i" || :
 done
 
