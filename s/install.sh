@@ -303,7 +303,7 @@ install_ss() {
     cd ~
     mkdir ~/shadowsocks
     cd ~/shadowsocks
-    wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
+    wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'x86_64-unknown-linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
     rm sslocal ssurl ssdns sstunnel
     mv ssserver rust-ss-server
     chmod +x rust-ss-server
