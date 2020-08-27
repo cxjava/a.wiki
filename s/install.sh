@@ -220,7 +220,8 @@ install_brook() {
     cd ~
     mkdir ~/brook
     cd ~/brook
-    wget -N --no-check-certificate $(curl -s https://api.github.com/repos/txthinking/brook/releases | grep browser_download_url | grep 'brook' | head -n 1 | cut -d '"' -f 4)
+    wget -N --no-check-certificate $(curl -s https://api.github.com/repos/txthinking/brook/releases | grep browser_download_url | grep 'brook_linux_amd64' | head -n 1 | cut -d '"' -f 4)
+    mv brook_linux_amd64 brook
     chmod +x ~/brook/brook
     ~/brook/brook -v
     echo -e "${green}install brook successfully!${plain}"
