@@ -67,6 +67,8 @@ main() {
 
   nohup ~/brook/brook server -l :59960 -p passw0rd1024 >/dev/null 2>&1 &
 
+  nohup ~/pingtunnel/pingtunnel -type server -loglevel error -key 9467014986 >/dev/null 2>&1 &
+
   nohup ~/frp/frps -c ~/frp/frps.ini >/dev/null 2>&1 &
 
 #  nohup ~/mr2/mr2 server -l :59970 -p 98a633889a1e9aadda46724eb15284b44782 >/dev/null 2>&1 &

@@ -209,6 +209,22 @@ install_gost() {
   fi
 }
 
+install_pingtunnel() {
+  if [ ! -f ~/pingtunnel/pingtunnel ]; then
+    cd ~
+    mkdir ~/pingtunnel
+    cd ~/pingtunnel
+    wget $(curl -s https://api.github.com/repos/cxjava/pingtunnel/releases | grep browser_download_url | grep 'linux_amd64' | head -n 1 | cut -d '"' -f 4)
+    gzip -d pingtunnel*
+    mv pingtunnel* ~/pingtunnel/pingtunnel
+    chmod +x ~/pingtunnel/pingtunnel
+    ~/pingtunnel/pingtunnel -V
+    echo -e "${green}install pingtunnel successfully!${plain}"
+  else
+    echo -e "${yellow}pingtunnel already installed!!${plain}"
+  fi
+}
+
 reinstall_brook() {
   kill -9 $(ps -ef | grep brook | grep -v grep | awk '{print $2}')
   rm -rf ~/brook/
@@ -456,6 +472,7 @@ start_menu(){
     echo "11. 重装kcptun"
     echo "12. 重装udp2raw"
     echo "13. 重装gost/ss/kcptun"
+    echo "14. 重装install_pingtunnel"
     echo "0. 退出脚本"
     echo
     read -p "请输入数字:" num
@@ -511,6 +528,9 @@ start_menu(){
       reinstall_gost
       reinstall_ss
       reinstall_kcptun
+      ;;
+      14)
+      install_pingtunnel
       ;;
       0)
       exit 1
