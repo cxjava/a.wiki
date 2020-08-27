@@ -303,11 +303,15 @@ install_ss() {
     cd ~
     mkdir ~/shadowsocks
     cd ~/shadowsocks
-    wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'x86_64-unknown-linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
-    rm sslocal ssurl ssdns sstunnel
-    mv ssserver rust-ss-server
-    chmod +x rust-ss-server
-    ~/shadowsocks/rust-ss-server -V
+    wget $(curl -s https://api.github.com/repos/cxjava/go-shadowsocks2/releases | grep browser_download_url | grep 'shadowsocks2-linux[.]gz' | head -n 1 | cut -d '"' -f 4)
+    gzip -d shadowsocks2-linux.gz
+    mv shadowsocks2-linux shadowsocks2
+    chmod +x shadowsocks2
+#    wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'x86_64-unknown-linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
+#    rm sslocal ssurl ssdns sstunnel
+#    mv ssserver rust-ss-server
+#    chmod +x rust-ss-server
+#    ~/shadowsocks/rust-ss-server -V
     echo 'fs.file-max = 51200
 net.core.rmem_max = 67108864
 net.core.wmem_max = 67108864
@@ -418,7 +422,7 @@ install_udp2raw() {
     cd ~
     mkdir ~/udp2raw
     cd ~/udp2raw
-    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20190716.test.0/udp2raw_binaries.tar.gz
+    wget https://github.com/wangyu-/udp2raw-tunnel/releases/download/20200818.0/udp2raw_binaries.tar.gz
     tar -zxvf udp2raw_binaries.tar.gz
     mv udp2raw_amd64 udp2raw
     rm udp2raw_*

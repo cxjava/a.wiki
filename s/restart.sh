@@ -1,5 +1,5 @@
 killall() {
-  kill -9 $(ps -ef | grep go-shadowsocks2 | grep -v grep | awk '{print $2}')
+  kill -9 $(ps -ef | grep shadowsocks2 | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep rust-ss-server | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep v2ray-plugin | grep -v grep | awk '{print $2}')
   kill -9 $(ps -ef | grep gost | grep -v grep | awk '{print $2}')
@@ -33,15 +33,19 @@ main() {
   wg-quick down wg0
 
   echo $(date)
-  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun'
+  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun\|shadowsocks2'
   service caddy status
   echo $(date)
 
 #  service caddy start
 
-  nohup ~/shadowsocks/rust-ss-server -m xchacha20-ietf-poly1305 -k K5cF778F63443579 -s 0.0.0.0:59947 >/dev/null 2>&1 &
-  nohup ~/shadowsocks/rust-ss-server -m chacha20-ietf-poly1305 -k K5cF778F63443579 -s 0.0.0.0:59948 >/dev/null 2>&1 &
-  nohup ~/shadowsocks/rust-ss-server -m aes-128-gcm -k K5cF778F63443579 -s 0.0.0.0:59949 >/dev/null 2>&1 &
+#  nohup ~/shadowsocks/rust-ss-server -m xchacha20-ietf-poly1305 -k K5cF778F63443579 -s 0.0.0.0:59947 >/dev/null 2>&1 &
+#  nohup ~/shadowsocks/rust-ss-server -m chacha20-ietf-poly1305 -k K5cF778F63443579 -s 0.0.0.0:59948 >/dev/null 2>&1 &
+#  nohup ~/shadowsocks/rust-ss-server -m aes-128-gcm -k K5cF778F63443579 -s 0.0.0.0:59949 >/dev/null 2>&1 &
+
+  nohup ~/shadowsocks/shadowsocks2 -s 'ss://AEAD_CHACHA20_POLY1305:K5cF778F63443579@:59947' >/dev/null 2>&1 &
+  nohup ~/shadowsocks/shadowsocks2 -s 'ss://AEAD_CHACHA20_POLY1305:K5cF778F63443579@:59948' >/dev/null 2>&1 &
+  nohup ~/shadowsocks/shadowsocks2 -s 'ss://AEAD_AES_128_GCM:K5cF778F63443579@:59949' >/dev/null 2>&1 &
 
   nohup ~/gost/gost -L=h2://:59980 -L=quic://:59981 -L=kcp://:59982 -L=ssh://:59983 -L=h2c://:59984 -L=:59985 >/dev/null 2>&1 &
 
@@ -78,7 +82,7 @@ main() {
   sudo iptables -L -n -v
 
   echo $(date)
-  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun'
+  ps aux | grep '599\|caddy\|frps\|v2ray\|rust-ss-server\|gost\|brook\|kcptun\|shadowsocks2'
 #  service caddy status
   wg
   echo $(date)
