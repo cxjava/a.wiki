@@ -24,10 +24,30 @@ EOF
   cd ~/.zsh
   git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
   echo "source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" >> ${ZDOTDIR:-$HOME}/.zshrc
+
+  chsh -s $( which zsh )
+
+  sudo chsh -s $( which zsh )
+  #停止firewall
+  systemctl stop firewalld.service
+
+  #禁止firewall开机启动
+  systemctl disable firewalld.service
+
+  #关闭iptables
+  service iptables stop
+
+  #去掉iptables开机启动
+  chkconfig iptables off
+
+  sudo locale-gen en_US.UTF-8
+  sed -i 's/ZSH_THEME="robbyrussell"/ZSH_THEME="ys"/g' ~/.zshrc
+
   cat >>~/.zshrc <<EOF
-alias ls='ls --color=auto'
-alias ll="ls --color -al"
-alias grep='grep --color=auto'
+
+export LANGUAGE=en_US.UTF-8
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
 
 # 查看当前时间
 alias now='date "+%Y-%m-%d %H:%M:%S"'
