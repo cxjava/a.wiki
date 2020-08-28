@@ -17,11 +17,11 @@ function updateSSHPort() {
 
 	echo "PermitRootLogin yes" >>/etc/ssh/sshd_config
 	echo "Port $Port" >>/etc/ssh/sshd_config
-	if [[ "$OS_VERSION" -eq 7 ]]; then
-		firewall-cmd --zone=public --add-port=$Port/tcp --permanent
-	else
-		iptables -I INPUT -p tcp --dport $Port -j ACCEPT
-	fi
+	cat /etc/ssh/sshd_config
+  systemctl restart sshd
+  systemctl restart sshd.service
+  systemctl status sshd.service
+
 	logSuccess "Port has updated."
 }
 

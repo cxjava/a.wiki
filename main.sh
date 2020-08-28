@@ -12,8 +12,8 @@ function main(){
 
   source $SCRIPT_PATH/install/update/main.sh
   source $SCRIPT_PATH/install/install/main.sh
-  source $SCRIPT_PATH/install/software/main.sh
   source $SCRIPT_PATH/install/secure/main.sh
+  source $SCRIPT_PATH/install/software/main.sh
 }
 
 main

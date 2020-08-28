@@ -70,10 +70,37 @@ function closeIpv6() {
 	logSuccess "Ipv6 has closed."
 }
 
+function clearIptables() {
+  logTip $FUNCNAME
+	if [[ $INTERACTIVE == "Y" ]]; then
+		read -p "Do you want to clear iptables? [N/n for rejection]: " wantTo
+	fi
+	if [[ $wantTo == "N" || $wantTo == "n" ]]; then
+		return
+	fi
+
+  sudo iptables -P INPUT ACCEPT
+  sudo iptables -P FORWARD ACCEPT
+  sudo iptables -P OUTPUT ACCEPT
+  sudo iptables -F
+  sudo iptables --list
+
+  sudo echo 'sudo iptables -P INPUT ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -P OUTPUT ACCEPT' >> /etc/rc.local
+  sudo echo 'sudo iptables -F' >> /etc/rc.local
+
+  source ~/.bashrc
+  source ~/.zshrc
+
+  logSuccess "iptables has cleard."
+}
+
 function main() {
 	deleteOrLockUnnecessaryUsersAndGroups
 	setPrivileges
 	closeIpv6
+	clearIptables
 }
 
 main
