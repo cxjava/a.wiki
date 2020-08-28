@@ -1,4 +1,8 @@
 ============VPS==========
+
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/wiki/cxjava/a/install.sh)"
+
+
 sudo su
 wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh && chmod +x bbr.sh && ./bbr.sh
 
