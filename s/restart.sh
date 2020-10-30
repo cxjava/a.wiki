@@ -71,7 +71,7 @@ main() {
 
   nohup ~/frp/frps -c ~/frp/frps.ini >/dev/null 2>&1 &
 
-#  nohup ~/mr2/mr2 server -l :59970 -p 98a633889a1e9aadda46724eb15284b44782 >/dev/null 2>&1 &
+  nohup ~/mr2/mr2 server -l :59970 -p 98a633889a1e9aadda46724eb15284b44782 >/dev/null 2>&1 &
 
   wg-quick up wg0
 
