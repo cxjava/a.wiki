@@ -225,6 +225,22 @@ install_pingtunnel() {
   fi
 }
 
+install_chisel() {
+  if [ ! -f ~/chisel/chisel ]; then
+    cd ~
+    mkdir ~/chisel
+    cd ~/chisel
+    wget $(curl -s https://api.github.com/repos/jpillora/chisel/releases | grep browser_download_url | grep 'linux_amd64' | head -n 1 | cut -d '"' -f 4)
+    gzip -d chisel*
+    mv chisel* ~/chisel/chisel
+    chmod +x ~/chisel/chisel
+    ~/chisel/chisel -V
+    echo -e "${green}install chisel successfully!${plain}"
+  else
+    echo -e "${yellow}chisel already installed!!${plain}"
+  fi
+}
+
 reinstall_brook() {
   kill -9 $(ps -ef | grep brook | grep -v grep | awk '{print $2}')
   rm -rf ~/brook/
