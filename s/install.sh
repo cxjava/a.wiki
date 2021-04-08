@@ -113,16 +113,37 @@ export LC_ALL=en_US.UTF-8">> ~/.zshrc
 }
 
 clear_iptables() {
+  sudo iptables --list
   sudo iptables -P INPUT ACCEPT
   sudo iptables -P FORWARD ACCEPT
   sudo iptables -P OUTPUT ACCEPT
   sudo iptables -F
   sudo iptables --list
 
+touch /root/cleariptables.sh
+chmod +x /root/cleariptables.sh
+sudo echo '#!/bin/sh' >> /root/cleariptables.sh
+sudo echo '' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -F' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -X' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -t nat -F' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -t nat -X' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -t mangle -F' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -t mangle -X' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -P INPUT ACCEPT' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /root/cleariptables.sh
+sudo echo 'sudo iptables -P OUTPUT ACCEPT' >> /root/cleariptables.sh
+sudo echo 'sudo iptables-save' >> /root/cleariptables.sh
+sudo echo 'sudo iptables --list' >> /root/cleariptables.sh
+
+
+sudo echo '/root/cleariptables.sh' >> /etc/rc.local
+
   sudo echo 'sudo iptables -P INPUT ACCEPT' >> /etc/rc.local
   sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /etc/rc.local
   sudo echo 'sudo iptables -P OUTPUT ACCEPT' >> /etc/rc.local
   sudo echo 'sudo iptables -F' >> /etc/rc.local
+  sudo echo 'exit 0' >> /etc/rc.local
 
   echo "ulimit -n 65535">> ~/.bashrc
   echo "ulimit -n 65535">> ~/.zshrc
@@ -336,15 +357,15 @@ install_ss() {
     cd ~
     mkdir ~/shadowsocks
     cd ~/shadowsocks
-    wget $(curl -s https://api.github.com/repos/cxjava/go-shadowsocks2/releases | grep browser_download_url | grep 'shadowsocks2-linux[.]gz' | head -n 1 | cut -d '"' -f 4)
-    gzip -d shadowsocks2-linux.gz
-    mv shadowsocks2-linux shadowsocks2
-    chmod +x shadowsocks2
-#    wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'x86_64-unknown-linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
-#    rm sslocal ssurl ssdns sstunnel
-#    mv ssserver rust-ss-server
-#    chmod +x rust-ss-server
-#    ~/shadowsocks/rust-ss-server -V
+    # wget $(curl -s https://api.github.com/repos/cxjava/go-shadowsocks2/releases | grep browser_download_url | grep 'shadowsocks2-linux[.]gz' | head -n 1 | cut -d '"' -f 4)
+    # gzip -d shadowsocks2-linux.gz
+    # mv shadowsocks2-linux shadowsocks2
+    # chmod +x shadowsocks2
+   wget -qO- $(curl -s https://api.github.com/repos/shadowsocks/shadowsocks-rust/releases | grep browser_download_url | grep 'x86_64-unknown-linux-musl[.]tar[.]xz' | head -n 1 | cut -d '"' -f 4) | tar xvJ
+   rm sslocal ssurl ssdns sstunnel
+   mv ssserver rust-ss-server
+   chmod +x rust-ss-server
+   ~/shadowsocks/rust-ss-server -V
     echo 'fs.file-max = 51200
 net.core.rmem_max = 67108864
 net.core.wmem_max = 67108864
