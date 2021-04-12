@@ -37,6 +37,7 @@ init() {
   cd ~/.zsh
   git clone https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/zsh-autosuggestions
   echo "source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" >> ${ZDOTDIR:-$HOME}/.zshrc
+  echo "alias up='sudo apt update -y && sudo apt upgrade -y && sudo apt full-upgrade -y && sudo apt autoremove -y'" >> ${ZDOTDIR:-$HOME}/.zshrc
 
   mkdir /root/.ssh
   chmod 700 /root/.ssh
@@ -110,6 +111,20 @@ export LC_ALL=en_US.UTF-8">> ~/.zshrc
 
   hostname o111 or o222  or gcp
 
+  # 一个分布式二进制软件包管理器
+  curl -L https://git.io/getnami | bash && sleep 6 && exec -l $SHELL
+
+  # Jinbe可以添加开机自动启动命令
+  nami install github.com/txthinking/jinbe
+
+  #Joker可以将进程变成守护进程.
+  nami install github.com/txthinking/joker
+
+
+  jinbe brook server -l :9999 -p password
+
+  jinbe joker brook server -l :9999 -p password
+
 }
 
 clear_iptables() {
@@ -133,11 +148,12 @@ sudo echo 'sudo iptables -t mangle -X' >> /root/cleariptables.sh
 sudo echo 'sudo iptables -P INPUT ACCEPT' >> /root/cleariptables.sh
 sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /root/cleariptables.sh
 sudo echo 'sudo iptables -P OUTPUT ACCEPT' >> /root/cleariptables.sh
-sudo echo 'sudo iptables-save' >> /root/cleariptables.sh
+sudo echo 'sudo iptables-save > /etc/iptables/rules.v4' >> /root/cleariptables.sh
 sudo echo 'sudo iptables --list' >> /root/cleariptables.sh
 
 
 sudo echo '/root/cleariptables.sh' >> /etc/rc.local
+cat /etc/rc.local
 
   sudo echo 'sudo iptables -P INPUT ACCEPT' >> /etc/rc.local
   sudo echo 'sudo iptables -P FORWARD ACCEPT' >> /etc/rc.local
