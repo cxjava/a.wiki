@@ -63,6 +63,22 @@ init() {
   sudo apt autoremove -y
 
 
+  # https://docs.docker.com/engine/install/ubuntu/
+  curl -fsSL https://get.docker.com -o get-docker.sh
+  sudo sh get-docker.sh
+
+  sudo curl -L "https://github.com/docker/compose/releases/download/1.29.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+  sudo chmod +x /usr/local/bin/docker-compose
+  sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+  docker-compose --version
+
+  curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
+  echo "alias lzd='lazydocker'" >> ${ZDOTDIR:-$HOME}/.zshrc
+  source ~/.zshrc
+
+
+
+
   export VPN_SERVER_WG_PORT=59991
 
   wget https://github.com/teddysun/across/raw/master/wireguard.sh && chmod +x wireguard.sh && ./wireguard.sh
@@ -116,6 +132,8 @@ export LC_ALL=en_US.UTF-8">> ~/.zshrc
 
   # Jinbe可以添加开机自动启动命令
   nami install github.com/txthinking/jinbe
+
+  jinbe /root/cleariptables.sh
 
   #Joker可以将进程变成守护进程.
   nami install github.com/txthinking/joker
