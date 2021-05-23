@@ -20,6 +20,7 @@ curl https://rclone.org/install.sh | bash
 curl https://rclone.org/install.sh | sh
 RUN curl -sSL https://downloads.rclone.org/v1.55.1/rclone-v1.55.1-linux-amd64.zip -o /root/rclone-v1.55.1-linux-amd64.zip && unzip -n /root/rclone-v1.55.1-linux-amd64.zip -d /bin && mv /bin/rclone-v1.55.1-linux-amd64/rclone /bin/rclone && rm -rf /root/rclone-v1.55.1-linux-amd64.zip && rm -rf /bin/rclone-v1.55.1-linux-amd64
 
+# 升级rclone
 https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl%20-sSL%20https%3A%2F%2Fdownloads.rclone.org%2Fv1.55.1%2Frclone-v1.55.1-linux-amd64.zip%20-o%20%2Froot%2Frclone-v1.55.1-linux-amd64.zip%20%26%26%20unzip%20-n%20%2Froot%2Frclone-v1.55.1-linux-amd64.zip%20-d%20%2Fbin%20%26%26%20mv%20%2Fbin%2Frclone-v1.55.1-linux-amd64%2Frclone%20%2Fbin%2Frclone%20%26%26%20rm%20-rf%20%2Froot%2Frclone-v1.55.1-linux-amd64.zip%20%26%26%20rm%20-rf%20%2Fbin%2Frclone-v1.55.1-linux-amd64
 
 unable to download video data:
