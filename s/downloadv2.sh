@@ -71,6 +71,9 @@ funWithParam() {
 
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
+
+rclone -vv ls "DRIVE:/baoyun"
+
 # unable to download video data:
 # error:  
 # for i in "x4NQB3T-Yz8" "6q9rRDX5N-o" "zKXMaLP_T6I" "XM-1IFuvixc" "9d8KAr5qqLQ" "yxaCFBuBlGs" "87t2FZ9mheY" "Ve2Wc5DbLu4" "Ppf_F_CHJ1k" "AipCRL3fK18" "dS5QpK2skao" "WaLgPt8cRGk" "_-yreCiCMfE" "OKixkEe1qwQ" "CUBciV4iPzs" "DHfeMg71apI" "mAYbrYFZFRs" "QflmS8lD_BI" "V0v1ogEYXmo" "0i_ZBBEmxCk" "2KhavvYuk7M" "bli9ho0N80A" "HXLKclUoCHA" "ZTUh-yWayRU" "7f1bTMZMYBo" "8uDahpuiebE" "ONWWgxyvsHA" "Wm-VTZGS_44" "J7qNMnq8RXI" "rRvsHXGlO9U" "oiSmIqBYAj0" ; do
