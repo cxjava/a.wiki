@@ -39,7 +39,7 @@ RCLONE_DESTINATION="/$parameterB"
 # RCLONE_DESTINATION="/EnglishSingsing"
 
 youtube-dl -U
-curl https://rclone.org/install.sh | bash
+curl https://rclone.org/install.sh | bash || :
 
 youtube-dl --version
 rclone version
