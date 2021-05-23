@@ -4,21 +4,23 @@ set -e
 helpFunction()
 {
    echo ""
-   echo "Usage: $0 -a parameterA"
+   echo "Usage: $0 -a parameterA -b parameterB"
    echo -e "\t-a Description of what is parameterA"
+   echo -e "\t-b Description of what is parameterB"
    exit 1 # Exit script after printing help
 }
 
-while getopts "a:" opt
+while getopts "a:b:" opt
 do
    case "$opt" in
       a ) parameterA="$OPTARG" ;;
+      b ) parameterB="$OPTARG" ;;
       ? ) helpFunction ;; # Print helpFunction in case parameter is non-existent
    esac
 done
 
 # Print helpFunction in case parameters are empty
-if [ -z "$parameterA" ] 
+if [ -z "$parameterA" ] || [ -z "$parameterB" ]
 then
    echo "Some or all of the parameters are empty";
    helpFunction
@@ -26,10 +28,10 @@ fi
 
 # Begin script in case all parameters are correct
 echo "$parameterA"
-
+echo "$parameterB"
 
 #RCLONE_DESTINATION="/Pinkfong"
-RCLONE_DESTINATION="/Blippi"
+RCLONE_DESTINATION="/$parameterB"
 #RCLONE_DESTINATION="/Blippi_Toys"
 #RCLONE_DESTINATION="/BarefootBooks"
 #RCLONE_DESTINATION="/ItsReadingTime"
@@ -37,6 +39,10 @@ RCLONE_DESTINATION="/Blippi"
 # RCLONE_DESTINATION="/EnglishSingsing"
 
 youtube-dl -U
+curl https://rclone.org/install.sh | bash
+
+youtube-dl --version
+rclone version
 
 funWithParam() {
 
@@ -76,10 +82,6 @@ rclone -vv --config="/root/rclone.conf" ls "one:/baoyun"
 
 # unable to download video data:
 # error:  
-# for i in "x4NQB3T-Yz8" "6q9rRDX5N-o" "zKXMaLP_T6I" "XM-1IFuvixc" "9d8KAr5qqLQ" "yxaCFBuBlGs" "87t2FZ9mheY" "Ve2Wc5DbLu4" "Ppf_F_CHJ1k" "AipCRL3fK18" "dS5QpK2skao" "WaLgPt8cRGk" "_-yreCiCMfE" "OKixkEe1qwQ" "CUBciV4iPzs" "DHfeMg71apI" "mAYbrYFZFRs" "QflmS8lD_BI" "V0v1ogEYXmo" "0i_ZBBEmxCk" "2KhavvYuk7M" "bli9ho0N80A" "HXLKclUoCHA" "ZTUh-yWayRU" "7f1bTMZMYBo" "8uDahpuiebE" "ONWWgxyvsHA" "Wm-VTZGS_44" "J7qNMnq8RXI" "rRvsHXGlO9U" "oiSmIqBYAj0" ; do
-# for i in "qr4c2bahvic" "BpFoQlzd3Z4" "EOdPpojgPhg" "JpbnNpfeeOo" "8ty_IYSDE9s" "pJ7d_HKqqT8" "-Qb0sGzXlpY" "hMA7v-FF4Rs" "uDOD_UmBQdI" "QY93PvIEiaI" "LDfDlvvOIG4" "uotxqm5Nw0A" "Rr0REk_EYMs" "V01eiHqM84w" "QT7TPn9eYM8" "P1hHDm-3Syw" "XSkrTPaA1C0" "LyKccBRnK6c" "8NtGAMNjqJs" "0SVaGR7eH38" "hwpFjjzSvuw" "9oKlOUA44ns" "rSljb8xe1lg" ; do
-# for i in "CxKN-Aab3U0" "A0ilLAQTYgk" "Enbvtr78mqo" "BStyfzA6ylQ" "_iOBJ6YWjrs" "G0YCJjQouJY" "astwv4c_iP0" "nPpwaKiHU2A" "9q2FUkXBc5M" "CCr3oLcTGVo" "il9RU0JnUqQ" "LLsqo5THFAE" "6yVayQVNKW8" "j1qC6HQf7Yc" "6psvHxZlyMg" "E2mQhr5V2xE" "90JY3qcg5UA" "ls1DzZ0ijyM" "IOOkW5MAMGQ" "8iH6OI2NrOA" "7XseVrmpkUU" "8_UiOKCKDIo" "jpQnKYXr1vo" "HAzuB77rwB0" "GInbFHmNrks" "Gh-XKNuvvC4" "Jz0bURg8nh4" "ZgFui3PmuZo" "NbhxIGqTapM" "XMBayu9OEpc" ; do
-
 
 IFS=', ' read -r -a array <<< "$parameterA"
 
