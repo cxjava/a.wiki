@@ -58,7 +58,7 @@ funWithParam() {
   if [ -f "${filename}" ]; then
     echo "start Rclone"
 #  rclone -v --config="rclone.conf" copy "${watermark_name}" "DRIVE:$RCLONE_DESTINATION"
-    rclone -vv --config="rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
+    rclone -vv --config="/root/rclone.conf" copy "${filename}" "DRIVE:$RCLONE_DESTINATION" || :
     echo "finish Rclone"
   fi
   
@@ -72,7 +72,7 @@ funWithParam() {
 echo "Rclone config detected"
 echo "[DRIVE]\n$RCLONE_CONFIG" >rclone.conf
 
-rclone -vv ls "DRIVE:/baoyun"
+rclone -vv --config="/root/rclone.conf" ls "DRIVE:/baoyun"
 
 # unable to download video data:
 # error:  
