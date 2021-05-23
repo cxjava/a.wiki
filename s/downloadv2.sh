@@ -70,7 +70,7 @@ funWithParam() {
 }
 
 echo "Rclone config detected"
-echo "[one]\n$RCLONE_CONFIG" >/root/rclone.conf
+echo "[one]$RCLONE_CONFIG" >/root/rclone.conf
 cat /root/rclone.conf
 rclone -vv --config="/root/rclone.conf" ls "one:/baoyun"
 
