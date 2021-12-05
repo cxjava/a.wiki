@@ -78,7 +78,7 @@ echo "Rclone config detected"
 echo "[one]$RCLONE_CONFIG" >/root/rclone.conf
 cat /root/rclone.conf
 rclone -vv --config="/root/rclone.conf" ls "one:/baoyun"
-
+cat /root/rclone.conf
 # unable to download video data:
 # error:  
 

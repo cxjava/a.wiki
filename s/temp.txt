@@ -27,7 +27,7 @@ unable to download video data:
 
 good
 https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh | bash -s -- -b 'Blippi' -a 'EOdPpojgPhg, JpbnNpfeeOo, 8ty_IYSDE9s, pJ7d_HKqqT8, -Qb0sGzXlpY, hMA7v-FF4Rs, uDOD_UmBQdI, QY93PvIEiaI, LDfDlvvOIG4, uotxqm5Nw0A, Rr0REk_EYMs, V01eiHqM84w, QT7TPn9eYM8, P1hHDm-3Syw, XSkrTPaA1C0, LyKccBRnK6c, 8NtGAMNjqJs, 0SVaGR7eH38, hwpFjjzSvuw, 9oKlOUA44ns, rSljb8xe1lg'
-https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh | bash -s -- -b 'Blippi' -a 'x4NQB3T-Yz8, 6q9rRDX5N-o, zKXMaLP_T6I, XM-1IFuvixc, 9d8KAr5qqLQ, yxaCFBuBlGs, 87t2FZ9mheY, Ve2Wc5DbLu4, Ppf_F_CHJ1k, AipCRL3fK18, dS5QpK2skao, WaLgPt8cRGk, _-yreCiCMfE, OKixkEe1qwQ, CUBciV4iPzs, DHfeMg71apI, mAYbrYFZFRs, QflmS8lD_BI, V0v1ogEYXmo, 0i_ZBBEmxCk, 2KhavvYuk7M, bli9ho0N80A, HXLKclUoCHA, ZTUh-yWayRU, 7f1bTMZMYBo, 8uDahpuiebE, ONWWgxyvsHA, Wm-VTZGS_44, J7qNMnq8RXI, rRvsHXGlO9U, oiSmIqBYAj0'
+https://lit-forest-69188.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh | bash -s -- -b 'Blippi' -a 'x4NQB3T-Yz8'
 
 
 https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=bash -c "$(curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh)" '' -a 'qr4c2bahvic, BpFoQlzd3Z4'
