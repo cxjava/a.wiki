@@ -38,9 +38,9 @@ RCLONE_DESTINATION="/$parameterB"
 #RCLONE_DESTINATION="/Dave_and_Ava"
 # RCLONE_DESTINATION="/EnglishSingsing"
 
-youtube-dl -U
+yt-dlp -U
 
-youtube-dl --version
+yt-dlp --version
 rclone version
 
 funWithParam() {
@@ -48,13 +48,13 @@ funWithParam() {
   videoUrl="$1"
   format="bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[height<=1080]"
 
-  filename=$(youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames || :)
+  filename=$(yt-dlp "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames || :)
 
   echo $filename
 
   echo "start download $filename"
 
-  youtube-dl "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
+  yt-dlp "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
   echo "finish download $filename"
 
 #  ff "$filename"
