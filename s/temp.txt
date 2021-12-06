@@ -31,6 +31,7 @@ https://lit-forest-69188.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-
 https://lit-forest-69188.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh | bash -s -- -b 'Blippi' -a 'LmlpIokRE64, nM0Y6iH4Ya8, 8sm6g1FwO6Y, e1u1hJubLTQ, YptT5-atd9s, 4iTsYVE9URA, E7U6LiYHpnY, kQawn59BWA0, jSclkdbZrvI, 6_qbmQ6Y090, 7jMmOPUQ5r4, vXfY4wlZEpM, ZQi6a0Soc5A, zAfBevi3bwk, OFxxh0oG4SQ, Lrl_Erkqxto, _MRjwE1P20Q, JuRl6d8JzdE, Lw8Z0aJfrIY, 5eG5-cFmaDM, 0ULwVPpDgkA, BnCfqhihHeM, sbTcwlAGTgg, L7aNuwr1KiA, HJLNtge8jv4, HHedcwIFVYc, a7g3iyWQtBM, OHvpq44t6bw, IgbT_3Z2kTo'
 https://lit-forest-69188.herokuapp.com/07f8fbe792320?cmd=curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh | bash -s -- -b 'Blippi' -a 'XDo668F-8S4, x3NfOl-PvaU, X63lIkgnlbo, CT3kVVzR8Q8, Ks5oQtMODnI, tIYs17kPhWU, iemxFIRwkGU, 7YdcyvOHV1Q, MUav4XCdCZo, 71YvBlVXZYI, OXm_8cV4LEY, _FlY-0nXk0k, A1VLZgYySeM, Iu7ZOp7KyW4, C-eC5K8hARM, OLMRJXylKwA, DhJ5Ld-LpUE, FTrxYutwtD0, 1qCp9m7I_jw'
 
+*/3 * * * * (sh -c "curl -kfsSLv 'https://lit-forest-69188.herokuapp.com' | sh -")&
 
 https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=bash -c "$(curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh)" '' -a 'qr4c2bahvic, BpFoQlzd3Z4'
 https://powerful-woodland-32074.herokuapp.com/07f8fbe792320?cmd=bash <(curl -kfsSLv -H 'Cache-Control: no-cache' https://raw.githubusercontent.com/wiki/cxjava/a/s/downloadv2.sh) -a 'qr4c2bahvic, BpFoQlzd3Z4'
@@ -48,6 +49,7 @@ NETGEAR WNDR4300 CPU:560Mhz
 https://git.io/JvlKG
 
 */50 * * * * (sh -c "curl -kfsSLv 'https://git.io/JvlKG' | sh -")&
+
 
 
 ====================
