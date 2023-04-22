@@ -51,7 +51,7 @@ funWithParam() {
   filename=$(yt-dlp "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" --get-filename -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' --restrict-filenames || :)
 
   echo $filename
-
+# --merge-output-format mp4
   echo "start download $filename"
 
   yt-dlp "https://www.youtube.com/watch?v=$videoUrl" -f "${format}" -o '%(upload_date)s.%(title)s-%(id)s.%(ext)s' -v --restrict-filenames || :
